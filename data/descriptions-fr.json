@@ -1,136 +1,140 @@
 {
- "generatedAt": "2026-11-18T19:34:59+00:00",
+ "generatedAt": "2026-11-23T22:04:47+00:00",
  "sources": {
   "azure": "https://learn.microsoft.com/fr-fr/azure/role-based-access-control/built-in-roles",
   "entra": "https://learn.microsoft.com/fr-fr/entra/identity/role-based-access-control/permissions-reference"
  },
  "azure": {
   "00482a5a-887f-4fb3-b363-3b7fe8e74483": {
-   "name": "Key Vault Administrateur",
+   "name": "Key Vault Administrator",
    "description": "Permet d’effectuer toutes les opérations du plan de données sur un coffre de clés et tous les objets qu’il contient, notamment les certificats, les clés et les secrets. Ne permet pas de gérer les ressources du coffre de clés ou les attributions de rôles. Fonctionne uniquement pour les coffres de clés qui utilisent le modèle d'autorisation « Azure contrôle d'accès en fonction du rôle »."
   },
   "00493d72-78f6-4148-b6c5-d3ce8e4799dd": {
-   "name": "Azure Arc rôle d’utilisateur du cluster Kubernetes activé",
+   "name": "Rôle utilisateur du cluster Kubernetes activé Azure Arc",
    "description": "Répertorier les actions relatives aux identifiants de l’utilisateur du cluster."
   },
   "00c29273-979b-4161-815c-10b084fb9324": {
-   "name": "Opérateur de sauvegarde",
+   "name": "Opérateur de secours",
    "description": "Permet de gérer des services de sauvegarde, à l’exception de la suppression de la sauvegarde, de la création de coffres et de l’octroi d’autorisations d’accès à d’autres personnes"
   },
   "028f4ed7-e2a9-465e-a8f4-9c0ffdfdc027": {
-   "name": "Lecteur Data Box",
+   "name": "Data Box Reader",
    "description": "Vous permet de gérer le service Data Box, mais ne permet pas de créer une commande, de modifier les détails d’une commande ou d’octroyer l’accès à d’autres personnes."
   },
   "02ca0879-e8e4-47a5-a61e-5c618b76e64a": {
-   "name": "Administrateur de mise à jour d’appareil",
+   "name": "Administrateur de mise à jour de l’appareil",
    "description": "Vous accorde un accès total aux opérations de gestion et de contenu"
   },
   "0336e1d3-7a87-462b-b6db-342b63f7802c": {
-   "name": "opérateur d’entrée de cluster Azure Red Hat OpenShift",
+   "name": "Azure Red Hat OpenShift Cluster Ingress Operator",
    "description": "Gérez et configurez le routeur OpenShift."
   },
   "0358943c-7e01-48ba-8889-02cc51d78637": {
-   "name": "opérateur d’API machine Azure Red Hat OpenShift",
+   "name": "Azure Red Hat OpenShift Machine API Operator",
    "description": "Gérez le cycle de vie des définitions de ressources personnalisées à usage spécifique (CRD), des contrôleurs et des objets RBAC Azure qui étendent l’API Kubernetes pour déclarer l’état souhaité des machines dans un cluster."
   },
   "0378884a-3af5-44ab-8323-f5b22f9f3c98": {
-   "name": "Administrateur de contenu de mise à jour d’appareil",
+   "name": "Administrateur de contenu de mise à jour des périphériques",
    "description": "Vous accorde l’accès total aux opérations de contenu"
   },
   "03a6d094-3444-4b3d-88af-7477090a9e5e": {
-   "name": "Contributeur de compte de systèmes intelligents",
+   "name": "Contributeur de compte Intelligent Systems",
    "description": "Permet de gérer des comptes de systèmes intelligents, mais pas d’y accéder."
   },
   "04165923-9d83-45d5-8227-78b77b0a687e": {
-   "name": "Lecteur AccessKey SignalR",
+   "name": "Lecteur de clés d’accès SignalR",
    "description": "Lire SignalR Service clés d’accès"
   },
   "05352d14-a920-4328-a0de-4cbe7430e26b": {
-   "name": "lecteur de solutions SAP Azure Center pour SAP",
+   "name": "Lecteur de solutions Azure Center pour SAP",
    "description": "Ce rôle fournit un accès en lecture à toutes les fonctionnalités de Azure Center pour les solutions SAP."
   },
   "056cd41c-7e88-42e1-933e-88ba6a50c9c3": {
-   "name": "Gestionnaire de sécurité SQL",
+   "name": "SQL Security Manager",
    "description": "Vous permet de gérer les stratégies de sécurité des serveurs et bases de données SQL, mais pas d’y accéder."
   },
+  "06927065-6e3c-475e-b565-1dd2c3a93b60": {
+   "name": "Azure Arc Kubernetes Reader",
+   "description": "Affichez toutes les ressources dans le cluster/l’espace de noms, à l’exception des secrets."
+  },
   "082f0a83-3be5-4ba1-904c-961cca79b387": {
-   "name": "Contributeur de virtualisation de bureau",
+   "name": "Contributeur à la virtualisation des postes de travail",
    "description": "Contributeur de virtualisation de bureau."
   },
   "08954f03-6346-4c2e-81c0-ec3a5cfae23b": {
-   "name": "Débogueur de capture instantanée Application Insights",
+   "name": "Débogueur de snapshots Application Insights",
    "description": "Autorise l’utilisateur à consulter et à télécharger les instantanés de débogage collectés à l’aide du Débogueur de capture instantanée Application Insights. Ces autorisations ne sont pas incluses dans les rôles de Propriétaire et de Contributeur. Lorsque vous donnez aux utilisateurs le rôle Débogueur de capture instantanée Application Insights, vous devez leur accorder directement le rôle. Le rôle n’est pas reconnu lorsqu’il est ajouté à un rôle personnalisé."
   },
   "08bbd89e-9f13-488c-ac41-acfcb10c90ab": {
-   "name": "Key Vault Utilisateur de publication du service de chiffrement",
+   "name": "Utilisateur de la publication du service Key Vault Crypto",
    "description": "Clés de mise en production. Fonctionne uniquement pour les coffres de clés qui utilisent le modèle d'autorisation « Azure contrôle d'accès en fonction du rôle »."
   },
   "08d4c71a-cc63-4ce4-a9c8-5dd251b4d619": {
-   "name": "Azure Opérateur de stockage de conteneurs",
+   "name": "Opérateur de stockage Azure Container",
    "description": "Activez une identité managée pour effectuer des opérations de stockage de conteneurs Azure, telles que gérer des machines virtuelles et gérer des réseaux virtuels."
   },
   "090c5cfd-751d-490a-894a-3ce6f1109419": {
-   "name": "Azure Service Bus Propriétaire des données",
+   "name": "Azure Service Bus Data Owner",
    "description": "Permet un accès complet aux ressources Azure Service Bus."
   },
   "09267e11-2e06-40b5-8fe4-68cea20794c9": {
-   "name": "Azure Contributeur d’informations d’identification du Registre des appareils",
+   "name": "Contributeur aux identifiants du registre des appareils Azure",
    "description": "Permet un accès complet pour gérer les informations d’identification et les stratégies dans Azure’espace de noms Device Registry."
   },
   "0a5ae4ab-0d65-4eeb-be61-29fc9b54394b": {
-   "name": "Entraîneur Cognitive Services Custom Vision",
+   "name": "Cognitive Services Vision Trainer personnalisé",
    "description": "Afficher, modifier les projets et entraîner les modèles, avec la possibilité de publier, d’annuler la publication et d’exporter les modèles. Les entraîneurs ne peuvent pas créer ni supprimer le projet."
   },
   "0a9a7e1f-b9d0-4cc4-a60d-0319b160aaa3": {
-   "name": "Contributeur aux données de table de stockage",
+   "name": "Contributeur de données de table de stockage",
    "description": "Permet de lire, d’écrire et de supprimer l’accès aux tables et entités stockage Azure"
   },
   "0ab0b1a8-8aac-4efd-b8c2-3ee1fb270be8": {
-   "name": "Azure Kubernetes Service rôle d’administrateur de cluster",
+   "name": "Azure Kubernetes Service Cluster Admin Role",
    "description": "Répertorie les actions relatives aux identifiants de l’administrateur du cluster."
   },
   "0ab34830-df19-4f8c-b84e-aa85b8afa6e8": {
-   "name": "Azure Front Door Contributeur de domaine",
+   "name": "Azure Front Door Domain Contributor",
    "description": "Pour une utilisation interne dans Azure. Peut gérer Azure Front Door domaines, mais ne peut pas accorder l'accès à d'autres utilisateurs."
   },
   "0ad04412-c4d5-4796-b79c-f76d14c8d402": {
-   "name": "Contributeur de données Durable Task",
+   "name": "Contributeur de données de tâches durables",
    "description": "Rôle Durable Task pour toutes les opérations d’accès aux données."
   },
   "0b962ed2-6d56-471c-bd5f-3477d83a7ba4": {
-   "name": "Azure Abonné aux rubriques système de notifications de ressources",
+   "name": "Sujets du système de notifications de ressources Azure Abonné",
    "description": "Vous permet de créer des rubriques système et des abonnements aux événements sur toutes les rubriques système exposées actuellement et à l’avenir par Azure Notifications de ressources"
   },
   "0c34c906-8d99-4cb7-8bb7-33f5b0a1a799": {
-   "name": "Contributeur d’espace de travail API Management",
+   "name": "Contributeur pour l’espace de travail de gestion d’API",
    "description": "Peut gérer l’espace de travail et l’affichage, mais pas modifier ses membres. Ce rôle doit être attribué sur l’étendue de l’espace de travail."
   },
   "0c867c2a-1d8c-454a-a3db-ab2ea1bdc8bb": {
-   "name": "Contributeur de partage SMB de données de fichier de stockage",
+   "name": "Contributeur SMB de partage de données de fichiers de stockage",
    "description": "Permet de lire, d’écrire et de supprimer l’accès sur les fichiers/répertoires dans Azure partages de fichiers. Ce rôle n’a pas d’équivalent intégré sur Windows serveurs de fichiers."
   },
   "0d7aedc0-15fd-4a67-a412-efad370c947e": {
-   "name": "opérateur de stockage de fichiers Azure Red Hat OpenShift",
+   "name": "Azure Red Hat OpenShift File Storage Operator",
    "description": "Installez des pilotes CSI (Container Storage Interface) qui permettent à votre cluster d’utiliser Azure Files. Définissez les valeurs par défaut de stockage à l’échelle du cluster OpenShift pour garantir qu’une storageclass par défaut existe pour les clusters."
   },
   "0db238c4-885e-4c4f-a933-aa2cef684fca": {
-   "name": "Azure Front Door Lecteur secret",
+   "name": "Azure Front Door Secret Reader",
    "description": "Pour une utilisation interne dans Azure. Peut afficher Azure Front Door secrets, mais ne peut pas apporter de modifications."
   },
   "0e5f05e5-9ab9-446b-b98d-1e2157c94125": {
-   "name": "Opérateur de requête de quota",
+   "name": "Opérateur de demande de quota",
    "description": "Lire et créer des requêtes de quota, obtenir l’état de la requête de quota et créer des tickets de support."
   },
   "0e75ca1e-0464-4b4d-8b93-68208a576181": {
-   "name": "Contributeurs Speech de Cognitive Services",
+   "name": "Contributeur vocal des services cognitifs",
    "description": "Accès total aux projets Speech, y compris la lecture, l’écriture et la suppression de toutes les entités, pour les tâches de reconnaissance vocale en temps réel et de transcription par lots, la synthèse vocale en temps réel et les tâches audio longues, la parole personnalisée et la voix personnalisée."
   },
   "0f37683f-2463-46b6-9ce7-9b788b988ba2": {
-   "name": "Administrateur Automation de conformité des applications",
+   "name": "Administrateur de l’automatisation de la conformité des applications",
    "description": "Permet de gérer l’outil Automation de conformité des applications pour Microsoft 365"
   },
   "0f99d363-226e-4dca-9920-b807cf8e1a5f": {
-   "name": "Azure Front Door Lecteur de domaine",
+   "name": "Azure Front Door Domain Reader",
    "description": "Pour une utilisation interne dans Azure. Peut afficher Azure Front Door domaines, mais ne peut pas apporter de modifications."
   },
   "0fa44ee9-7a7d-466b-9bb2-2bf446b1204d": {
@@ -138,20 +142,20 @@
    "description": "Lecteur d’espace de travail de virtualisation de bureau."
   },
   "10745317-c249-44a1-a5ce-3a4353c0bbd8": {
-   "name": "Lecteur de données du service de provisionnement des appareils",
+   "name": "Lecteur de données du service de provisionnement de périphériques",
    "description": "Permet un accès en lecture complet aux propriétés du plan de données du service de provisionnement des appareils."
   },
   "11076f67-66f6-4be0-8f6b-f0609fd05cc9": {
-   "name": "Azure Batch Lecteur de compte",
+   "name": "Azure Batch Account Reader",
    "description": "Vous permet d’afficher toutes les ressources, y compris les pools et les travaux dans le compte Batch."
   },
   "12338af0-0e69-4776-bea7-57ae8d297424": {
-   "name": "Key Vault Utilisateur crypto",
+   "name": "Key Vault Crypto User",
    "description": "Permet d’effectuer des opérations de chiffrement à l’aide de clés. Fonctionne uniquement pour les coffres de clés qui utilisent le modèle d'autorisation « Azure contrôle d'accès en fonction du rôle »."
   },
   "12675fd7-7f59-493f-9201-f7944860a2f1": {
-   "name": "Azure Device Registry Administrator",
-   "description": "Azure Device Registry Administrator"
+   "name": "Administrateur du registre des périphériques Azure",
+   "description": "Administrateur du registre des périphériques Azure"
   },
   "12cf5a90-567b-43ae-8102-96cf46c7d9b4": {
    "name": "Propriétaire du service Web PubSub",
@@ -162,15 +166,15 @@
    "description": "Accorde l’accès en lecture aux données d’index Recherche cognitive Azure."
   },
   "14b46e9e-c2b7-41b4-b07b-48a6ebf60603": {
-   "name": "Key Vault Agent de chiffrement",
+   "name": "Key Vault Crypto Officer",
    "description": "Permet d’effectuer une action sur les clés d’un coffre de clés, sauf gérer des autorisations. Fonctionne uniquement pour les coffres de clés qui utilisent le modèle d'autorisation « Azure contrôle d'accès en fonction du rôle »."
   },
   "150f5e0c-0603-4f03-8c7f-cf70034c4e90": {
-   "name": "Videur de données",
+   "name": "Data Purger",
    "description": "Supprimez les données privées d’un espace de travail Log Analytics."
   },
   "175b81b9-6e0d-490a-85e4-0d422273c10c": {
-   "name": "Lecteur App Configuration",
+   "name": "Lecteur de configuration d’applications",
    "description": "Accorde l’autorisation d’effectuer des opérations de lecture pour les ressources App Configuration. Ce rôle n’accorde pas l’accès aux ressources du plan de données, telles que les valeurs clés, les instantanés et les indicateurs de fonctionnalité."
   },
   "17d1049b-9a84-46fb-8f53-869881c3d3ab": {
@@ -178,19 +182,19 @@
    "description": "Permet la gestion des comptes de stockage. Fournit un accès à la clé de compte, qui peut être utilisée pour accéder aux données par le biais de l’autorisation de clé partagée."
   },
   "1823dd4f-9b8c-4ab6-ab4e-7397a3684615": {
-   "name": "Utilisateur du registre AzureML",
+   "name": "AzureML Registry User",
    "description": "Peut effectuer toutes les actions sur les ressources du Registre Machine Learning Services, ainsi que sur obtenir des ressources de Registre."
   },
   "18500a29-7fe2-46b2-a342-b16a415e101d": {
-   "name": "Contributeur de HSM managé",
+   "name": "Contributeur HSM géré",
    "description": "Vous permet de gérer des pools de HSM managé, mais pas d’y accéder."
   },
   "188a0f2f-5c9e-469b-ae67-2aa5ce574b94": {
-   "name": "Contributeur des collections de travaux du planificateur",
+   "name": "Contributeur des collections de tâches du planificateur",
    "description": "Vous permet de gérer des collections de tâches du planificateur, mais pas d’y accéder."
   },
   "18ab4d3d-a1bf-4477-8ad9-8359bc988f69": {
-   "name": "Azure Admin du cluster RBAC Kubernetes Fleet Manager",
+   "name": "Azure Kubernetes Fleet Manager RBAC Cluster Admin",
    "description": "Accorde un accès en lecture/écriture à toutes les ressources Kubernetes dans le hub de cluster géré par la flotte."
   },
   "18d7d88d-d35e-4fb5-a5c3-7773c20a72d9": {
@@ -198,47 +202,47 @@
    "description": "Vous permet de gérer l’accès utilisateur aux ressources Azure."
   },
   "18e40d4e-8d2e-438d-97e1-9528336e149c": {
-   "name": "Utilisateur des Environnements de déploiement",
+   "name": "Utilisateur des environnements de déploiement",
    "description": "Fournit l’accès à la gestion des ressources d’environnement."
   },
   "18e81cdc-4e98-4e29-a639-e7d10c5a6226": {
-   "name": "Lecteur LUIS de Cognitive Services",
+   "name": "Cognitive Services LUIS Reader",
    "description": "Dispose d’un accès aux fonctions de lecture et de test sous LUIS."
   },
   "19d36063-d00b-4ea5-a1ac-a7c4926a0b78": {
-   "name": "Lecteur de l’espace de travail playwright",
+   "name": "Playwright Workspace Reader",
    "description": "Affichez et répertoriez toutes les ressources et tests de l’espace de travail Playwright, mais ne pouvez pas apporter de modifications."
   },
   "19e7f393-937e-4f77-808e-94535e297925": {
-   "name": "Lecteur des données en file d’attente de stockage",
+   "name": "Lecteur de données de file d’attente de stockage",
    "description": "Lire et répertorier stockage Azure files d’attente et messages de file d’attente. Pour savoir quelles actions sont requises pour une certaine opération de données, consultez Autorisations pour appeler des opérations de données."
   },
   "1a40e87e-6645-48e0-b27a-0b115d849a20": {
-   "name": "opérateur Chaos Studio",
+   "name": "Opérateur de Chaos Studio",
    "description": "Peut exécuter et afficher des détails pour les expériences, mais ne peut pas créer d’expériences ou gérer des cibles et fonctionnalités."
   },
   "1a928ab0-1fee-43cf-9266-f9d8c22a8ddb": {
-   "name": "Lecteur de sécurité d’intégrité du service",
+   "name": "Lecteur de sécurité de santé de service",
    "description": "Octroie des autorisations pour afficher les informations de sécurité sensibles présentes dans les événements d’intégrité du service"
   },
   "1afdec4b-e479-420e-99e7-f82237c7c5e6": {
-   "name": "Azure Kubernetes Service Utilisateur de surveillance du cluster",
+   "name": "Azure Kubernetes Service Cluster Monitoring User",
    "description": "Listez l’action d’identifiants de l’utilisateur de surveillance des clusters."
   },
   "1b32c00b-7eff-4c22-93e6-93d11d72d2d8": {
-   "name": "Lecteur Container Apps ManagedEnvironments",
+   "name": "Lecteur d’environnements gérés pour conteneurs d’applications",
    "description": "Accès en lecture à ContainerApps managedenvironments."
   },
   "1c0163c0-47e6-4577-8991-ea5c82e286e4": {
-   "name": "Connexion de l’administrateur aux machines virtuelles",
+   "name": "Connexion administrateur de machine virtuelle",
    "description": "Afficher Machines Virtuelles dans le portail et se connecter en tant qu’administrateur"
   },
   "1c9b6475-caf0-4164-b5a1-2142a7116f4b": {
-   "name": "Contributeur de spec de modèle",
+   "name": "Contributeur au spec du modèle",
    "description": "Autorise l’accès total aux opérations de spec de modèle au niveau de l’étendue affectée."
   },
   "1cfa4eac-9a23-481c-a793-bfb6958e836b": {
-   "name": "Azure Migrate Exécuter un expert",
+   "name": "Azure Migrate Execute Expert",
    "description": "Octroie un accès restreint sur un projet Azure Migrate pour effectuer uniquement des opérations liées à la migration, notamment la réplication, l’exécution des migrations de test, le suivi et la surveillance de la progression de la migration et l’initiation des migrations sans agent et basées sur des agents."
   },
   "1cfa4eac-9a23-481c-a793-bfb6958e836c": {
@@ -254,31 +258,31 @@
    "description": "Vous permet de gérer les opérations EventGrid."
   },
   "1e7ca9b1-60d1-4db8-a914-f2ca1ff27c40": {
-   "name": "Scanneur de données Defender pour le stockage",
+   "name": "Defender pour l’analyseur de données de stockage",
    "description": "Accorde l’accès aux blobs de lecture et à la mise à jour des balises d’index. Ce rôle est utilisé par le scanneur de données de Defender pour le stockage."
   },
   "1ec5b3c1-b17e-4e25-8312-2acb3c3c5abf": {
-   "name": "Testeur de requête Stream Analytics",
+   "name": "Testeur de requêtes Stream Analytics",
    "description": "Vous permet d’effectuer des tests de requête sans créer de tâche Stream Analytics"
   },
   "1ef6a3be-d0ac-425d-8c01-acb62866290b": {
-   "name": "Administrateur de partage de galerie de calcul",
+   "name": "Administrateur du partage de la galerie de calcul",
    "description": "Ce rôle permet à l’utilisateur de partager la galerie avec un autre abonnement/locataire ou de le partager auprès du public."
   },
   "1f135831-5bbe-4924-9016-264044c00788": {
-   "name": "Windows 365 Contributeur d’interface réseau",
+   "name": "Contributeur de l’interface réseau Windows 365",
    "description": "Ce rôle est utilisé par Windows 365 pour approvisionner les ressources réseau requises et joindre des machines virtuelles hébergées par Microsoft aux interfaces réseau."
   },
   "21090545-7ca7-4776-b22c-e363652d74d2": {
-   "name": "Key Vault Lecteur",
+   "name": "Key Vault Reader",
    "description": "Permet de lire les métadonnées des coffres de clés et de leurs certificats, clés et secrets. Ne permet pas de lire des valeurs sensibles, telles que des contenus secrets ou des documents clés. Fonctionne uniquement pour les coffres de clés qui utilisent le modèle d'autorisation « Azure contrôle d'accès en fonction du rôle »."
   },
   "21efdde3-836f-432b-bf3d-3e8e734d4b2b": {
-   "name": "Contributeur d’espace de travail de virtualisation de bureau",
+   "name": "Contributeur de l’espace de travail de virtualisation de bureau",
    "description": "Contributeur d’espace de travail de virtualisation de bureau."
   },
   "22926164-76b3-42b3-bc55-97df8dab3e41": {
-   "name": "Administrateur Grafana",
+   "name": "Grafana Admin",
    "description": "Gérer les paramètres à l’échelle du serveur et gérer l’accès aux ressources telles que les organisations, les utilisateurs et les licences."
   },
   "230815da-be43-4aae-9cb4-875f7bd000aa": {
@@ -286,155 +290,155 @@
    "description": "Vous permet de gérer Azure Cosmos DB comptes, mais pas d’y accéder. Empêche d’accéder aux clés de compte et aux chaînes de connexion."
   },
   "233ca253-b031-42ff-9fba-87ef12d6b55f": {
-   "name": "Azure Kubernetes Service Rôle d’utilisateur du cluster Arc",
+   "name": "Azure Kubernetes Service Arc Cluster User Role",
    "description": "Répertorie les actions relatives aux identifiants de l’utilisateur du cluster."
   },
   "2414bbcf-6497-4faf-8c65-045460748405": {
-   "name": "Lecteur EventGrid EventSubscription",
+   "name": "Lecteur d’abonnement EventGrid",
    "description": "Vous permet de lire les abonnements aux événements EventGrid."
   },
   "25211fc6-dc78-40b6-b205-e4ac934fd9fd": {
-   "name": "Azure Spring Apps rôle lecteur de modèle de fichier de configuration du service de configuration d’application",
+   "name": "Rôle de lecture de motifs de configuration du service de configuration du service de configuration Azure Spring Apps",
    "description": "Lire le contenu du modèle de fichier de configuration pour le service de configuration d’application dans Azure Spring Apps"
   },
   "25fbc0a9-bd7c-42a3-aa1a-3b75d497ee68": {
-   "name": "Contributeur Cognitive Services",
+   "name": "Contributeur aux services cognitifs",
    "description": "Vous permet de créer, lire, mettre à jour, supprimer et gérer les clés de Cognitive Services."
   },
   "26baccc8-eea7-41f1-98f4-1762cc7f685d": {
-   "name": "expéditeur Azure Relay",
+   "name": "Azure Relay Sender",
    "description": "Permet d’envoyer l’accès aux ressources Azure Relay."
   },
   "26e0b698-aa6d-4085-9386-aadae190014d": {
-   "name": "écouteur Azure Relay",
+   "name": "Azure Relay Listener",
    "description": "Permet d’écouter l’accès aux ressources Azure Relay."
   },
   "2787bf04-f1f5-4bfe-8383-c8a24483ee38": {
-   "name": "propriétaire Azure Relay",
+   "name": "Azure Relay Owner",
    "description": "Permet un accès complet aux ressources Azure Relay."
   },
   "289d8817-ee69-43f1-a0af-43a45505b488": {
-   "name": "Azure Kubernetes Service Contributeur d’espace de noms",
+   "name": "Azure Kubernetes Service Namespace Contributor",
    "description": "Permet aux utilisateurs de créer et de gérer des ressources d’espace de noms Azure Kubernetes Service."
   },
   "28bf596f-4eb7-45ce-b5bc-6cf482fec137": {
-   "name": "Contributeur de verrous",
+   "name": "Contributeur à Locks",
    "description": "Peut gérer les opérations de verrouillage."
   },
   "29093635-9924-4f2c-913b-650a12949526": {
-   "name": "Lecteur du jeu d’informations d’identification de Container Registry",
+   "name": "Lecteur d’ensemble d’identifiants de registre de conteneurs",
    "description": "Lisez la configuration des jeux d’informations d’identification dans Container Registry. Cette autorisation n'autorise pas l'affichage du contenu dans Azure coffre de clés uniquement au sein de Container Registry. Cette autorisation n’accorde pas l’autorisation de lire les règles de cache."
   },
   "29e2da8a-229c-4157-8ae8-cc72fc506b74": {
-   "name": "Lecteur Chaos Studio",
+   "name": "Chaos Studio Reader",
    "description": "Peut afficher les cibles, fonctionnalités, expériences et détails de l’expérience."
   },
   "2a1e307c-b015-4ebd-883e-5b7698a07328": {
-   "name": "Enregistreur de référentiel de Container Registry",
+   "name": "Rédacteur de référentiel de registre de conteneurs",
    "description": "Permet l’accès en lecture et en écriture aux référentiels Azure Container Registry, mais à l’exclusion de la liste des catalogues."
   },
   "2a2b9908-6ea1-4ae2-8e65-a410df84e7d1": {
-   "name": "Lecteur des données blob de stockage",
+   "name": "Lecteur de données de blocs de stockage",
    "description": "Lire et répertorier des conteneurs et des objets blob stockage Azure. Pour savoir quelles actions sont requises pour une certaine opération de données, consultez Autorisations pour appeler des opérations de données."
   },
   "2a5c394f-5eb7-4d4f-9c8e-e8eae39faebc": {
-   "name": "Lecteur de services de labo",
+   "name": "Lab Services Reader",
    "description": "Vous permet de consulter, mais pas de changer, tous les plans de labo et toutes les ressources de labo."
   },
   "2a94a2fd-3c4f-45d1-847d-6585ba88af94": {
-   "name": "Lecteur d’analyse du microprogramme",
+   "name": "Lecteur d’analyse de firmware",
    "description": "Afficher les images du microprogramme, mais pas les charger ou effectuer une configuration d’espace de travail"
   },
   "2ad6aaab-ead9-4eaa-8ac5-da422f562408": {
-   "name": "Opérateur d’hôte de session de virtualisation de bureau",
+   "name": "Opérateur hôte de session de virtualisation de bureau",
    "description": "Opérateur d’hôte de session de virtualisation de bureau."
   },
   "2b629674-e913-4c01-ae53-ef4638d8f975": {
-   "name": "Azure Event Hubs Expéditeur de données",
+   "name": "Azure Event Hubs Data Sender",
    "description": "Permet d’envoyer l’accès aux ressources Azure Event Hubs."
   },
   "2bed379c-9fba-455b-99e4-6b911073bcf2": {
-   "name": "Contributeur de flotte de calcul",
+   "name": "Contributeur de Compute Fleet",
    "description": "Permet aux utilisateurs de gérer les ressources de la flotte de calcul."
   },
   "2c56ea50-c6b3-40a6-83c0-9d98858bc7d2": {
-   "name": "Lecteur du registre de schémas",
+   "name": "Lecteur de registre de schéma",
    "description": "Lire et répertorier les groupes et schémas de registres de schémas."
   },
   "2cc479cb-7b4d-49a8-b449-8c00fd0f0a4b": {
-   "name": "Contributeur de plan web",
+   "name": "Contributeur de forfait Web",
    "description": "Gérez les plans web pour les sites web. Ne vous permet pas d’attribuer des rôles dans Azure RBAC."
   },
   "2d84a65a-63b2-4343-bbb6-31105d857bc1": {
-   "name": "Utilisateur standard de l’agent SRE",
+   "name": "Utilisateur standard SRE Agent",
    "description": "Accorde l’accès à interagir avec l’agent SRE pour trier les incidents et exécuter des diagnostics."
   },
   "2efddaa5-3f1f-4df3-97df-af3f13818f4c": {
-   "name": "Contributeur de référentiel de Container Registry",
+   "name": "Contributeur au dépôt du registre des conteneurs",
    "description": "Permet de lire, d’écrire et de supprimer l’accès aux référentiels Azure Container Registry, mais à l’exclusion de la liste des catalogues."
   },
   "3015e5ed-6856-4ab3-b2f0-b8492aa30ca6": {
-   "name": "Azure Contributeur Redis managé",
+   "name": "Azure Managed Redis Contributor",
    "description": "Créez et gérez Azure ressources Redis gérées. Impossible de lire ou d’écrire des données stockées dans le cache."
   },
   "30b27cfc-9c84-438e-b0ce-70e35255df80": {
-   "name": "Azure Lecteur RBAC Kubernetes Fleet Manager",
+   "name": "Azure Kubernetes Fleet Manager RBAC Reader",
    "description": "Accorde un accès en lecture seule à la plupart des ressources Kubernetes au sein d’un espace de noms dans le hub de cluster géré par la flotte. Ce rôle n’autorise pas l’affichage des rôles ni des liaisons de rôles. Il n’autorise pas l’affichage des secrets, car la lecture du contenu de Secrets donne accès aux informations d’identification ServiceAccount dans l’espace de noms, ce qui permet l’accès aux API comme n’importe quel ServiceAccount dans l’espace de noms (une forme d’élévation de privilèges). L’application de ce rôle à l’étendue du cluster fournit un accès à tous les espaces de noms."
   },
   "312a565d-c81f-4fd8-895a-4e21e48d571c": {
-   "name": "Contributeur du service API Management",
+   "name": "Contributeur du service de gestion d’API",
    "description": "Peut gérer le service et les API"
   },
   "32e6a4ec-6095-4e37-b54b-12aa350ba81f": {
-   "name": "Contributeur de groupe de services",
+   "name": "Contributeur au groupe de service",
    "description": "Gérez tous les aspects des groupes de services et des relations, mais ne vous permet pas d’attribuer des rôles."
   },
   "331c37c6-af14-46d9-b9f4-e1909e1b95a0": {
-   "name": "Administrateur de projet DevCenter",
+   "name": "Administrateur Project DevCenter",
    "description": "Fournit l’accès à la gestion des ressources de projet."
   },
   "34013b0a-565b-43aa-8755-1b7c286f6cf7": {
-   "name": "Administrateur de gestion des machines essentielles",
+   "name": "Administrateur essentiel de gestion des machines",
    "description": "Peut gérer les ressources Essential Machine Management pour les abonnements"
   },
   "3498e952-d568-435e-9b2c-8d77e338d7f7": {
-   "name": "Azure Kubernetes Service Administrateur RBAC",
+   "name": "Azure Kubernetes Service RBAC Admin",
    "description": "Gérez toutes les ressources sous le cluster/l’espace de noms, à l’exception de la mise à jour ou de la suppression de quotas de ressources et d’espaces de noms."
   },
   "34e09817-6cbe-4d01-b1a2-e0eac5743d41": {
-   "name": "cluster Kubernetes - Intégration Azure Arc",
+   "name": "Kubernetes Cluster - Azure Arc Onboarding",
    "description": "Définition de rôle pour autoriser tout utilisateur/service à créer une ressource connectedClusters"
   },
   "350f8d15-c687-4448-8ae1-157740a3936d": {
-   "name": "Administration des paramètres de hiérarchie",
+   "name": "Administrateur des paramètres hiérarchiques",
    "description": "Permet aux utilisateurs de modifier et de supprimer des paramètres de hiérarchie"
   },
   "358470bc-b998-42bd-ab17-a7e34c199c0f": {
-   "name": "Contributeur Container Apps",
+   "name": "Contributeur aux applications conteneurs",
    "description": "Gestion complète de Container Apps, notamment la création, la suppression et les mises à jour."
   },
   "35c49d44-ccc1-4b18-8267-cfb3bacdd396": {
-   "name": "Contributeur de partage de données de stockage",
+   "name": "Contributeur de stockage DataShare",
    "description": "Permet de créer et de gérer des partages de données de stockage pour partager des données à partir de comptes de stockage sur place. Ce rôle est en préversion et susceptible d’être changé."
   },
   "361898ef-9ed1-48c2-849c-a832951106bb": {
-   "name": "Lecteur Domain Services",
+   "name": "Lecteur de services de domaine",
    "description": "Peut afficher Azure services de domaine AD et les configurations réseau associées"
   },
   "36243c78-bf99-498c-9df9-86d9f8d28608": {
-   "name": "Contributeur de stratégie de ressource",
+   "name": "Contributeur aux politiques de ressources",
    "description": "Utilisateurs dotés de droits pour créer ou modifier une stratégie de ressource, créer un ticket de support et lire des ressources ou la hiérarchie."
   },
   "3913510d-42f4-4e42-8a64-420c390055eb": {
-   "name": "Publication des mesures de surveillance",
+   "name": "Monitoring Metrics Publisher",
    "description": "Permet de publier des métriques sur des ressources Azure"
   },
   "392ae280-861d-42bd-9ea5-08ee6d83b80e": {
-   "name": "Lecteur de spec de modèle",
+   "name": "Lecteur de spécifications de modèles",
    "description": "Autorise l’accès en lecture aux specs de modèle au niveau de l’étendue affectée."
   },
   "39bc4728-0917-49c7-9d2c-d95423bc2eb4": {
-   "name": "Lecteur de sécurité",
+   "name": "Security Reader",
    "description": "Afficher les autorisations pour Microsoft Defender for Cloud. Peut afficher les recommandations, les alertes, une stratégie de sécurité et les états de sécurité, mais ne peut pas apporter de modifications. Pour Microsoft Defender pour IoT, consultez Azure rôles d’utilisateur pour la surveillance OT et Enterprise IoT."
   },
   "3ae3fb29-0000-4ccd-bf80-542e7b26e081": {
@@ -442,23 +446,23 @@
    "description": "Afficher et lister tous les tests de charge et les ressources de test de charge, mais ne peut pas apporter de modifications"
   },
   "3afb7f49-54cb-416e-8c09-6dc049efa503": {
-   "name": "Azure opérateur de déploiement d’inférence IA",
+   "name": "Opérateur de déploiement Azure AI Inference",
    "description": "Peut effectuer toutes les actions requises pour créer un déploiement de ressources au sein d’un groupe de ressources."
   },
   "3b03c2da-16b3-4a49-8834-0f8130efdd3b": {
-   "name": "Log Analytics Lecteur de données",
+   "name": "Log Analytics Data Reader",
    "description": "Log Analytics Lecteur de données peut interroger et rechercher les journaux d’activité qu’il est autorisé à afficher sur Log Analytics espaces de travail et tables"
   },
   "3b20f47b-3825-43cb-8114-4bd2201156a8": {
-   "name": "Utilisateur Metrics Advisor Cognitive Services",
+   "name": "Utilisateur du Cognitive Services Metrics Advisor",
    "description": "Accès au projet."
   },
   "3bc748fc-213d-45c1-8d91-9da5725539b9": {
-   "name": "Contributeur et administrateur de configuration d’accès aux données Container Registry",
+   "name": "Contributeur du registre des conteneurs et administrateur de configuration de l’accès aux données",
    "description": "Fournit des autorisations pour créer, répertorier et mettre à jour des registres de conteneurs et des propriétés de configuration de registre. Fournit des autorisations pour configurer l’accès aux données, telles que les informations d’identification de l’utilisateur administrateur, les mappages d’étendue et les jetons, qui peuvent être utilisés pour lire, écrire ou supprimer des référentiels et images. Ne fournit pas d’autorisations directes pour lire, répertorier ou écrire le contenu du registre, y compris les référentiels et images. Ne fournit pas d’autorisations pour modifier le contenu du plan de données, comme les importations, le cache d’artefacts ou la synchronisation et les pipelines de transfert. Ne fournit pas d’autorisations pour la gestion des tâches."
   },
   "3d24a3a0-c154-4f6f-a5ed-adc8e01ddb74": {
-   "name": "Acheteur de plan d’économies",
+   "name": "Acheteur de plan d’épargne",
    "description": "Vous permet d’acheter des plans d’économies"
   },
   "3db33094-8700-4567-8da5-1501d4e7e843": {
@@ -466,31 +470,31 @@
    "description": "Ce rôle permet à l’utilisateur ou au principal de lire et d’exporter des données FHIR"
   },
   "3e150937-b8fe-4cfb-8069-0eaf05ecd056": {
-   "name": "répondeur Microsoft Sentinel",
+   "name": "Microsoft Sentinel Responder",
    "description": "répondeur Microsoft Sentinel"
   },
   "3e5e47e6-65f7-47ef-90b5-e5dd4d455f24": {
-   "name": "Lecteur de sauvegarde de disque",
+   "name": "Lecteur de sauvegarde sur disque",
    "description": "Fournit une autorisation sur le coffre de sauvegarde pour effectuer une sauvegarde de disque."
   },
   "3f2eb865-5811-4578-b90a-6fc6fa0df8e5": {
-   "name": "Azure Front Door Contributeur secret",
+   "name": "Azure Front Door Secret Contributor",
    "description": "Pour une utilisation interne dans Azure. Peut gérer Azure Front Door secrets, mais ne peut pas accorder l'accès à d'autres utilisateurs."
   },
   "3f88fce4-5892-4214-ae73-ba5294559913": {
-   "name": "Enregistreur de données FHIR",
+   "name": "Rédacteur de données FHIR",
    "description": "Ce rôle permet à l’utilisateur ou au principal de lire et d’écrire des données FHIR"
   },
   "40c5ff49-9181-41f8-ae61-143b0e78555e": {
-   "name": "Contributeur marche/arrêt de virtualisation de bureau",
+   "name": "Contributeur Virtualisation de bureau Mise en marche et désactivée",
    "description": "Fournissez l’autorisation au fournisseur de ressources Azure Virtual Desktop de démarrer et d’arrêter des machines virtuelles."
   },
   "41077137-e803-4205-871c-5a86e6a753b4": {
-   "name": "Contributeur de blueprint",
+   "name": "Contributeur à Blueprint",
    "description": "Peut gérer les définitions de blueprint, mais ne peut pas les attribuer."
   },
   "41e04612-9dac-4699-a02b-c82ff2cc3fb5": {
-   "name": "Visionneuse limitée Grafana",
+   "name": "Graphana Limited Viewer",
    "description": "Afficher la page d’accueil."
   },
   "420fcaa2-552c-430f-98ca-3264be4806c7": {
@@ -498,31 +502,31 @@
    "description": "Permet à votre serveur d’applications d’accéder SignalR Service avec les options d’authentification AAD."
   },
   "423170ca-a8f6-4b0f-8487-9e4eb8f49bfa": {
-   "name": "Azure Maps Lecteur de données",
+   "name": "Azure Maps Data Reader",
    "description": "Accorde l’accès à la lecture des données associées à la carte à partir d’un compte de mappage Azure."
   },
   "426e0c7f-0c7e-4658-b36f-ff54d6c29b45": {
-   "name": "Contributeur de point de terminaison CDN",
+   "name": "Contributeur du point de terminaison CDN",
    "description": "Peut gérer les points de terminaison CDN, mais ne peut pas accorder l’accès à d’autres utilisateurs."
   },
   "428e0ff0-5e57-4d9c-a221-2c70d0e0a443": {
-   "name": "Contributeur EventGrid EventSubscription",
+   "name": "Contributeur d’EventGrid EventSubscriptionSubscription",
    "description": "Vous permet de gérer les opérations d’abonnement aux événements EventGrid."
   },
   "4301dc2a-25a9-44b0-ae63-3636cf7f2bd2": {
-   "name": "Azure Spring Apps rôle de lecteur de journal Spring Cloud Gateway",
+   "name": "Azure Spring Apps Spring Cloud Gateway Log Reader Role",
    "description": "Lire les journaux en temps réel pour Spring Cloud Gateway dans Azure Spring Apps"
   },
   "434105ed-43f6-45c7-a02f-909b2ba83430": {
-   "name": "Contributeur Cost Management",
+   "name": "Contributeur à la gestion des coûts",
    "description": "Peut afficher les coûts et gérer la configuration des coûts (p. ex., budgets, exportations)"
   },
   "434fb43a-c01c-447e-9f67-c3ad923cfaba": {
-   "name": "Azure Administrateur RBAC Kubernetes Fleet Manager",
+   "name": "Azure Kubernetes Fleet Manager RBAC Admin",
    "description": "Octroie un accès en lecture/écriture aux ressources Kubernetes au sein d’un espace de noms dans le cluster hub géré par la flotte : fournit des autorisations d’écriture sur la plupart des objets d’un espace de noms, à l’exception de l’objet ResourceQuota et de l’objet d’espace de noms lui-même. L’application de ce rôle à l’étendue du cluster fournit un accès à tous les espaces de noms."
   },
   "437d2ced-4a38-4302-8479-ed2bcb43d090": {
-   "name": "Opérateur de blueprint",
+   "name": "Opérateur de plan",
    "description": "Peut attribuer des blueprints publiés existants, mais ne peut pas en créer. Notez que cela fonctionne uniquement si l’affectation est effectuée avec une identité managée affectée par l’utilisateur."
   },
   "43d0d8ad-25c7-4714-9337-8ba259a9fe05": {
@@ -530,7 +534,7 @@
    "description": "Peut lire toutes les données de surveillance (mesures, journaux d’activité, etc.). Consultez également Get a démarré avec les rôles, les autorisations et la sécurité avec Azure Monitor."
   },
   "4436bae4-7702-4c84-919b-c4069ff25ee2": {
-   "name": "opérateur de service Azure Red Hat OpenShift",
+   "name": "Azure Red Hat OpenShift Service Operator",
    "description": "Conservez l’intégrité de la machine, la configuration réseau, la surveillance et d’autres fonctionnalités spécifiques à la fonctionnalité continue d’un cluster OpenShift en tant que service managé."
   },
   "4465e953-8ced-4406-a58e-0f6e3f3b530b": {
@@ -538,39 +542,39 @@
    "description": "Ce rôle permet à l’utilisateur ou au principal de lire et d’importer des données FHIR"
   },
   "45265627-32f7-4da4-9ab0-b1cb0e9ec70b": {
-   "name": "Propriétaire de l’espace de travail playwright",
+   "name": "Propriétaire de l’espace de travail Playwright",
    "description": "Effectuez toutes les opérations sur les ressources de l’espace de travail Playwright. Peut gérer les jetons d’accès au service et exécuter des tests playwright."
   },
   "45bb0b16-2f0c-4e78-afaa-a07599b003f6": {
-   "name": "Propriétaire de test de charge",
+   "name": "Propriétaire du test de charge",
    "description": "Exécuter toutes les opérations sur les ressources de test de charge et les tests de charge"
   },
   "45d50f46-0b78-4001-a660-4198cbe8cd05": {
-   "name": "Utilisateur de Dev Box DevCenter",
+   "name": "Utilisateur DevCenter Dev Box",
    "description": "Fournit l’accès à la création et à la gestion des dev box."
   },
   "4633458b-17de-408a-b874-0445c86b69e6": {
-   "name": "Key Vault Utilisateur secrets",
+   "name": "Utilisateur de Key Vault Secrets",
    "description": "Permet de lire le contenu d’un secret. Fonctionne uniquement pour les coffres de clés qui utilisent le modèle d'autorisation « Azure contrôle d'accès en fonction du rôle »."
   },
   "463ad26c-fcce-4469-9c7f-5653d8acbab5": {
-   "name": "Azure Lecteur RBAC Kubernetes Fleet Manager pour les clusters membres",
+   "name": "Azure Kubernetes Fleet Manager RBAC Reader pour les clusters membres",
    "description": "Autorise l’accès en lecture seule pour voir la plupart des objets dans un espace de noms. Ce rôle n’autorise pas l’affichage des rôles ni des liaisons de rôles. Il n’autorise pas l’affichage des secrets, car la lecture du contenu de Secrets donne accès aux informations d’identification ServiceAccount dans l’espace de noms, ce qui permet l’accès aux API comme n’importe quel ServiceAccount dans l’espace de noms (une forme d’élévation de privilèges). L’application de ce rôle à l’étendue du cluster fournit un accès à tous les espaces de noms."
   },
   "466ccd10-b268-4a11-b098-b4849f024126": {
-   "name": "Lecteur QnA Maker de Cognitive Services",
+   "name": "Cognitive Services QnR Maker Reader",
    "description": "Vous permet uniquement de lire et tester une base de connaissances."
   },
   "47b7735b-770e-4598-a7da-8b91488b4c88": {
-   "name": "Data Lake Analytics Développeur",
+   "name": "Data Lake Analytics Developer",
    "description": "Vous permet d’envoyer, de surveiller et de gérer vos propres travaux, mais pas de créer ou de supprimer des comptes Data Lake Analytics."
   },
   "47be4a87-7950-4631-9daf-b664a405f074": {
-   "name": "Contributeur de stratégie de surveillance",
+   "name": "Contributeur aux politiques de suivi",
    "description": "Autorise l’accès en lecture à toutes les données de surveillance, les autorisations de mise à jour des paramètres et des autorisations de surveillance pour déployer et corriger les stratégies d’alerte Azure Monitor."
   },
   "489581de-a3bd-480d-9518-53dea7416b33": {
-   "name": "Contributeur de démarrage de virtualisation de bureau",
+   "name": "Contributeur Alimentation en marche de la virtualisation du bureau",
    "description": "Fournissez l’autorisation au fournisseur de ressources Azure Virtual Desktop de démarrer des machines virtuelles."
   },
   "48b40c6e-82e0-4eb3-90d5-19e40f49b624": {
@@ -578,19 +582,19 @@
    "description": "Peut lire, écrire, supprimer et réinscrire des serveurs hybrides au fournisseur de ressources hybride."
   },
   "48e5e92e-a480-4e71-aa9c-2778f4c13781": {
-   "name": "Azure Batch Soumission de travaux",
+   "name": "Azure Batch Job Submitter",
    "description": "Vous permet d’envoyer et de gérer des travaux dans le compte Batch."
   },
   "4939a1f6-9ae0-4e48-a1e0-f2cbe897382d": {
-   "name": "contributeur SQL Managed Instance",
+   "name": "SQL Managed Instance Contributor",
    "description": "Vous permet de gérer des instances SQL Managed Instance et la configuration réseau requise, mais pas d’accorder l’accès à d’autres personnes."
   },
   "494ae006-db33-4328-bf46-533a6560a3ca": {
-   "name": "opérateur Site Recovery",
+   "name": "Site Recovery Operator",
    "description": "Vous permet de basculer et de restaurer automatiquement, mais pas d’effectuer d’autres opérations de gestion des Site Recovery"
   },
   "494bdba2-168f-4f31-a0a1-191d2f7c028c": {
-   "name": "IoT Hub Contributeur de jumeaux",
+   "name": "IoT Hub Twin Contributeur",
    "description": "Permet l’accès en lecture et en écriture à tous les jumeaux d’appareil et de module IoT Hub."
   },
   "49a72310-ab8d-41df-bbb0-79b649203868": {
@@ -598,19 +602,19 @@
    "description": "Lecteur de virtualisation de bureau"
   },
   "49e2f5d2-7741-4835-8efa-19e1fe35e47f": {
-   "name": "Lecteur des déploiements de mises à jour d’appareil",
+   "name": "Lecteur de déploiements de mises à jour de périphériques",
    "description": "Vous accorde l’accès en lecture aux opérations de gestion, mais ne vous permet pas d’effectuer des modifications"
   },
   "4a9ae827-6dc8-4573-8ac7-8239d42aa03f": {
-   "name": "Contributeur de balise",
+   "name": "Contributeur de balises",
    "description": "Vous permet de gérer les balises des entités sans fournir l’accès aux entités elles-mêmes."
   },
   "4abbcc35-e782-43d8-92c5-2d3f1bd2253f": {
-   "name": "Azure Kubernetes Service rôle d’utilisateur du cluster",
+   "name": "Azure Kubernetes Service Cluster User Role",
    "description": "Répertorie les actions relatives aux identifiants de l’utilisateur du cluster."
   },
   "4accf36b-2c05-432f-91c8-5c532dff4c73": {
-   "name": "Logic Apps Lecteur Standard",
+   "name": "Lecteur Standard Logic Apps",
    "description": "Vous avez un accès en lecture seule à toutes les ressources d’une application logique standard et aux flux de travail, y compris les exécutions de flux de travail et leur historique."
   },
   "4b0f2fd7-60b4-4eca-896f-4435034f8bf5": {
@@ -618,7 +622,7 @@
    "description": "Vous permet de vous abonner aux messages sur les topicspaces."
   },
   "4b3fe76c-f777-4d24-a2d7-b027b0f7b273": {
-   "name": "Azure Stack Lecteur de machine virtuelle HCI",
+   "name": "Azure Stack HCI VM Reader",
    "description": "Octroie des autorisations pour afficher les machines virtuelles"
   },
   "4ba50f17-9666-485c-a643-ff00808643f0": {
@@ -626,7 +630,7 @@
    "description": "Ce rôle permet à l’utilisateur d’accéder au service FHIR en fonction de la spécification SMART sur FHIR"
   },
   "4bad4d9e-2a13-4888-94bb-c8432f6f3040": {
-   "name": "Opérateur de données Blob Actions de stockage",
+   "name": "Opérateur de données blob Storage Actions",
    "description": "Utilisé par les actions de stockage - Tâche de stockage pour répertorier et effectuer des opérations sur les objets blob de compte de stockage"
   },
   "4c6569b6-f23e-4295-9b90-bd4cc4ff3292": {
@@ -638,67 +642,67 @@
    "description": "Ce rôle permet à l’utilisateur ou au principal de lire des données FHIR"
   },
   "4d97b98b-1d4f-4787-a291-c67834d212e7": {
-   "name": "Contributeur de réseau",
+   "name": "Contributeur réseau",
    "description": "Permet de gérer des réseaux, mais pas d’y accéder. Ce rôle ne vous accorde pas l’autorisation de déployer ou de gérer Machines Virtuelles."
   },
   "4dae6930-7baf-46f5-909e-0383bc931c46": {
-   "name": "Azure Approbateur Customer Lockbox pour abonnement",
+   "name": "Azure Customer Lockbox approbateur pour abonnement",
    "description": "Peut approuver les demandes de support Microsoft pour accéder à des ressources spécifiques contenues dans un abonnement, ou l’abonnement lui-même, lorsque Customer Lockbox pour Microsoft Azure est activé sur le locataire où réside l’abonnement."
   },
   "4e3d2b60-56ae-4dc6-a233-09c8e5a82e68": {
-   "name": "Contributeur de tâches Container Apps",
+   "name": "Contributeur aux emplois Container Apps",
    "description": "Gestion complète des travaux Container Apps, notamment la création, la suppression et les mises à jour."
   },
   "4e50c84c-c78e-4e37-b47e-e60ffea0a775": {
-   "name": "Administrateur de groupe de services",
+   "name": "Administrateur de groupe de service",
    "description": "Gérez tous les aspects des groupes de services et des relations. Rôle par défaut attribué aux utilisateurs lorsqu’ils créent un groupe de services. Comprend une condition ABAC pour limiter les attributions de rôle."
   },
   "4ea46cd5-c1b2-4a8e-910b-273211f9ce47": {
-   "name": "IoT Hub Contributeur au Registre",
+   "name": "Contributeur du registre IoT Hub",
    "description": "Permet un accès complet à IoT Hub Registre d’appareils."
   },
   "4f6d3b9b-027b-4f4c-9142-0e5a2a2247e0": {
-   "name": "Azure Service Bus Récepteur de données",
+   "name": "Azure Service Bus Data Receiver",
    "description": "Permet de recevoir l’accès aux ressources Azure Service Bus."
   },
   "4f8fab4f-1852-4a58-a46a-8eaf358af14a": {
-   "name": "Contributeur Avere",
+   "name": "Avere Contributeur",
    "description": "Peut créer et gérer un cluster Avere vFXT."
   },
   "4fc6c259-987e-4a07-842e-c321cc9d413f": {
-   "name": "IoT Hub Contributeur aux données",
+   "name": "Contributeur de données IoT Hub",
    "description": "Permet un accès complet aux opérations de plan de données IoT Hub."
   },
   "4fe576fe-1146-4730-92eb-48519fa6bf9f": {
-   "name": "Opérateur de tâche Automation",
+   "name": "Opérateur de tâches d’automatisation",
    "description": "Permet de créer et de gérer des tâches avec les runbooks d’Automation."
   },
   "50346970-0998-40f2-b47d-f3b8809840f8": {
-   "name": "Azure Enregistreur RBAC Kubernetes Fleet Manager pour les clusters membres",
+   "name": "Azure Kubernetes Fleet Manager RBAC Writer for Member Clusters",
    "description": "Autorise l’accès en lecture/écriture pour la plupart des objets dans un espace de noms. Ce rôle n’autorise ni la consultation ni la modification des rôles ou liaisons de rôle. Toutefois, ce rôle permet d’accéder aux secrets et aux pods en cours d’exécution comme n’importe quel ServiceAccount dans l’espace de noms. Il peut donc être utilisé pour obtenir les niveaux d’accès API de n’importe quel ServiceAccount dans l’espace de noms. L’application de ce rôle à l’étendue du cluster fournit un accès à tous les espaces de noms."
   },
   "515c2055-d9d4-4321-b1b9-bd0c9a0f79fe": {
-   "name": "Opérateur Logic Apps",
+   "name": "Opérateur d’application logique",
    "description": "Permet de lire, d’activer et de désactiver des applications logiques, mais pas de les modifier ou de les mettre à jour."
   },
   "516239f1-63e1-4d78-a4de-a74fb236a071": {
-   "name": "Lecteur des données App Configuration",
+   "name": "Lecteur de données de configuration d’application",
    "description": "Permet de lire les données App Configuration."
   },
   "51d6186e-6489-4900-b93f-92e23144cca5": {
-   "name": "opérateur playbook Microsoft Sentinel",
+   "name": "Microsoft Sentinel Playbook Operator",
    "description": "Opérateur playbook Microsoft Sentinel"
   },
   "523776ba-4eb2-4600-a3c8-f2dc93da4bdb": {
-   "name": "Développeur de la norme Logic Apps",
+   "name": "Logic Apps Standard Developer",
    "description": "Vous pouvez créer et modifier des flux de travail, des connexions et des paramètres pour une application logique standard. Vous ne pouvez pas apporter de modifications en dehors de l’étendue du flux de travail."
   },
   "53b2724d-1e51-44fa-b586-bcace0c82609": {
-   "name": "Utilisateur d’analyse du microprogramme",
+   "name": "Utilisateur d’analyse du firmware",
    "description": "Charger et analyser des images de microprogramme, mais pas effectuer de configuration d’espace de travail"
   },
   "53ca6127-db72-4b80-b1b0-d745d6d5456d": {
-   "name": "Utilisateur Foundry",
+   "name": "Foundry User",
    "description": "Octroie à un lecteur l’accès aux projets Foundry, l’accès lecteur aux comptes Foundry et les actions de données pour un projet Foundry."
   },
   "5432c526-bc82-444a-b7ba-57c5b0b5b34f": {
@@ -706,11 +710,11 @@
    "description": "Peut effectuer une action de restauration pour un compte de base de données Cosmos DB avec le mode de sauvegarde continue"
   },
   "547f7f0a-69c0-4807-bd9e-0321dfb66a84": {
-   "name": "Azure Intégration du Registre des appareils",
+   "name": "Intégration du registre des périphériques Azure",
    "description": "Permet un accès complet à Azure’espace de noms Device Registry et au provisionnement de certificats X.509."
   },
   "56328988-075d-4c6a-8766-d93edd6725b6": {
-   "name": "Développeur d’API d’espace de travail API Management",
+   "name": "API Management Workspace Développeur d’API",
    "description": "Dispose d’un accès en lecture aux entités dans l’espace de travail et d’un accès en lecture et en écriture aux entités pour la modification des API. Ce rôle doit être attribué sur l’étendue de l’espace de travail."
   },
   "56be40e2-4db1-4ccf-93c3-7e44c597135b": {
@@ -718,47 +722,47 @@
    "description": "Accorde des autorisations pour créer et lier un objet surveillé à un utilisateur ou un groupe. Pour plus d’informations, voir Configurer l’agent Azure Monitor sur les appareils clients Windows."
   },
   "577a9874-89fd-4f24-9dbd-b5034d0ad23a": {
-   "name": "Importateur et lecteur de données Container Registry",
+   "name": "Importateur de données et lecteur de données du registre de conteneurs",
    "description": "Permet d’importer des images dans un registre via l’opération d’importation de registre. Permet de répertorier des référentiels, d’afficher des images et des balises, d’obtenir des manifestes et d’extraire des images. Ne fournit pas d’autorisations pour l’importation d’images via la configuration de pipelines de transfert de registre tels que les pipelines d’importation et d’exportation. Ne fournit pas d’autorisations pour l’importation par le biais de la configuration du cache d’artefacts ou des règles de synchronisation."
   },
   "57cc5028-e6a7-4284-868d-0611c5923f8d": {
-   "name": "Contributeur Container Apps ManagedEnvironments",
+   "name": "Contributeur Containers Apps ManagedEnvironments",
    "description": "Gestion complète de Container Apps ManagedEnvironments, notamment la création, la suppression et les mises à jour."
   },
   "582fc458-8989-419f-a480-75249bc5db7e": {
-   "name": "Lecteur de réservations",
+   "name": "Lecteur des réservations",
    "description": "Permet de lire toutes les réservations dans un locataire"
   },
   "58a3b984-7adf-4c20-983a-32417c86fbc8": {
-   "name": "Propriétaire de données DICOM",
+   "name": "Propriétaire des données DICOM",
    "description": "Accès total aux données DICOM."
   },
   "59a618e3-3c9a-406e-9f03-1a20dd1c55f1": {
-   "name": "Chaos Studio Contributeur cible",
+   "name": "Contributeur de Chaos Studio Target",
    "description": "Peut intégrer des cibles et gérer des fonctionnalités, mais ne peut pas créer, exécuter ou afficher des détails pour les expériences"
   },
   "5a1fc7df-4bf1-4951-a576-89034ee01acd": {
-   "name": "Contributeur aux données FHIR",
+   "name": "Contributeur de données FHIR",
    "description": "Ce rôle accorde à l’utilisateur ou au principal un accès total aux données FHIR"
   },
   "5ae67dd6-50cb-40e7-96ff-dc2bfa4b606b": {
-   "name": "Propriétaire des données App Configuration",
+   "name": "Propriétaire des données de configuration de l’application",
    "description": "Permet l’accès total aux données App Configuration."
   },
   "5af6afb3-c06c-4fa4-8848-71a8aee05683": {
-   "name": "Azure Enregistreur RBAC Kubernetes Fleet Manager",
+   "name": "Azure Kubernetes Fleet Manager RBAC Writer",
    "description": "Accorde l’accès en lecture/écriture à la plupart des ressources Kubernetes au sein d’un espace de noms dans le hub de cluster géré par la flotte. Ce rôle n’autorise ni la consultation ni la modification des rôles ou liaisons de rôle. Toutefois, ce rôle permet d’accéder aux secrets comme n’importe quel ServiceAccount de l’espace de noms. Il peut donc être utilisé pour obtenir les niveaux d’accès d’API pour n’importe quel ServiceAccount dans l’espace de noms. L’application de ce rôle à l’étendue du cluster fournit un accès à tous les espaces de noms."
   },
   "5b7237c5-45e1-49d6-bc18-a1f62f400748": {
-   "name": "opérateur Azure Red Hat OpenShift Stockage sur disque",
+   "name": "Azure Red Hat OpenShift Stockage sur disque Opérateur",
    "description": "Installez des pilotes CSI (Container Storage Interface) qui permettent à votre cluster d’utiliser Azure disques. Définissez les valeurs par défaut de stockage à l’échelle du cluster OpenShift pour garantir qu’une storageclass par défaut existe pour les clusters."
   },
   "5b999177-9696-4545-85c7-50de3797e5a1": {
-   "name": "Azure Arc Writer Kubernetes",
+   "name": "Azure Arc Kubernetes Writer",
    "description": "Vous permet de mettre à jour tout ce qui se trouve dans le cluster/espace de noms, à l’exception des rôles (de cluster) et des liaisons de rôles (de cluster)."
   },
   "5bc02df6-6cd5-43fe-ad3d-4c93cf56cc16": {
-   "name": "Opérations Azure IoT Administrateur",
+   "name": "Opérations Azure IoT Administrator",
    "description": "Affichez, créez, modifiez et supprimez des ressources AIO. Gérez toutes les ressources, y compris l’instance et ses ressources en aval."
   },
   "5bd9cd88-fe45-4216-938b-f97437e15450": {
@@ -766,47 +770,47 @@
    "description": "Peut gérer des comptes Azure Cosmos DB. Azure Cosmos DB est anciennement appelé DocumentDB."
   },
   "5c2d7e57-b7c2-4d8a-be4f-82afa42c6e95": {
-   "name": "Azure Managed Grafana Contributeur d’espace de travail",
+   "name": "Azure Managed Grafana Workspace Contributor",
    "description": "Peut gérer Azure Managed Grafana ressources, sans fournir d’accès aux espaces de travail eux-mêmes."
   },
   "5c4089e1-6d96-4d2f-b296-c1bc7137275f": {
-   "name": "Déploiement de Cognitive Services Custom Vision",
+   "name": "Déploiement de vision personnalisé des services cognitifs",
    "description": "Publier, annuler la publication ou exporter des modèles. Le déploiement peut visualiser le projet, mais ne peut pas le mettre à jour."
   },
   "5d28c62d-5b37-4476-8438-e587778df237": {
-   "name": "Contributeur de compte New Relic APM",
+   "name": "Contributeur du compte APM New Relic",
    "description": "Vous permet de gérer des comptes et applications New Relic Application Performance Management, mais pas d’y accéder."
   },
   "5d3f1697-4507-4d08-bb4a-477695db5f82": {
-   "name": "Azure Kubernetes Service Rôle contributeur Arc",
+   "name": "Azure Kubernetes Service Arc Contributor Role",
    "description": "Octroie l’accès aux clusters hybrides Kubernetes Services en lecture et en écriture Azure"
   },
   "5d58bcaf-24a5-4b20-bdb6-eed9f69fbe4c": {
-   "name": "Contributeur au groupe d’administration",
+   "name": "Contributeur du groupe de direction",
    "description": "Rôle de contributeur au groupe d’administration"
   },
   "5d5dddae-e124-4753-972d-aae60b37deb4": {
-   "name": "Migrer un lecteur Arc Discovery - Préversion",
+   "name": "Migrer Arc Discovery Reader - Aperçu",
    "description": "Lisez les métadonnées de Azure Arc ressources de serveur activées et les métadonnées, les performances et l’adéquation de migration des ressources SQL Server avec Arc. Les utilisateurs qui créent Azure Migrate projet qui utilise la découverte de ressources Arc nécessitent ce rôle sur l’étendue Arc du projet. Pour activer la synchronisation périodique, Azure Migrate identité managée de projet doit être affectée à ce rôle. Ce rôle est en préversion et susceptible d’être changé."
   },
   "5d977122-f97e-4b4d-a52f-6b43003ddb4d": {
-   "name": "Azure Container Instances Rôle contributeur",
+   "name": "Azure Container Instances Contributor Role",
    "description": "Accorde l’accès en lecture/écriture aux groupes de conteneurs fournis par Azure Container Instances"
   },
   "5d9bac3f-34b2-432f-bde5-78aa8e73ce6b": {
-   "name": "Fichiers de stockage Données SMB en prend la responsabilité",
+   "name": "Données de fichiers de stockage SMB : Prendre en charge",
    "description": "Permet à l’utilisateur final d’assumer la propriété d’un fichier ou d’un répertoire"
   },
   "5daaa2af-1fe8-407c-9122-bba179798270": {
-   "name": "Contributeur de labo",
+   "name": "Contributeur au laboratoire",
    "description": "Appliqué au niveau du labo, vous permet de gérer le labo. Appliqué à un groupe de ressources, vous permet de créer et de gérer des labos."
   },
   "5dffeca3-4936-4216-b2bc-10343a5abb25": {
-   "name": "Contributeur du Registre de Schémas",
+   "name": "Contributeur au registre de schéma",
    "description": "Lire, écrire et supprimer des groupes et schémas de registres de schémas."
   },
   "5e0bd9bd-7b93-4f28-af87-19fc36ad61bd": {
-   "name": "Utilisateur OpenAI Cognitive Services",
+   "name": "Utilisateur OpenAI des Services Cognitifs",
    "description": "Accès en lecture pour afficher des fichiers, des modèles et des déploiements. Possibilité de créer des appels d’achèvement et d’incorporation."
   },
   "5e3c6656-6cfa-4708-81fe-0de47ac73342": {
@@ -818,23 +822,23 @@
    "description": "Permet de gérer le service de sauvegarde, mais pas de créer des coffres, ni d’accorder l’accès à d’autres personnes"
   },
   "5fb5aef8-1081-4b8e-bb16-9d5d0385bab5": {
-   "name": "Opérateur de runbooks Automation",
+   "name": "Opérateur de runbook d’automatisation",
    "description": "Propriétés de lecture de runbook : pour pouvoir créer des tâches depuis le runbook."
   },
   "602da2ba-a5c2-41da-b01d-5360126ab525": {
-   "name": "Connexion de l’utilisateur local de la machine virtuelle",
+   "name": "Connexion utilisateur local de la machine virtuelle",
    "description": "Affichez Machines Virtuelles dans le portail et connectez-vous en tant qu’utilisateur local configuré sur le serveur Arc."
   },
   "60921a7e-fef1-4a43-9b16-a26c52ad4769": {
-   "name": "Visionneuse Grafana",
+   "name": "Grafana Viewer",
    "description": "Afficher des tableaux de bord, playlists et sources de données de requête."
   },
   "60fc6e62-5479-42d4-8bf4-67625fcc2840": {
-   "name": "Opérateur de pool de disques",
+   "name": "Exploitant de pool de disques",
    "description": "Accordez l’autorisation au fournisseur de ressources StoragePool pour gérer les disques ajoutés à un pool de disques."
   },
   "612c2aa1-cb24-443b-ac28-3ab7272de6f5": {
-   "name": "Contributeur d’évaluation de la sécurité",
+   "name": "Contributeur à l’évaluation de la sécurité",
    "description": "Vous permet d’envoyer des évaluations vers Microsoft Defender for Cloud"
   },
   "61ed4efc-fab3-44fd-b111-e24485cc132a": {
@@ -842,91 +846,91 @@
    "description": "Vous permet de lire et modifier des configurations de cluster HDInsight."
   },
   "6322a993-d5c9-4bed-b113-e49bbea25b27": {
-   "name": "Enregistreur LUIS de Cognitive Services",
+   "name": "Rédacteur LUIS pour les services cognitifs",
    "description": "Accès à toutes les fonctions de lecture, test et écriture sous LUIS"
   },
   "635dd51f-9968-44d3-b7fb-6d9a6bd613ae": {
-   "name": "Rédacteur de mesures AzureML (préversion)",
+   "name": "AzureML Metrics Writer (preview)",
    "description": "Vous permet d’écrire des mesures dans l’espace de travail AzureML"
   },
   "63bb64ad-9799-4770-b5c3-24ed299a07bf": {
-   "name": "Azure rôle contributeur Kubernetes Fleet Manager",
+   "name": "Azure Kubernetes Fleet Manager Contributor Role",
    "description": "Accorde un accès en lecture/écriture aux ressources Azure fournies par Azure Kubernetes Fleet Manager, notamment les flottes, les membres de la flotte, les stratégies de mise à jour de flotte, les exécutions de mises à jour de flotte, etc."
   },
   "63f0a09d-1495-4db4-a681-037d84835eb4": {
-   "name": "Azure Arc Visionneuse Kubernetes",
-   "description": "Affichez toutes les ressources dans le cluster/l’espace de noms, à l’exception des secrets."
+   "name": "Azure Arc Kubernetes Viewer",
+   "description": "Ce rôle est obsolète, veuillez utiliser Azure Arc Kubernetes Reader à la place"
   },
   "641177b8-a67a-45b9-a033-47bc880bb21e": {
-   "name": "Rôle Collaborateur d’application gérée",
+   "name": "Rôle de contributeur d’application gérée",
    "description": "Permet de créer des ressources d’application gérées."
   },
   "64702f94-c441-49e6-a78b-ef80e0188fee": {
-   "name": "Azure DÉVELOPPEUR IA",
+   "name": "Azure AI Developer",
    "description": "Peut effectuer toutes les actions dans un espace de travail Azure Machine Learning en plus de gérer l’espace de travail lui-même. Pour l’accès au projet Foundry, utilisez plutôt les rôles De propriétaire de Foundry User ou Foundry."
   },
   "6593e776-2a30-40f9-8a32-4fe28b77655d": {
-   "name": "Azure Spring Apps Rôle de lecteur du journal du service de configuration des applications",
+   "name": "Rôle de lecture de journal du service de configuration d’application Azure Spring Apps",
    "description": "Lire les journaux en temps réel pour le service de configuration d’application dans Azure Spring Apps"
   },
   "65a14201-8f6c-4c28-bec4-12619c5a9aaa": {
-   "name": "Lecteur CheckAccess d’identité managée de cluster connecté",
+   "name": "Contrôle d’identité géré par cluster connecté Lecteur d’accès",
    "description": "Rôle intégré qui permet à une identité managée de cluster connecté d’appeler l’API checkAccess"
   },
   "662802e2-50f6-46b0-aed2-e834bacc6d12": {
-   "name": "Azure Front Door Lecteur de profil",
+   "name": "Azure Front Door Profile Reader",
    "description": "Peut afficher les profils standard et premium d’AFD, ainsi que leurs points de terminaison, mais ne peut pas apporter de modifications."
   },
   "6670b86e-a3f7-4917-ac9b-5d6ab1be4567": {
-   "name": "Site Recovery Contributeur",
+   "name": "Site Recovery Contributor",
    "description": "Vous permet de gérer Site Recovery service, à l’exception de la création du coffre et de l’attribution de rôle"
   },
   "66bb4e9e-b016-4a94-8249-4c0511c2be84": {
-   "name": "Enregistreur de données Policy Insights (préversion)",
+   "name": "Policy Insights Data Writer (Aperçu)",
    "description": "Permet un accès en lecture aux stratégies de ressources et un accès en écriture aux événements de stratégie de composants de ressources."
   },
   "66f75aeb-eabe-4b70-9f1e-c350c4c9ad04": {
-   "name": "Administrateur d’accès aux données de machine virtuelle (préversion)",
+   "name": "Administrateur d’accès aux données de la machine virtuelle (aperçu)",
    "description": "Gérez l’accès à Machines Virtuelles en ajoutant ou en supprimant des attributions de rôles pour les rôles de connexion administrateur de machine virtuelle et de connexion utilisateur de machine virtuelle. Comprend une condition ABAC pour limiter les attributions de rôle."
   },
   "673868aa-7521-48a0-acc6-0f60742d39f5": {
-   "name": "Contributeurs Data Factory",
+   "name": "Contributeur de Data Factory",
    "description": "Créer et gérer des fabriques de données, ainsi que les ressources enfants qu’elles contiennent."
   },
   "69566ab7-960f-475b-8e7c-b3118f30c6bd": {
-   "name": "Contributeur privilégié des données du fichier de stockage",
+   "name": "Contributeur privilégié de données de fichiers de stockage",
    "description": "Permet de lire, d’écrire, de supprimer et de modifier des listes de contrôle d’accès sur des fichiers/répertoires dans Azure partages de fichiers en remplaçant les autorisations ACL/NTFS existantes. Ce rôle n’a pas d’équivalent intégré sur Windows serveurs de fichiers."
   },
   "69a216fc-b8fb-44d8-bc22-1f3c2cd27a39": {
-   "name": "Azure Service Bus Expéditeur de données",
+   "name": "Azure Service Bus Data Sender",
    "description": "Permet d’envoyer l’accès aux ressources Azure Service Bus."
   },
   "69b07be0-09bf-439a-b9a6-e73de851bd59": {
-   "name": "Lecteur de configuration et lecteur de configuration d’accès aux données Container Registry",
+   "name": "Lecteur de configuration de registre de conteneurs et lecteur de configuration d’accès aux données",
    "description": "Fournit des autorisations pour répertorier les registres de conteneurs et les propriétés de configuration de registre. Fournit des autorisations pour répertorier la configuration d’accès aux données, telles que les identifiants de l’utilisateur administrateur, les mappages d’étendue et les jetons, qui peuvent être utilisés pour lire, écrire ou supprimer des référentiels et images. Ne fournit pas d’autorisations directes pour lire, répertorier ou écrire le contenu du registre, y compris les référentiels et images. Ne fournit pas d’autorisations pour modifier le contenu du plan de données, comme les importations, le cache d’artefacts ou la synchronisation et les pipelines de transfert. Ne fournit pas d’autorisations pour la gestion des tâches."
   },
   "6aaa78f1-f7de-44ca-8722-c64a23943cae": {
-   "name": "Azure Batch Contributeur aux données",
+   "name": "Azure Batch Data Contributor",
    "description": "Octroie des autorisations pour gérer les pools et travaux Batch, mais pas pour modifier les comptes."
   },
   "6aac74c4-6311-40d2-bbdd-7d01e7c6e3a9": {
-   "name": "Azure Arc Intégration de clouds privés ScVmm",
+   "name": "Azure Arc ScVmm Private Clouds Onboarding",
    "description": "Azure Arc rôle d’intégration de clouds privés ScVmm dispose des autorisations nécessaires pour approvisionner toutes les ressources requises pour intégrer et déboarder les instances de serveur vmm à Azure."
   },
   "6b534d80-e337-47c4-864f-140f5c7f593d": {
-   "name": "Contributeur de recommandations Advisor (évaluations et revues)",
+   "name": "Contributeur aux recommandations du conseiller (évaluations et évaluations)",
    "description": "Affichez les recommandations d’évaluation et les recommandations de révisions acceptées, et gérez le cycle de vie des recommandations (marquer les recommandations comme terminées, reportées ou ignorées, en cours ou non démarrées)."
   },
   "6be48352-4f82-47c9-ad5e-0acacefdb005": {
-   "name": "Azure Maps Rechercher et afficher le lecteur de données",
+   "name": "Azure Maps Search and Render Data Reader",
    "description": "Accorde l’accès à un ensemble très limité d’API de données pour des scénarios courants du Kit de développement logiciel (SDK) web visuel. Plus précisément, affiche et recherche des API de données."
   },
   "6c74a7c5-4a87-40f9-bb03-61e49aecbc78": {
-   "name": "Utilisateur de reranker sémantique",
+   "name": "Utilisateur de Reclasser sémantique",
    "description": "Exécutez des opérations de reclassement sémantique sur des comptes d’inférence inscrits. Ce rôle doit être attribué aux utilisateurs qui doivent exécuter des charges de travail de reclassement sémantique, mais n’ont pas besoin de gérer eux-mêmes les comptes."
   },
   "6cba8790-29c5-48e5-bab1-c7541b01cb04": {
-   "name": "Azure Lecteur du service du Centre d’API",
+   "name": "Azure API Center Service Reader",
    "description": "Autorise l’accès en lecture seule au service du Centre d’API Azure."
   },
   "6cef56e8-d556-48e5-a04f-b8e64114680f": {
@@ -934,47 +938,47 @@
    "description": "Évitez d’utiliser ce rôle. L’approbation de contenu dans Azure Container Registry et le rôle AcrImageSigner sont déconseillés et seront complètement supprimés le 31 mars 2028. Pour plus d’informations et pour obtenir des conseils sur la transition, consultez https://aka.ms/acr/dctdeprecation."
   },
   "6d8ee4ec-f05a-4a1d-8b00-a9b17e38b437": {
-   "name": "SQL Server Contributeur",
+   "name": "SQL Server Contributor",
    "description": "Vous permet de gérer des serveurs et bases de données SQL, mais pas d’y accéder, ni de gérer leurs stratégies de sécurité."
   },
   "6f12a6df-dd06-4f3e-bcb1-ce8be600526a": {
-   "name": "Azure Stack Propriétaire de l’inscription",
+   "name": "Azure Stack Registration Owner",
    "description": "Vous permet de gérer les inscriptions Azure Stack."
   },
   "6f4fe6fc-f04f-4d97-8528-8bc18c848dca": {
-   "name": "Contributeur Container Apps ConnectedEnvironments",
+   "name": "Contributeur Containers Apps ConnectedEnvironments",
    "description": "Gestion complète de Container Apps ConnectedEnvironments, notamment la création, la suppression et les mises à jour."
   },
   "71522526-b88f-4d52-b57f-d31fc3546d0d": {
-   "name": "Rôle de lecteur du service API Management",
+   "name": "Rôle de lecteur de service de gestion d’API",
    "description": "Accès en lecture seule au service et aux API"
   },
   "72fafb9e-0641-4937-9268-a91bfd8191a3": {
-   "name": "Lecteur Cost Management",
+   "name": "Lecteur de gestion des coûts",
    "description": "Peut afficher les données et la configuration des coûts (p. ex., budgets, exportations)"
   },
   "73c2c328-d004-4c5e-938c-35c6f5679a1f": {
-   "name": "Gestionnaire de produit d’API d’espace de travail API Management",
+   "name": "API Management Workspace API Product Manager",
    "description": "Dispose d’un accès en lecture aux entités dans l’espace de travail ainsi que d’un accès en lecture et en écriture aux entités pour la publication des API. Ce rôle doit être attribué sur l’étendue de l’espace de travail."
   },
   "73c42c96-874c-492b-b04d-ab87d138a893": {
-   "name": "Log Analytics Lecteur",
+   "name": "Log Analytics Reader",
    "description": "Log Analytics Lecteur peut afficher et rechercher toutes les données de surveillance ainsi que les paramètres de surveillance, y compris afficher la configuration des diagnostics Azure sur toutes les ressources Azure."
   },
   "749a398d-560b-491b-bb21-08924219302e": {
-   "name": "Contributeur de test de charge",
+   "name": "Contributeur au test de charge",
    "description": "Voir, créer, mettre à jour, supprimer et exécuter des tests de charge. Voir et lister les ressources de test de charge, mais pas de faire de changements."
   },
   "749f88d5-cbae-40b8-bcfc-e573ddc772fa": {
-   "name": "Contributeur de surveillance",
+   "name": "Contributeur de suivi",
    "description": "Peut lire toutes les données de surveillance et modifier les paramètres de surveillance. Consultez également Get a démarré avec les rôles, les autorisations et la sécurité avec Azure Monitor."
   },
   "754c1a27-40dc-4708-8ad4-2bffdeee09e8": {
-   "name": "Azure File Sync Lecteur",
+   "name": "Azure File Sync Reader",
    "description": "Fournit un accès en lecture au service Azure File Sync (service de synchronisation de stockage)."
   },
   "76153a9e-0edb-49bc-8e01-93c47e6b5180": {
-   "name": "Contributeur d’infrastructure DevOps",
+   "name": "Contributeur à l’infrastructure DevOps",
    "description": "Lire, écrire, supprimer et effectuer des actions sur des pools DevOps managés"
   },
   "76199698-9eea-4c19-bc75-cec21354c6b6": {
@@ -986,51 +990,51 @@
    "description": "Vous permet de connecter, démarrer, redémarrer et arrêter vos machines virtuelles dans votre Azure DevTest Labs."
   },
   "7628b7b8-a8b2-4cdc-b46f-e9b35248918e": {
-   "name": "Lecteur de langue Cognitive Services",
+   "name": "Cognitive Services Language Reader",
    "description": "A accès aux fonctions de lecture et de test sous le portail Langue"
   },
   "7656b436-37d4-490a-a4ab-d39f838f0042": {
-   "name": "HDInsight sur AKS Administrateur du pool de clusters",
+   "name": "HDInsight sur AKS Cluster Pool Admin",
    "description": "Peut lire, créer, modifier et supprimer des pools de clusters HDInsight sur AKS et créer des clusters"
   },
   "765a04e0-5de8-4bb2-9bf6-b2a30bc03e91": {
-   "name": "Délegator de fichier de stockage",
+   "name": "Délégateur de fichiers de stockage",
    "description": "Obtenez une clé de délégation d’utilisateur, qui peut ensuite être utilisée pour créer une signature d’accès partagé pour un fichier ou Azure partage de fichiers signé avec Azure informations d’identification AD. Pour en savoir plus, consultez Créer une SAS de délégation d’utilisateur."
   },
   "77789c21-1643-48a2-8f27-47f858540b51": {
-   "name": "Contributeur de l’attribution de tâches actions de stockage",
+   "name": "Contributeur à l’attribution de tâches des actions de stockage",
    "description": "Utilisé par l’assigneur d’actions de stockage pour créer une attribution de tâche sur son compte de stockage cible, avec des privilèges RBAC pour l’identité managée"
   },
   "7859c0b0-0bb9-4994-bd12-cd529af7d646": {
-   "name": "Azure Migrate Décider et planifier un expert",
+   "name": "Azure Migrate Decide et Plan Expert",
    "description": "Accorde un accès restreint sur Azure Migrate projet pour effectuer uniquement des opérations de planification, notamment la découverte basée sur l’appliance, la gestion de l’inventaire, l’identification des dépendances du serveur, la création de rapports d’évaluation de cas d’entreprise et d’évaluation."
   },
   "78cf819f-0969-4ebe-8759-015c6efcd5bf": {
-   "name": "Contributeur de l’espace de travail playwright",
+   "name": "Contributeur de l’espace de travail pour dramaturge",
    "description": "Affichez et répertoriez les ressources de l’espace de travail playwright, mais ne peuvent apporter aucune modification. Peut gérer les jetons d’accès au service et exécuter des tests playwright."
   },
   "78e4b983-1a0b-472e-8b7d-8d770f7c5890": {
-   "name": "Propriétaire de données DeID",
+   "name": "Propriétaire des données DeID",
    "description": "Accès total aux données DeID. Ce rôle est en préversion et peut être modifié"
   },
   "79a36d98-eb96-4a76-ae1d-481dc98d2c23": {
-   "name": "Azure Administrateur de cluster RBAC Kubernetes Fleet Manager pour les clusters membres",
+   "name": "Azure Kubernetes Fleet Manager RBAC Cluster Admin pour les clusters membres",
    "description": "Vous permet de gérer toutes les ressources dans les clusters membres de la flotte."
   },
   "7b0c7e81-271f-4c71-90bf-e30bdfdbc2f7": {
-   "name": "Azure Center pour l’administrateur de solutions SAP",
+   "name": "Administrateur du Azure Center pour les solutions SAP",
    "description": "Ce rôle fournit un accès en lecture et écriture à toutes les fonctionnalités de Azure Center pour les solutions SAP."
   },
   "7b1f81f9-4196-4058-8aae-762e593270df": {
-   "name": "Azure Rôle de déploiement resource Bridge",
+   "name": "Rôle de déploiement Azure Resource Bridge",
    "description": "Azure rôle de déploiement resource Bridge est utilisé uniquement pour Azure Stack HCI."
   },
   "7b7c71ed-33fa-4ed2-a91a-e56d5da260b5": {
-   "name": "Opérations Azure IoT Intégration",
+   "name": "Opérations Azure IoT Onboarding",
    "description": "L’utilisateur peut Azure connecter et déployer Opérations Azure IoT en toute sécurité."
   },
   "7c2e40b7-25eb-482a-82cb-78ba06cb46d5": {
-   "name": "Chaos Studio Contributeur d’expériences",
+   "name": "Contributeur à Chaos Studio Experiment",
    "description": "Peut créer, exécuter et afficher des détails pour les expériences, les cibles d’intégration et les fonctionnalités de gestion."
   },
   "7ca78c08-252a-4471-8644-bb5ff32d4ba0": {
@@ -1038,23 +1042,23 @@
    "description": "Permet de gérer les services de recherche, mais pas d’y accéder."
   },
   "7e4f1700-ea5a-4f59-8f37-079cfe29dce3": {
-   "name": "SignalR Service Propriétaire",
+   "name": "Propriétaire du SignalR Service",
    "description": "Accès complet aux API REST Azure SignalR Service"
   },
   "7eabc9a4-85f7-4f71-b8ab-75daaccc1033": {
-   "name": "Windows 365 Utilisateur réseau",
+   "name": "Utilisateur réseau Windows 365",
    "description": "Ce rôle est utilisé par Windows 365 pour lire des réseaux virtuels et joindre les réseaux virtuels désignés."
   },
   "7ee386e9-84f0-448e-80a6-f185f6533131": {
-   "name": "Délegator de file d’attente de stockage",
+   "name": "Storage Queue Delegator",
    "description": "Obtenez une clé de délégation d’utilisateur, qui peut ensuite être utilisée pour créer une signature d’accès partagé pour une file d’attente stockage Azure signée avec Azure informations d’identification AD. Pour en savoir plus, consultez Créer une SAS de délégation d’utilisateur."
   },
   "7efff54f-a5b4-42b5-a1c5-5411624893ce": {
-   "name": "Contributeur d’instantané de disque",
+   "name": "Contributeur à l’instantané de disque",
    "description": "Fournit une autorisation sur le coffre de sauvegarde pour gérer les instantanés de disque."
   },
   "7f6c6a51-bcf8-42ba-9220-52d62157d7db": {
-   "name": "Azure Kubernetes Service Lecteur RBAC",
+   "name": "Azure Kubernetes Service RBAC Reader",
    "description": "Autorise l’accès en lecture seule pour voir la plupart des objets dans un espace de noms. Ce rôle n’autorise pas l’affichage des rôles ni des liaisons de rôles. Il n’autorise pas l’affichage des secrets, car la lecture du contenu de Secrets donne accès aux informations d’identification ServiceAccount dans l’espace de noms, ce qui permet l’accès aux API comme n’importe quel ServiceAccount dans l’espace de noms (une forme d’élévation de privilèges). L’application de ce rôle à l’étendue du cluster fournit un accès à tous les espaces de noms."
   },
   "7f951dda-4ed3-4680-a7ca-43fe172d538d": {
@@ -1062,23 +1066,23 @@
    "description": "Tirer (pull) des artefacts à partir d’un registre de conteneurs."
   },
   "80558df3-64f9-4c0f-b32d-e5094b036b0b": {
-   "name": "rôle de connexion Azure Spring Apps",
+   "name": "Azure Spring Apps Connect Role",
    "description": "rôle de connexion Azure Spring Apps"
   },
   "80d0d6b0-f522-40a4-8886-a5a11720c375": {
-   "name": "Worker Durable Task",
+   "name": "Travailleur durable",
    "description": "Utilisé par les applications de worker pour interagir avec le service Durable Task"
   },
   "80dcbedb-47ef-405d-95bd-188a1b4ac406": {
-   "name": "Propriétaire Elastic SAN",
+   "name": "Propriétaire d’un SAN élastique",
    "description": "Permet un accès total à toutes les ressources sous Azure Elastic SAN, notamment la modification des stratégies de sécurité réseau pour débloquer l’accès au chemin d’accès aux données"
   },
   "81a9662b-bebf-436f-a333-f67b29880f12": {
-   "name": "Rôle de service d’opérateur de clé de compte de stockage",
+   "name": "Rôle de service Opérateur de Clé de Compte de Stockage",
    "description": "Permet de répertorier et de régénérer les clés d’accès au compte de stockage."
   },
   "82200a5b-e217-47a5-b665-6d8765ee745b": {
-   "name": "Opérateur du Hub de services",
+   "name": "Opérateur du Centre de services",
    "description": "L’opérateur du Hub de services vous permet d’effectuer toutes les opérations de lecture, d’écriture et de suppression liées aux connecteurs du Hub de services."
   },
   "8311e382-0749-4cb8-b61a-304f252e45ec": {
@@ -1086,23 +1090,23 @@
    "description": "Envoyer (push) des artefacts vers un registre de conteneurs ou tirer (pull) des artefacts d’un tel registre."
   },
   "8393591c-06b9-48a2-a542-1bd6b377f6a2": {
-   "name": "Azure Arc Admin du cluster Kubernetes",
+   "name": "Azure Arc Kubernetes Cluster Admin",
    "description": "Gérez toutes les ressources du cluster."
   },
   "83f80186-3729-438c-ad2d-39e94d718838": {
-   "name": "Contributeur de cluster managé Service Fabric",
+   "name": "Contributeur de cluster géré Service Fabric",
    "description": "Déployez et gérez vos ressources de cluster managé Service Fabric. Inclut des clusters managés, des types de nœuds, des types d’application, des versions de type d’application, des applications et des services."
   },
   "850c5848-fc51-4a9a-8823-f220370626e3": {
-   "name": "Azure rôle d’utilisateur de cluster Kubernetes Fleet Manager Hub",
+   "name": "Rôle utilisateur du cluster Azure Kubernetes Fleet Manager Hub",
    "description": "Accorde l’accès en lecture à Azure Kubernetes Fleet Manager ainsi qu’au fichier de configuration Kubernetes pour se connecter au cluster hub géré par la flotte."
   },
   "85a2d0d9-2eba-4c9c-b355-11c2cc0788ab": {
-   "name": "Éditeur d’artefacts de la galerie de calcul",
+   "name": "Compute Gallery Artifacts Publisher",
    "description": "Il s’agit du rôle pour publier des artefacts de galerie."
   },
   "85cb6faf-e071-4c9b-8136-154b5a04f717": {
-   "name": "Contributeur d’extension Kubernetes",
+   "name": "Contributeur de l’extension Kubernetes",
    "description": "Peut créer, mettre à jour, obtenir, répertorier et supprimer des extensions Kubernetes, ainsi qu’obtenir des opérations asynchrones d’extension"
   },
   "86240b0e-9422-4c43-887b-b61143f32ba8": {
@@ -1110,7 +1114,7 @@
    "description": "Contributeur du groupe d’applications de virtualisation de bureau."
   },
   "865ae368-6a45-4bd1-8fbf-0d5151f56fc1": {
-   "name": "Azure Stack Rôle Gestion des appareils HCI",
+   "name": "Azure Stack HCI Gestion des appareils Role",
    "description": "Rôle Gestion des appareils Microsoft.AzureStackHCI"
   },
   "86e8f5dc-a6e9-4c67-9d15-de283e8eac25": {
@@ -1118,39 +1122,39 @@
    "description": "Vous permet de gérer des comptes de stockage classiques, mais pas d’y accéder."
   },
   "871e35f6-b5c1-49cc-a043-bde969a0f2cd": {
-   "name": "Lecteur de point de terminaison CDN",
+   "name": "Lecteur de terminaison CDN",
    "description": "Peut afficher des points de terminaison CDN, mais ne peut pas effectuer de modifications."
   },
   "874d1c73-6003-4e60-a13a-cb31ea190a85": {
-   "name": "Azure Stack Contributeur de machine virtuelle HCI",
+   "name": "Azure Stack HCI VM Contributor",
    "description": "Octroie des autorisations pour effectuer toutes les actions de machine virtuelle"
   },
   "87a39d53-fc1b-424a-814c-f7e04687dc9e": {
-   "name": "Contributeur Logic Apps",
+   "name": "Contributeur de l’application Logic",
    "description": "Permet de gérer des applications logiques, mais pas d’en modifier l’accès."
   },
   "88424f51-ebe7-446f-bc41-7fa16989e96c": {
-   "name": "Étiqueteur Cognitive Services Custom Vision",
+   "name": "Étiquetteur de vision personnalisé Cognitive Services",
    "description": "Visualiser, modifier des images d’entraînement, ainsi que créer, ajouter, supprimer ou effacer les étiquettes d’images. Les étiqueteurs peuvent visualiser le projet, mais ne peuvent pas mettre à jour autre chose que des images d’entraînement et des étiquettes."
   },
   "8a0f0c08-91a1-4084-bc3d-661d67233fed": {
-   "name": "Processeur de messages de données en file d’attente du stockage",
+   "name": "Processeur de messages de données de file d’attente de stockage",
    "description": "Découvrez, récupérez et supprimez un message d’une file d’attente stockage Azure. Pour savoir quelles actions sont requises pour une certaine opération de données, consultez Autorisations pour appeler des opérations de données."
   },
   "8a90fa6b-6997-4a07-8a95-30633a7c97b9": {
-   "name": "Propriétaire de données par lots DeID",
+   "name": "Propriétaire des données de lot DeID",
    "description": "Créez et gérez des travaux par lots dans DeID. Ce rôle est en préversion et susceptible d’être changé."
   },
   "8aac15f0-d885-4138-8afa-bfb5872f7d13": {
-   "name": "Contributeur de revues Advisor",
+   "name": "Contributeur des avis du conseiller",
    "description": "Afficher les revues pour une charge de travail et trier les recommandations liées à ces dernières."
   },
   "8b32b316-c2f5-4ddf-b05b-83dacd2d08b5": {
-   "name": "opérateur Azure Red Hat OpenShift Registre d’images",
+   "name": "Azure Red Hat OpenShift Image Registry Operator",
    "description": "Permet à l’opérateur de gérer une instance singleton du registre d’images OpenShift. Il gère toutes les configurations du registre, dont la création de stockage."
   },
   "8b54135c-b56d-4d72-a534-26097cfdc8d8": {
-   "name": "Key Vault Administrateur de l’accès aux données",
+   "name": "Administrateur d’accès aux données Key Vault",
    "description": "Gérez l’accès à Azure Key Vault en ajoutant ou en supprimant des attributions de rôles pour l’administrateur Key Vault, l’agent de certificats Key Vault, Key Vault Agent de chiffrement de chiffrement, Key Vault l’utilisateur de chiffrement du service de chiffrement, l’utilisateur de chiffrement Key Vault, Key Vault Lecteur, Key Vault Agent des secrets ou Key Vault rôles d’utilisateur secrets. Comprend une condition ABAC pour limiter les attributions de rôle."
   },
   "8cf5e20a-e4b2-4e9d-b3a1-5ceb692c2761": {
@@ -1158,11 +1162,11 @@
    "description": "Créer, lire, mettre à jour et supprimer des ressources de service SignalR"
   },
   "8d289c81-5878-46d4-8554-54e1e3d8b5cb": {
-   "name": "Microsoft Sentinel Lecteur",
+   "name": "Microsoft Sentinel Reader",
    "description": "Lecteur Microsoft Sentinel"
   },
   "8d8d5a11-05d3-4bda-a417-a08778121c7c": {
-   "name": "Contributeur HDInsight Domain Services",
+   "name": "Contributeur aux services de domaine HDInsight",
    "description": "Peut lire, créer, modifier et supprimer les opérations Domain Services nécessaires pour le Pack Sécurité Entreprise HDInsight"
   },
   "8e3af657-a8ff-443c-a75c-2fe8c4bcb635": {
@@ -1174,7 +1178,7 @@
    "description": "Accorde un accès complet aux données d’index Recherche cognitive Azure."
   },
   "8f5e0ce6-4f7b-4dcf-bddf-e6f48634a204": {
-   "name": "Azure Maps Contributeur aux données",
+   "name": "Azure Maps Data Contributor",
    "description": "Accorde l’accès à la lecture, à l’écriture et à la suppression pour mapper les données associées à partir d’un compte de mappage Azure."
   },
   "8f96442b-4075-438f-813d-ad51ab4019af": {
@@ -1182,43 +1186,43 @@
    "description": "Peut afficher des profils CDN et leurs points de terminaison, mais ne peut pas apporter de modifications."
   },
   "91c1777a-f3dc-4fae-b103-61d183457e46": {
-   "name": "Rôle de suppression de l’affectation d’inscription de services gérés",
+   "name": "Attribution d’enregistrement des services gérés Suppression du rôle",
    "description": "Le rôle de suppression de l’affectation d’inscription de services gérés permet aux utilisateurs du client gérant de supprimer l’affectation d’inscription attribuée à leur locataire."
   },
   "92aaf0da-9dab-42b6-94a3-d43ce8d16293": {
-   "name": "Log Analytics Contributeur",
+   "name": "Log Analytics Contributor",
    "description": "Log Analytics Contributeur peut lire toutes les données de surveillance et modifier les paramètres de surveillance. La modification des paramètres de surveillance inclut l’ajout de l’extension de machine virtuelle aux machines virtuelles ; lecture des clés de compte de stockage pour pouvoir configurer la collecte des journaux d’activité à partir de stockage Azure ; ajout de solutions ; et configuration de diagnostics Azure sur toutes les ressources Azure."
   },
   "92b92042-07d9-4307-87f7-36a593fc5850": {
-   "name": "Azure File Sync Administrateur",
+   "name": "Azure File Sync Administrator",
    "description": "Fournit un accès complet pour gérer toutes les ressources Azure File Sync (service de synchronisation de stockage). Autorise également l’accès en lecture/écriture à toutes les données contenues dans un compte de stockage via l’accès aux clés du compte de stockage."
   },
   "93586559-c37d-4a6b-ba08-b9f0940c2d73": {
-   "name": "Lecteur Cognitive Services Custom Vision",
+   "name": "Lecteur de vision personnalisé Cognitive Services",
    "description": "Actions en lecture seule dans le projet. Les lecteurs ne peuvent pas créer ni mettre à jour le projet."
   },
   "9565a273-41b9-4368-97d2-aeb0c976a9b3": {
-   "name": "Développeur d’API d’espace de travail de service API Management",
+   "name": "Développeur API du service de gestion API Workspace",
    "description": "Dispose d’un accès en lecture aux étiquettes et aux produits, ainsi qu’un accès en écriture pour autoriser l’affectation des API aux produits et l’affectation de balises aux produits et aux API. Ce rôle doit être attribué sur l’étendue du service."
   },
   "959f8984-c045-4866-89c7-12bf9737be2e": {
-   "name": "opérateur Data pour Disques managés",
+   "name": "Data Operator for Disques managés",
    "description": "Fournit des autorisations pour charger des données sur des disques managés vides, lire ou exporter des données de disques managés (non attachés à des machines virtuelles en cours d’exécution) et des captures instantanées à l’aide d’URI SAP et d’authentification AD Azure."
   },
   "95dd08a6-00bd-4661-84bf-f6726f83a4d0": {
-   "name": "Azure Contributeur de stockage de conteneurs",
+   "name": "Contributeur au stockage Azure Container",
    "description": "Installez Azure Container Storage et gérez ses ressources de stockage. Comprend une condition ABAC pour limiter les attributions de rôle."
   },
   "95de85bd-744d-4664-9dde-11430bc34793": {
-   "name": "Azure Propriétaire du stockage de conteneurs",
+   "name": "Propriétaire du stockage Azure Container",
    "description": "Installez Azure Container Storage, accordez l’accès à ses ressources de stockage et configurez Azure réseau san (Elastic Storage Area Network). Comprend une condition ABAC pour limiter les attributions de rôle."
   },
   "965033a5-c8eb-4f35-b82f-fef460a3606d": {
-   "name": "Délegator de table de stockage",
+   "name": "Délégué de tables de stockage",
    "description": "Obtenez une clé de délégation d’utilisateur, qui peut ensuite être utilisée pour créer une signature d’accès partagé pour une table stockage Azure signée avec Azure informations d’identification AD. Pour en savoir plus, consultez Créer une SAS de délégation d’utilisateur."
   },
   "974c5e8b-45b9-4653-ba55-5f855dd0fb88": {
-   "name": "Contributeur aux données en file d’attente du stockage",
+   "name": "Contributeur de données de file d’attente de stockage",
    "description": "Lire, écrire et supprimer stockage Azure files d’attente et messages de file d’attente. Pour savoir quelles actions sont requises pour une certaine opération de données, consultez Autorisations pour appeler des opérations de données."
   },
   "980cf6f7-edec-4fd1-8e9e-28f70b1d5258": {
@@ -1226,11 +1230,11 @@
    "description": "Lisez et gérez les limites de calcul à l’aide d’opérations de limite de calcul."
   },
   "985d6b00-f706-48f5-a6fe-d0ca12fb668d": {
-   "name": "Rôle de service d’opérateur de clé de compte de stockage classique",
+   "name": "Rôle classique de l’opérateur de la clé de compte de stockage",
    "description": "Les opérateurs de clés de comptes de stockage classiques sont autorisés à lister et à régénérer des clés sur des comptes de stockage classiques"
   },
   "9894cab4-e18a-44aa-828b-cb588cd6f2d7": {
-   "name": "Reconnaissance faciale Cognitive Services",
+   "name": "Reconnaissanceur facial des services cognitifs",
    "description": "Vous permet de détecter, de vérifier, d’identifier, de regrouper et de rechercher des opérations similaires sur l’API de visage. Ce rôle n’autorise pas les opérations de création ou de suppression, ce qui en fait un bon choix pour les points de terminaison nécessitant uniquement des fonctionnalités d’inférence, en suivant les meilleures pratiques en matière de « privilèges minimum »."
   },
   "9980e02c-c2be-4d73-94e8-173b1dc7cf3c": {
@@ -1238,11 +1242,11 @@
    "description": "Créer et gérer des machines virtuelles, gérer des disques, installer et exécuter des logiciels, réinitialiser le mot de passe de l’utilisateur racine de la machine virtuelle à l’aide d’extensions de machine virtuelle et gérer les comptes d’utilisateurs locaux à l’aide d’extensions de machine virtuelle. Ce rôle ne vous accorde pas un accès en gestion au réseau virtuel ou au compte de stockage auquel les machines virtuelles sont connectées. Ce rôle ne vous permet pas d’attribuer des rôles dans Azure RBAC."
   },
   "9b7fa17d-e63e-47b0-bb0a-15c516ac86ec": {
-   "name": "Contributeur de base de données SQL",
+   "name": "SQL DB Contributor",
    "description": "Vous permet de gérer des bases de données SQL, mais pas d’y accéder. Vous ne pouvez pas non plus gérer leurs stratégies de sécurité ni leurs serveurs SQL parents."
   },
   "9c1607d1-791d-4c68-885d-c7b7aaff7c8a": {
-   "name": "Administrateur d’analyse du microprogramme",
+   "name": "Administrateur d’analyse du firmware",
    "description": "Utilisateur administratif qui peut charger/afficher des microprogrammes et configurer des espaces de travail de microprogramme"
   },
   "9d819e60-1b9f-4871-b492-4e6cdee0b50a": {
@@ -1250,15 +1254,15 @@
    "description": "Permet de créer et de gérer des connecteurs de stockage pour accéder aux sources de données distantes en place dans un compte de stockage. Ce rôle est en préversion et susceptible d’être changé."
   },
   "a001fd3d-188f-4b5d-821b-7da978bf7442": {
-   "name": "Contributeur OpenAI Cognitive Services",
+   "name": "Contributeur OpenAI pour les services cognitifs",
    "description": "Accès total, dont la possibilité d’ajuster, déployer et générer du texte"
   },
   "a06f5c24-21a7-4e1a-aa2b-f19eb6684f5b": {
-   "name": "Azure Contributeur du serveur de configuration Spring Cloud",
+   "name": "Contributeur du serveur de configuration Azure Spring Cloud",
    "description": "Autoriser l’accès en lecture, écriture et suppression à Azure Spring Cloud Config Server"
   },
   "a12b0b94-b317-4dcd-84a8-502ce99884c6": {
-   "name": "Éditeur EventGrid TopicSpaces",
+   "name": "EventGrid TopicSpaces Publisher",
    "description": "Vous permet de publier des messages sur les topicspaces."
   },
   "a1705bd2-3a8f-45a5-8683-466fcfd5cc24": {
@@ -1270,43 +1274,43 @@
    "description": "Gérez et mettez à jour le gestionnaire de contrôleurs cloud déployé sur OpenShift."
   },
   "a235d3ee-5935-4cfb-8cc5-a3303ad5995e": {
-   "name": "Administrateur MI SMB des fichiers de stockage",
+   "name": "Administrateur MI SMB de fichiers de stockage",
    "description": "Permet l’accès au niveau de l’administrateur pour les identités managées sur les fichiers/répertoires dans Azure partages de fichiers."
   },
   "a36e6959-b6be-4b12-8e9f-ef4b474d304d": {
-   "name": "Opérateur de labo",
+   "name": "Opérateur de laboratoire",
    "description": "Vous offre une capacité limitée de gestion des labos existants."
   },
   "a41e2c5b-bd99-4a07-88f4-9bf657a760b8": {
-   "name": "Contributeur de l’environnement de service d’intégration",
+   "name": "Contributeur à l’environnement de service d’intégration",
    "description": "Permet de gérer les environnements de service d’intégration, mais pas d’y accéder."
   },
   "a4417e6f-fecd-4de8-b567-7b0420556985": {
-   "name": "Key Vault Certificate Officer",
+   "name": "Responsable des certificats Key Vault",
    "description": "Effectuer toute action sur les certificats d’un coffre de clés, sauf gérer des autorisations. Fonctionne uniquement pour les coffres de clés qui utilisent le modèle d'autorisation « Azure contrôle d'accès en fonction du rôle »."
   },
   "a4b10055-b0c7-44c2-b00f-c7b5b3550cf7": {
-   "name": "Contributeur Traffic Manager",
+   "name": "Contributeur du gestionnaire de trafic",
    "description": "Vous permet de gérer des profils Traffic Manager, mais pas de contrôler qui y a accès."
   },
   "a4b156ac-253f-4a1a-9851-96d62b71b047": {
-   "name": "Lecteur de l’agent SRE",
+   "name": "SRE Agent Reader",
    "description": "Accorde un accès en lecture seule à toutes les données de l’Agent SRE, notamment les conversations, les incidents, les journaux et les configurations. N’autorise pas l’interaction avec l’agent."
   },
   "a5c3590a-3a1a-4cd4-9648-ea0a32b15137": {
-   "name": "contributeur Azure Device Registry",
+   "name": "Contributeur au registre des périphériques Azure",
    "description": "Permet un accès complet aux appareils IoT dans Azure’espace de noms Device Registry."
   },
   "a6333a3e-0164-44c3-b281-7a577aff287f": {
-   "name": "Windows Admin Center Connexion administrateur",
+   "name": "Connexion administrateur Windows Admin Center",
    "description": "Gérons le système d'exploitation de votre ressource via Windows Admin Center en tant qu'administrateur."
   },
   "a638d3c7-ab3a-418d-83e6-5f17a39d4fde": {
-   "name": "Azure Event Hubs Récepteur de données",
+   "name": "Azure Event Hubs Data Receiver",
    "description": "Autorise l’accès à Azure Event Hubs ressources."
   },
   "a7264617-510b-434b-a828-9731dc254ea7": {
-   "name": "Contributeur élevé de partage SMB de données de fichier de stockage",
+   "name": "Données de fichiers de stockage SMB Contributeur élevé",
    "description": "Permet de lire, d’écrire, de supprimer et de modifier des listes de contrôle d’accès sur des fichiers/répertoires dans Azure partages de fichiers. Ce rôle équivaut à une liste de contrôle d’accès au partage de fichiers sur Windows serveurs de fichiers."
   },
   "a795c7a0-d4a2-40c1-ae25-d81f01202912": {
@@ -1314,51 +1318,51 @@
    "description": "Peut afficher des services de sauvegarde, mais pas apporter des modifications"
   },
   "a79a5197-3a5c-4973-a920-486035ffd60f": {
-   "name": "Éditeur Grafana",
+   "name": "Rédacteur Grafana",
    "description": "Créer, modifier, supprimer ou afficher des tableaux de bord ; créer, modifier ou supprimer des dossiers ; et modifier ou afficher des playlists."
   },
   "a7ffa36f-339b-4b5c-8bdf-e2c188b2c0eb": {
-   "name": "Azure Kubernetes Service enregistreur RBAC",
+   "name": "Azure Kubernetes Service RBAC Writer",
    "description": "Autorise l’accès en lecture/écriture pour la plupart des objets dans un espace de noms. Ce rôle n’autorise ni la consultation ni la modification des rôles ou liaisons de rôle. Toutefois, ce rôle permet d’accéder aux secrets et aux pods en cours d’exécution comme n’importe quel ServiceAccount dans l’espace de noms. Il peut donc être utilisé pour obtenir les niveaux d’accès API de n’importe quel ServiceAccount dans l’espace de noms. L’application de ce rôle à l’étendue du cluster fournit un accès à tous les espaces de noms."
   },
   "a8281131-f312-4f34-8d98-ae12be9f0d23": {
-   "name": "Propriétaire du groupe de volumes Elastic SAN",
+   "name": "Propriétaire du groupe de volumes SAN élastiques",
    "description": "Permet un accès complet à un groupe de volumes dans Azure Elastic SAN, notamment la modification des stratégies de sécurité réseau pour débloquer l’accès au chemin d’accès aux données"
   },
   "a8889054-8d42-49c9-bc1c-52486c10e7cd": {
-   "name": "Administrateur de réservations",
+   "name": "Administrateur des réservations",
    "description": "Permet de lire et de gérer toutes les réservations dans un locataire"
   },
   "a92dfd61-77f9-4aec-a531-19858b406c87": {
-   "name": "Azure Arc rôle Administrateur ScVmm",
+   "name": "Azure Arc ScVmm Administrator role",
    "description": "L’administrateur de machine virtuelle Arc ScVmm dispose des autorisations nécessaires pour effectuer toutes les actions ScVmm."
   },
   "a959dbd1-f747-45e3-8ba6-dd80f235f97c": {
-   "name": "Contributeur de machines virtuelles de virtualisation de bureau",
+   "name": "Contributeur de la machine virtuelle de virtualisation de bureau",
    "description": "Ce rôle est en préversion et susceptible d’être changé. Fournissez l’autorisation au fournisseur de ressources Azure Virtual Desktop de créer, supprimer, mettre à jour, démarrer et arrêter des machines virtuelles."
   },
   "a97b65f3-24c7-4388-baec-2e87135dc908": {
-   "name": "Utilisateur Cognitive Services",
+   "name": "Utilisateur des services cognitifs",
    "description": "Vous permet de lire et répertorier les clés de Cognitive Services."
   },
   "a99b0159-1064-4c22-a57b-c9b3caa1c054": {
-   "name": "Azure Spring Apps rôle de débogage à distance",
+   "name": "Azure Spring Apps Remote Debugging Role",
    "description": "Azure Spring Apps rôle de débogage à distance"
   },
   "aabbc5dd-1af0-458b-a942-81af88f9c138": {
-   "name": "Azure Center pour le rôle de service de solutions SAP",
+   "name": "Rôle de service Azure Center pour solutions SAP",
    "description": "Azure Center pour le rôle de service de solutions SAP : ce rôle est destiné à être utilisé pour fournir les autorisations à l’identité managée affectée par l’utilisateur. Azure Center pour les solutions SAP utilisera cette identité pour déployer et gérer des systèmes SAP."
   },
   "ab8e14d6-4a74-4a29-9ba8-549422addade": {
-   "name": "Microsoft Sentinel Contributeur",
+   "name": "Microsoft Sentinel Contributor",
    "description": "Contributeur Microsoft Sentinel"
   },
   "aba4ae5f-2193-4029-9191-0cb91df5e314": {
-   "name": "Lecteur de partage SMB de données de fichier de stockage",
+   "name": "Lecteur de partage SMB de fichiers de stockage",
    "description": "Autorise l’accès en lecture sur les fichiers/répertoires dans Azure partages de fichiers. Ce rôle équivaut à une liste de contrôle d’accès de partage de fichiers de lecture sur Windows serveurs de fichiers."
   },
   "ac63b705-f282-497d-ac71-919bf39d939d": {
-   "name": "Lecteur du groupe d’administration",
+   "name": "Management Group Reader",
    "description": "Rôle de lecteur du groupe d’administration"
   },
   "acdd72a7-3385-48ef-bd42-f606fba81ae7": {
@@ -1366,39 +1370,39 @@
    "description": "Affiche toutes les ressources, mais ne vous autorise pas à apporter des modifications."
   },
   "ad710c24-b039-4e85-a019-deb4a06e8570": {
-   "name": "Contributeur de la norme Logic Apps",
+   "name": "Contributeur Logic Apps Standard",
    "description": "Vous pouvez gérer tous les aspects d’une application logique standard et de ses flux de travail. Vous ne pouvez pas modifier en l’accès ou la propriété."
   },
   "add466c9-e687-43fc-8d98-dfcf8d720be5": {
-   "name": "Contributeur Data Box",
+   "name": "Contributeur de Data Box",
    "description": "Vous permet de gérer toutes les opérations sous le service Data Box, à l’exception de l’octroi d’accès à d’autres personnes."
   },
   "ae349356-3a1b-4a5e-921d-050484c6347e": {
-   "name": "Contributeur de composants Application Insights",
+   "name": "Contributeur du composant Application Insights",
    "description": "Peut gérer les composants Application Insights"
   },
   "aebf23d0-b568-4e86-b8f9-fe83a2c6ab55": {
-   "name": "Lecteur du groupe d’applications de virtualisation de bureau",
+   "name": "Lecteur de groupe d’applications de virtualisation de bureau",
    "description": "Lecteur du groupe d’applications de virtualisation de bureau."
   },
   "af61e8fc-2633-4b95-bed3-421ad6826515": {
-   "name": "Lecteur Container Apps SessionPools",
+   "name": "Lecteur de SessionPools d’applications conteneurs",
    "description": "Accès en lecture aux ContainerApps sessionpools."
   },
   "af6a70f8-3c9f-4105-acf1-d719e9fca4ca": {
-   "name": "Lecteur Elastic SAN",
+   "name": "Lecteur SAN élastique",
    "description": "Permet de contrôler l’accès en lecture au chemin d’accès à Azure Elastic SAN"
   },
   "af854a69-80ce-4ff7-8447-f1118a2e0ca8": {
-   "name": "Éditeur d’agent de santé",
+   "name": "Rédacteur en chef de l’agent de santé",
    "description": "Les utilisateurs disposant d’un accès à l’éditeur peuvent se connecter, afficher et modifier toutes les ressources, scénarios et paramètres de configuration, à l’exception des clés et secrets d’instance de bot, et les entrées de l’utilisateur final (y compris les commentaires, énoncés non reconnus et journaux de conversation). Accès en lecture seule aux compétences et canaux du bot."
   },
   "b12aa53e-6015-4669-85d0-8515ebb3ae7f": {
-   "name": "contributeur de zone DNS privé",
+   "name": "Contributeur de zone DNS privé",
    "description": "Permet de gérer les ressources de zone DNS privée, mais pas les réseaux virtuels auxquels elles sont liées."
   },
   "b1ff04bb-8a4e-4dc4-8eb5-8693973ce19b": {
-   "name": "Azure Kubernetes Service Administrateur du cluster RBAC",
+   "name": "Azure Kubernetes Service RBAC Cluster Admin",
    "description": "Gérez toutes les ressources du cluster."
   },
   "b24988ac-6180-42a0-ab88-20f7382dd24c": {
@@ -1406,27 +1410,27 @@
    "description": "Accorde un accès complet pour gérer toutes les ressources, mais ne vous permet pas d’attribuer des rôles dans Azure RBAC, de gérer les affectations dans Azure Blueprints ou de partager des galeries d’images."
   },
   "b279062a-9be3-42a0-92ae-8b3cf002ec4d": {
-   "name": "Lecteur de classeur",
+   "name": "Lectureur de cahiers d’exercices",
    "description": "Peut lire les classeurs."
   },
   "b29efa5f-7782-4dc3-9537-4d5bc70a5e9f": {
-   "name": "Azure Kubernetes Service Rôle d’administrateur de cluster Arc",
+   "name": "Azure Kubernetes Service Arc Cluster Admin Role",
    "description": "Répertorie les actions relatives aux identifiants de l’administrateur du cluster."
   },
   "b2de6794-95db-4659-8781-7e080d3f2b9d": {
-   "name": "Utilisateur Immersive Reader Cognitive Services",
+   "name": "Cognitive Services Immersive Reader User",
    "description": "Fournit l’accès pour créer des sessions Immersive Reader et appeler des API"
   },
   "b34d265f-36f7-4a0d-a4d4-e158ca92e90f": {
-   "name": "Contributeur de réseau classique",
+   "name": "Contributeur Classic Network",
    "description": "Vous permet de gérer des réseaux classiques, mais pas d’y accéder."
   },
   "b447c946-2db7-41ec-983d-d8bf3b1c77e3": {
-   "name": "IoT Hub Lecteur de données",
+   "name": "Lecteur de données IoT Hub",
    "description": "Permet un accès en lecture complet à IoT Hub propriétés du plan de données"
   },
   "b459aa1d-e3c8-436f-ae21-c0531140f43e": {
-   "name": "Azure Spring Apps rôle de lecteur du journal des travaux",
+   "name": "Azure Spring Apps Job Log Reader Role",
    "description": "Lire les journaux en temps réel pour les travaux dans Azure Spring Apps"
   },
   "b50d9833-a0cb-478e-945f-707fcc997c13": {
@@ -1434,75 +1438,75 @@
    "description": "Fournit une autorisation sur le coffre de sauvegarde pour effectuer une restauration de disque."
   },
   "b5537268-8956-4941-a8f0-646150406f0c": {
-   "name": "Azure Lecteur de données Spring Cloud",
+   "name": "Azure Spring Cloud Data Reader",
    "description": "Autoriser l’accès en lecture à Azure Spring Cloud Data"
   },
   "b556d68e-0be0-4f35-a333-ad7ee1ce17ea": {
-   "name": "Azure approbateur de connexion réseau d’entreprise IA",
+   "name": "Azure AI Enterprise Network Connection Approver",
    "description": "Peut approuver les connexions de point de terminaison privé à Azure ressources de dépendance communes à l’IA"
   },
   "b59867f0-fa02-499b-be73-45a86b5b3e1c": {
-   "name": "Lecteur de données Cognitive Services",
+   "name": "Lecteur de données des services cognitifs",
    "description": "Permet de lire des données Cognitive Services."
   },
   "b64e21ea-ac4e-4cdf-9dc9-5b892992bee7": {
-   "name": "Azure Intégration des machines connectées",
+   "name": "Onboarding Azure Connected Machine",
    "description": "Peut intégrer Azure machines connectées."
   },
   "b6efc156-f0da-4e90-a50a-8c000140b017": {
-   "name": "Contributeur de cluster Service Fabric",
+   "name": "Contributeur du cluster Service Fabric",
    "description": "Gérez vos ressources de cluster Service Fabric. Inclut des clusters, des types d’applications, des versions de type d’application, des applications et des services. Il vous faut des autorisations supplémentaires pour déployer et gérer les ressources sous-jacentes du cluster, telles que les groupes de machines virtuelles identiques, les comptes de stockage, les réseaux, etc."
   },
   "b70c96e9-66fe-4c09-b6e7-c98e69c98555": {
-   "name": "Opérateur standard Logic Apps",
+   "name": "Opérateur Standard Logic Apps",
    "description": "Vous pouvez activer et désactiver l’application logique, soumettre à nouveau des exécutions de flux de travail, ainsi que créer des connexions. Vous ne pouvez pas modifier les flux de travail ou les paramètres."
   },
   "b73a14ee-91f5-41b7-bd81-920e12466be9": {
-   "name": "Lecteur de données par lots DeID",
+   "name": "Lecteur de données batch DeID",
    "description": "Lire les travaux de traitement par lots DeID. Ce rôle est en préversion et susceptible d’être changé."
   },
   "b748a06d-6150-4f8a-aaa9-ce3940cd96cb": {
-   "name": "Azure Arc Contributeur de machine virtuelle VMware",
+   "name": "Azure Arc VMware VM Contributor",
    "description": "Le contributeur de machines virtuelles Arc VMware est autorisé à effectuer toutes les actions de machine virtuelle."
   },
   "b78c5d69-af96-48a3-bf8d-a8b4d589de94": {
-   "name": "Azure administrateur IA",
+   "name": "Azure AI Administrator",
    "description": "Rôle Built-In qui dispose de toutes les autorisations de plan de contrôle pour fonctionner avec Azure IA et ses dépendances. S’applique uniquement aux hubs Azure Machine Learning et Foundry."
   },
   "b7e6dc6d-f1e8-4753-8033-0f276bb0955b": {
-   "name": "Propriétaire des données blob de stockage",
+   "name": "Propriétaire des données du bloc de stockage",
    "description": "Fournit un accès complet à stockage Azure conteneurs d’objets blob et aux données, notamment l’attribution du contrôle d’accès POSIX. Pour savoir quelles actions sont requises pour une certaine opération de données, consultez Autorisations pour appeler des opérations de données."
   },
   "b86a8fe4-44ce-4948-aee5-eccb2c155cd7": {
-   "name": "Key Vault Agent secrets",
+   "name": "Officier des secrets du Key Vault",
    "description": "Permet d’effectuer une action sur les secrets d’un coffre de clés, sauf gérer les autorisations. Fonctionne uniquement pour les coffres de clés qui utilisent le modèle d'autorisation « Azure contrôle d'accès en fonction du rôle »."
   },
   "b8eda974-7b85-4f76-af95-65846b26df6d": {
-   "name": "Lecteur privilégié des données du fichier de stockage",
+   "name": "Lecteur privilégié de données de fichiers de stockage",
    "description": "Autorise l’accès en lecture sur les fichiers/répertoires dans Azure partages de fichiers en remplaçant les autorisations ACL/NTFS existantes. Ce rôle n’a pas d’équivalent intégré sur Windows serveurs de fichiers."
   },
   "b9331d33-8a36-4f8c-b097-4f54124fdb44": {
-   "name": "Opérateur de serveur de publication d’application managée",
+   "name": "Opérateur Publisher d’applications gérées",
    "description": "Permet au serveur de publication de lire des ressources dans le groupe de ressources managées pour l’application managée et de demander l’accès JIT pour des opérations supplémentaires. Ce rôle est utilisé uniquement par le service d’application managée pour fournir l’accès aux éditeurs."
   },
   "b93aa761-3e63-49ed-ac28-beffa264f7ac": {
-   "name": "Lecteur de référentiel de Container Registry",
+   "name": "Lecteur de référentiel du registre des conteneurs",
    "description": "Permet l’accès en lecture aux référentiels Azure Container Registry, mais à l’exclusion de la liste des catalogues."
   },
   "b97fb8bc-a8b2-4522-a38b-dd33c7e65ead": {
-   "name": "Créateur de labo",
+   "name": "Lab Creator",
    "description": "Vous permet de créer des laboratoires sous vos comptes Azure Lab."
   },
   "b9a307c4-5aa3-4b52-ba60-2b17c136cd7b": {
-   "name": "Opérateur de tâches Container Apps",
+   "name": "Opérateur de tâches d’applications conteneurs",
    "description": "Lisez, démarrez et arrêtez des tâches Container Apps."
   },
   "ba480ccd-6499-4709-b581-8f38bb215c63": {
-   "name": "Azure Migrate Lecteur de service",
+   "name": "Azure Migrate Service Reader",
    "description": "Accorde l’accès requis à l’identité managée affectée par le système de Azure Migrate ressource de projet."
   },
   "ba92f5b4-2d11-453d-a403-e96b0029c9fe": {
-   "name": "Contributeur aux données blob du stockage",
+   "name": "Contributeur de données de stockage blob",
    "description": "Lisez, écrivez et supprimez stockage Azure conteneurs et objets blob. Pour savoir quelles actions sont requises pour une certaine opération de données, consultez Autorisations pour appeler des opérations de données."
   },
   "bb6577c4-ea0a-40b2-8962-ea18cb8ecd4e": {
@@ -1510,39 +1514,39 @@
    "description": "Exécutez des requêtes sur un point de terminaison en temps réel DeID. Ce rôle est en préversion et susceptible d’être changé."
   },
   "bba48692-92b0-4667-a9ad-c31c7b334ac2": {
-   "name": "Lecteur des utilisations Cognitive Services",
+   "name": "Lecteur d’utilisations des services cognitifs",
    "description": "Autorisation minimale pour afficher les utilisations de Cognitive Services."
   },
   "bbf004e3-0e4b-4f86-ae4f-1f8fb47b357b": {
-   "name": "Administrateur SMB des données de fichier de stockage",
+   "name": "Administrateur SMB de données de fichiers de stockage",
    "description": "Autorise l’accès administrateur équivalent à la clé de compte de stockage pour les utilisateurs finaux via SMB."
   },
   "bbf86eb8-f7b4-4cce-96e4-18cddf81d86e": {
-   "name": "Contributeur d’attestation",
+   "name": "Contributeur à l’attestation",
    "description": "Peut lire, écrire ou supprimer l’instance du fournisseur d’attestation"
   },
   "bcd981a7-7f74-457b-83e1-cceb9e632ffe": {
-   "name": "Azure Digital Twins Propriétaire des données",
+   "name": "Azure Digital Twins Data Owner",
    "description": "Rôle d’accès total pour le plan de données Digital Twins"
   },
   "bd8acdb0-202c-4493-a7fe-ef98eefbfbc4": {
-   "name": "Contributeur actions de stockage",
+   "name": "Contributeur aux actions de stockage",
    "description": "Utilisé par l’auteur actions de stockage pour créer, lire, mettre à jour et supprimer des actions de stockage"
   },
   "bda0d508-adf1-4af0-9c28-88919fc3ae06": {
-   "name": "Azure Stack Administrateur HCI",
+   "name": "Azure Stack HCI Administrator",
    "description": "Accorde un accès complet au cluster et à ses ressources, notamment la possibilité d’inscrire Azure Local et d’affecter d’autres personnes en tant que contributeur de machine virtuelle HCI et/ou Azure Stack Azure Stack lecteur de machine virtuelle HCI"
   },
   "be7a6435-15ae-4171-8f30-4a343eff9e8f": {
-   "name": "Azure Red Hat OpenShift Opérateur réseau",
+   "name": "Azure Red Hat OpenShift Network Operator",
    "description": "Installez et mettez à niveau les composants réseau sur un cluster OpenShift."
   },
   "befefa01-2a29-4197-83a8-272ff33ce314": {
-   "name": "Contributeur de zone DNS",
+   "name": "Contributeur de la zone DNS",
    "description": "Vous permet de gérer les zones DNS et les jeux d’enregistrements dans Azure DNS, mais ne vous permet pas de contrôler qui a accès à ces zones."
   },
   "bf94e731-3a51-4a7c-8c54-a1ab9971dfc1": {
-   "name": "Contributeur du pipeline de transfert de Container Registry",
+   "name": "Contributeur au pipeline de transfert du registre de conteneurs",
    "description": "Permet de transférer, d’importer et d’exporter des artefacts via la configuration des pipelines de transfert de registre qui impliquent des comptes de stockage et coffres de clés intermédiaires. Ne fournit pas d’autorisations pour envoyer (push) ou tirer (pull) des images. Ne fournit pas d’autorisations pour créer, gérer ou lister des comptes de stockage ou des coffres de clés. Ne fournit pas d’autorisations pour effectuer des attributions de rôle."
   },
   "bfb1c7d2-fb1a-466b-b2ba-aee63b92deaf": {
@@ -1550,39 +1554,39 @@
    "description": "Accès en lecture seule aux API REST du service Azure Web PubSub"
   },
   "bfdb9389-c9a5-478a-bb2f-ba9ca092c3c7": {
-   "name": "Afficheur du catalogue du référentiel Container Registry",
+   "name": "Liste du catalogue du dépôt du registre des conteneurs",
    "description": "Permet de répertorier tous les référentiels dans un Azure Container Registry."
   },
   "c025889f-8102-4ebf-b32c-fc0c6f0c6bd9": {
-   "name": "Opérateur Avere",
+   "name": "Avere Operator",
    "description": "Utilisé par le cluster Avere vFXT pour gérer le cluster"
   },
   "c031e6a8-4391-4de0-8d69-4706a7ed3729": {
-   "name": "Éditeur de contenu du portail API Management Developer Portal",
+   "name": "Gestion API Portail développeur Éditeur de contenu",
    "description": "Peut personnaliser le portail des développeurs, modifier son contenu et le publier."
   },
   "c0781e91-8102-4553-8951-97c6d4243cda": {
-   "name": "Azure Arc Utilisateur de cloud privé ScVmm",
+   "name": "Azure Arc ScVmm Private Cloud User",
    "description": "Azure Arc utilisateur de cloud privé ScVmm dispose des autorisations nécessaires pour utiliser les ressources ScVmm pour déployer des machines virtuelles."
   },
   "c088a766-074b-43ba-90d4-1fb21feae531": {
-   "name": "Rôle de sauvegarde de rétention à long terme du serveur flexible PostgreSQL",
+   "name": "Rôle de sauvegarde de rétention à long terme de PostgreSQL Flexible Server",
    "description": "Rôle permettant au coffre de sauvegarde d’accéder aux API de ressources du serveur flexible PostgreSQL pour la sauvegarde de rétention à long terme."
   },
   "c12c1c16-33a1-487b-954d-41c89c60f349": {
-   "name": "Lecteur et accès aux données",
+   "name": "Accès aux lecteurs et aux données",
    "description": "Permet d’afficher tous les éléments, mais pas de supprimer ou de créer un compte de stockage ou une ressource contenue. En outre, autorise l’accès en lecture/écriture à toutes les données contenues dans un compte de stockage via l’accès aux clés de compte de stockage."
   },
   "c1410b24-3e69-4857-8f86-4d0a2e603250": {
-   "name": "Contributeur aux données de l’espace de travail Quantum",
+   "name": "Contributeur de données Quantum Workspace",
    "description": "Créez, lisez et modifiez des tâches et d’autres données d’espace de travail. Ce rôle est en préversion et susceptible d’être changé."
   },
   "c1ff6cc2-c111-46fe-8896-e0ef812ad9f3": {
-   "name": "Contributeur Cognitive Services Custom Vision",
+   "name": "Contributeur de vision personnalisée pour les services cognitifs",
    "description": "Accès total au projet, y compris la possibilité de visualiser, créer, modifier et supprimer des projets."
   },
   "c2a970b4-16a7-4a51-8c84-8a8ea6ee0bb8": {
-   "name": "Administrateur MUA de sauvegarde",
+   "name": "Sauvegarde de l’administrateur MUA",
    "description": "Sauvegarde multiutilisateur-autorisation. Peut créer/supprimer ResourceGuard"
   },
   "c2f4ef07-c644-48eb-af81-4b1b4947fb11": {
@@ -1590,23 +1594,23 @@
    "description": "Supprimez des référentiels, des balises ou des manifestes d’un registre de conteneurs."
   },
   "c357b964-0002-4b64-a50d-7a28f02edc52": {
-   "name": "Lecteur de règle de cache du Registre de conteneurs",
+   "name": "Lecteur de règles de cache du registre de conteneurs",
    "description": "Lisez la configuration des règles de cache dans Container Registry. Cette autorisation n’accorde pas l’autorisation de lire les ensembles d'identifiants."
   },
   "c64499e0-74c3-47ad-921c-13865957895c": {
-   "name": "Lecteur de revues Advisor",
+   "name": "Consultant Avis Lecteur",
    "description": "Afficher les revues pour une charge de travail et les recommandations liées à ces dernières."
   },
   "c6a89b2d-59bc-44d0-9896-0f6e12d7b80a": {
-   "name": "Expéditeur de messages de données en file d’attente de stockage",
+   "name": "Expéditeur de messages de données de file d’attente de stockage",
    "description": "Ajoutez des messages à une file d’attente stockage Azure. Pour savoir quelles actions sont requises pour une certaine opération de données, consultez Autorisations pour appeler des opérations de données."
   },
   "c7244dfb-f447-457d-b2ba-3999044d1706": {
-   "name": "Azure Lecteur de données du Centre d’API",
+   "name": "Azure API Center Data Reader",
    "description": "Permet d’accéder à Azure opérations de lecture du plan de données du Centre d’API."
   },
   "c7393b34-138c-406f-901b-d8cf2b17e6ae": {
-   "name": "Rôle d’opérateur d’application gérée",
+   "name": "Rôle d’opérateur d’application géré",
    "description": "Permet de lire des ressources d’application gérée et d’effectuer des actions sur celles-ci"
   },
   "c7aa55d3-1abb-444a-a5ca-5e51e485d6ec": {
@@ -1614,7 +1618,7 @@
    "description": "Permet aux développeurs de créer et de mettre à jour des workflows, des comptes d’intégration et des connexions d’API dans les environnements de service d’intégration."
   },
   "c883944f-8b7b-4483-af10-35834be79c4a": {
-   "name": "Propriétaire de foundry",
+   "name": "Propriétaire de la fonderie",
    "description": "Accorde des subventions complètes pour gérer les comptes et les projets IA. Octroie à un lecteur l’accès aux projets IA, l’accès lecteur aux comptes d’IA et les actions de données pour un projet d’IA. S’applique aux nouvelles ressources Foundry."
   },
   "c8d4ff99-41c3-41a8-9f60-21dfdad59608": {
@@ -1626,19 +1630,19 @@
    "description": "Rôle de l’intégration d’Arc pour Azure Stack infrastructure HCI Machines Virtuelles."
   },
   "c9f76ca8-b262-4b10-8ed2-09cf0948aa35": {
-   "name": "utilisateur de l’espace de noms Azure Kubernetes Service",
+   "name": "Azure Kubernetes Service Namespace User",
    "description": "Permet aux utilisateurs de lire Azure Kubernetes Service ressources d’espace de noms. L’accès à l’espace de noms dans le cluster nécessite davantage l’attribution de rôles RBAC Azure Kubernetes Service à la ressource d’espace de noms pour un cluster Entra ID activé."
   },
   "cb43c632-a144-4ec5-977c-e80c4affc34a": {
-   "name": "Administrateur Metrics Advisor Cognitive Services",
+   "name": "Administrateur du Cognitive Services Metrics Advisor",
    "description": "Accès total au projet, y compris la configuration au niveau du système."
   },
   "cd08ab90-6b14-449c-ad9a-8f8e549482c6": {
-   "name": "Contributeur de mise à jour corrective planifiée",
+   "name": "Contributeur de correctifs programmé",
    "description": "Fournit un accès à la gestion des configurations de maintenance avec l’étendue de maintenance InGuestPatch et les affectations de configuration correspondantes"
   },
   "cd570a14-e51a-42ad-bac8-bafd67325302": {
-   "name": "Azure Administrateur de ressources de machine connectée",
+   "name": "Administrateur de ressources de machines connectées Azure",
    "description": "Peut lire, écrire, supprimer et réinscrire Azure machines connectées."
   },
   "cdda3590-29a3-44f6-95f2-9f980659eb04": {
@@ -1646,7 +1650,7 @@
    "description": "Tirer (pull) des images en quarantaine à partir d’un registre de conteneurs."
   },
   "ce40b423-cede-4313-a93f-9b28290b72e1": {
-   "name": "Assistant de labo",
+   "name": "Assistant de laboratoire",
    "description": "Vous permet de voir un labo existant, d’effectuer des actions sur les machines virtuelles de labo et d’envoyer des invitations au labo."
   },
   "ceadfde2-b300-400a-ab7b-6143895aa822": {
@@ -1658,15 +1662,15 @@
    "description": "Il s’agit du rôle pour lire les images de galerie."
   },
   "cfd33db0-3dd1-45e3-aa9d-cdbdf3b6f24e": {
-   "name": "Contributeur de demande de support",
+   "name": "Contributeur à la demande de support",
    "description": "Permet de créer et de gérer des demandes de support"
   },
   "cff1b556-2399-4e7e-856d-a8f754be7b65": {
-   "name": "Azure Lecteur du Registre de services Spring Cloud",
+   "name": "Azure Spring Cloud Service Registry Reader",
    "description": "Autoriser l’accès en lecture à Azure Spring Cloud Service Registry"
   },
   "d04c6db6-4947-4782-9e91-30a88feb7be7": {
-   "name": "Azure Lecteur spring Cloud Config Server",
+   "name": "Azure Spring Cloud Config Server Reader",
    "description": "Autoriser l’accès en lecture à Azure Spring Cloud Config Server"
   },
   "d1ee9a80-8b14-47f0-bdc2-f4a351625a7b": {
@@ -1674,47 +1678,47 @@
    "description": "Vous accorde l’accès en lecture aux opérations de contenu, mais ne vous permet pas d’effectuer des modifications"
   },
   "d1f699ed-700a-4c77-a22f-29890ac7b115": {
-   "name": "Azure Administrateur RBAC Kubernetes Fleet Manager pour les clusters membres",
+   "name": "Azure Kubernetes Fleet Manager RBAC Admin pour les clusters membres",
    "description": "Ce rôle accorde l’accès administrateur : fournit des autorisations d’écriture sur la plupart des objets d’un espace de noms, à l’exception de l’objet ResourceQuota et de l’objet d’espace de noms lui-même. L’application de ce rôle à l’étendue du cluster fournit un accès à tous les espaces de noms."
   },
   "d3881f73-407a-4167-8283-e981cbba0404": {
-   "name": "Opérateur Automation",
+   "name": "Opérateur d’automatisation",
    "description": "Les opérateurs Automation peuvent démarrer, arrêter, suspendre et reprendre des travaux"
   },
   "d57506d4-4c8d-48b1-8587-93c323f6a5a3": {
-   "name": "Azure Digital Twins Lecteur de données",
+   "name": "Azure Digital Twins Data Reader",
    "description": "Rôle en lecture seule pour les propriétés du plan de données Digital Twins"
   },
   "d59a3e9c-6d52-4a5a-aeed-6bf3cf0e31da": {
-   "name": "Responsable produit d’API d’espace de travail de service API Management",
+   "name": "Gestionnaire produit API API Management Service Management Service",
    "description": "A le même accès que le développeur d’API d’espace de travail de service API Management, ainsi qu’un accès en lecture aux utilisateurs et un accès en écriture pour permettre l’affectation d’utilisateurs à des groupes. Ce rôle doit être attribué sur l’étendue du service."
   },
   "d5a2ae44-610b-4500-93be-660a0c5f5ca6": {
-   "name": "Accès à l’API Kubernetes Defender",
+   "name": "Accès à l’API Defender Kubernetes",
    "description": "Octroie Microsoft Defender for Cloud accès à Azure Kubernetes Services"
   },
   "d5a91429-5739-47e2-a06b-3470a27159e7": {
-   "name": "Expéditeur de données EventGrid",
+   "name": "Émetteur de données EventGrid",
    "description": "Autorise l’accès en envoi aux événements EventGrid."
   },
   "d5adeb5b-107f-4aca-99ea-4e3f4fc008d5": {
-   "name": "Lecteur Container Apps ConnectedEnvironments",
+   "name": "Lecteur d’environnements connectés Container Apps",
    "description": "Accès en lecture aux Container Apps ConnectedEnvironments."
   },
   "d6a5505f-6ebb-45a4-896e-ac8274cfc0ac": {
-   "name": "Lecteur de données Durable Task",
+   "name": "Lecteur de données de tâches durable",
    "description": "Lisez toutes les données du planificateur Durable Task."
   },
   "d73bb868-a0df-4d4d-bd69-98a00b01fccb": {
-   "name": "Contributeur de machine virtuelle classique",
+   "name": "Contributeur classique de machine virtuelle",
    "description": "Permet de gérer des machines virtuelles classiques, mais pas d’y accéder. Ne peut pas non plus accéder au réseau virtuel ou au compte de stockage auquel elles sont connectées."
   },
   "db58b8e5-c6ad-4a2a-8342-4190687cbf4a": {
-   "name": "Délégateur du Stockage Blob",
+   "name": "Storage Blob Delegator",
    "description": "Obtenez une clé de délégation d’utilisateur, qui peut ensuite être utilisée pour créer une signature d’accès partagé pour un conteneur ou un objet blob signé avec Azure informations d’identification AD. Pour en savoir plus, consultez Créer une SAS de délégation d’utilisateur."
   },
   "db79e9a7-68ee-4b58-9aeb-b90e7c24fcba": {
-   "name": "Key Vault Utilisateur de certificat",
+   "name": "Utilisateur du certificat Key Vault",
    "description": "Lire le contenu du certificat. Fonctionne uniquement pour les coffres de clés qui utilisent le modèle d'autorisation « Azure contrôle d'accès en fonction du rôle »."
   },
   "db7b14f2-5adf-42da-9f96-f2ee17bab5cb": {
@@ -1722,95 +1726,95 @@
    "description": "Peut envoyer une requête de restauration d’une base de données Cosmos DB ou d’un conteneur pour un compte"
   },
   "dbaa88c4-0c30-4179-9fb3-46319faa6149": {
-   "name": "Lecteur Site Recovery",
+   "name": "Site Recovery Reader",
    "description": "Vous permet d’afficher Site Recovery’état, mais pas d’effectuer d’autres opérations de gestion"
   },
   "dd24193f-ef65-44e5-8a7e-6fa6e03f7713": {
-   "name": "Azure Contributeur du service du Centre d’API",
+   "name": "Contributeur du service Azure API Center",
    "description": "Permet de gérer Azure service du Centre d’API."
   },
   "ddde6b66-c0df-4114-a159-3618637b3035": {
-   "name": "Lecteur de l’API REST SignalR",
+   "name": "Lecteur d’API REST SignalR",
    "description": "Accès en lecture seule aux API REST Azure SignalR Service"
   },
   "de139f84-1756-47ae-9be6-808fbbe84772": {
-   "name": "Contributeur de site web",
+   "name": "Contributeur du site web",
    "description": "Gérez les sites web, mais pas les plans web. Ne vous permet pas d’attribuer des rôles dans Azure RBAC."
   },
   "de2b316d-7a2c-4143-b4cd-c148f6a355a1": {
-   "name": "Azure rôle d’agent Kubernetes Fleet Manager Hub",
+   "name": "Azure Kubernetes Fleet Manager Hub Agent Role",
    "description": "Accorde l’accès aux ressources Azure nécessaires par Azure agents hub Kubernetes Fleet Manager."
   },
   "de754d53-652d-4c75-a67f-1e48d8b49c97": {
-   "name": "Lecteur de groupes de services",
+   "name": "Service Group Reader",
    "description": "Lisez les groupes de services et consultez les relations établies."
   },
   "df87f177-bb12-4db1-9793-a413691eff94": {
-   "name": "Administrateur de règle de cache de Registre de conteneurs",
+   "name": "Administrateur de règles de cache du registre de conteneurs",
    "description": "Créez, lisez, mettez à jour et supprimez des règles de cache dans Container Registry. Ce rôle n’accorde pas d’autorisations pour gérer les ensembles d'identifiants."
   },
   "dfce44e4-17b7-4bd1-a6d1-04996ec95633": {
-   "name": "Contributeur aux données du service de provisionnement des appareils",
+   "name": "Contributeur de données du service de provisionnement de périphériques",
    "description": "Permet un accès total aux opérations du plan de données du service de provisionnement des appareils."
   },
   "dfce8971-25e3-42e3-ba33-6055438e3080": {
-   "name": "Opérateur de restauration de machine virtuelle",
+   "name": "Opérateur de restauration VM",
    "description": "Créez et supprimez des ressources pendant la restauration de machine virtuelle. Ce rôle est en préversion et susceptible d’être changé."
   },
   "dffb1e0c-446f-4dde-a09f-99eb5cc68b96": {
-   "name": "Azure Arc Administrateur Kubernetes",
+   "name": "Azure Arc Kubernetes Admin",
    "description": "Gérez toutes les ressources sous le cluster/l’espace de noms, à l’exception de la mise à jour ou de la suppression de quotas de ressources et d’espaces de noms."
   },
   "e022efe7-f5ba-4159-bbe4-b44f577e9b61": {
-   "name": "Rôle d’opérateur du service API Management",
+   "name": "Rôle d’opérateur de service de gestion d’API",
    "description": "Peut gérer le service, mais pas les API"
   },
   "e0f68234-74aa-48ed-b826-c38b57376e17": {
-   "name": "Contributeur Cache Redis",
+   "name": "Contributeur Redis Cache",
    "description": "Créez et gérez des ressources Azure Cache pour Redis. Impossible de lire ou d’écrire des données stockées dans le cache."
   },
   "e147488a-f6f5-4113-8e2d-b22465e65bf6": {
-   "name": "Key Vault Utilisateur de chiffrement de service de chiffrement",
+   "name": "Utilisateur du chiffrement du service Key Vault Crypto",
    "description": "Permet de lire les métadonnées des clés et d’effectuer des opérations d’enveloppement/désenveloppement. Fonctionne uniquement pour les coffres de clés qui utilisent le modèle d'autorisation « Azure contrôle d'accès en fonction du rôle »."
   },
   "e307426c-f9b6-4e81-87de-d99efb3c32bc": {
-   "name": "Contributeur de pool d’hôtes de virtualisation de bureau",
+   "name": "Contributeur du pool d’hôtes de virtualisation de bureau",
    "description": "Contributeur de pool d’hôtes de virtualisation de bureau."
   },
   "e3d13bf0-dd5a-482e-ba6b-9b8433878d10": {
-   "name": "Responsable de sécurité (hérité)",
+   "name": "Gestionnaire de sécurité (Héritage)",
    "description": "Il s’agit d’un rôle hérité. Utilisez plutôt l’administrateur de sécurité."
   },
   "e40ec5ca-96e0-45a2-b4ff-59039f2c2b59": {
-   "name": "Contributeur d’identité managée",
+   "name": "Contributeur d’identité gérée",
    "description": "Créer, lire, mettre à jour et supprimer une identité attribuée à l’utilisateur"
   },
   "e4237640-0e3d-4a46-8fda-70bc94856432": {
-   "name": "Administrateur des déploiements de mises à jour d’appareil",
+   "name": "Administrateur des déploiements de mises à jour de périphériques",
    "description": "Vous accorde l’accès total aux opérations de gestion"
   },
   "e47c6f54-e4a2-4754-9501-8e0985b135e1": {
-   "name": "Propriétaire du compte Foundry",
+   "name": "Propriétaire de compte Foundry",
    "description": "Octroie un accès complet pour gérer les projets et comptes IA. Comprend une condition ABAC pour limiter les attributions de rôle. Accorde l’attribution conditionnelle du rôle Utilisateur Foundry à d’autres principes utilisateur. S’applique aux nouvelles ressources Foundry."
   },
   "e503ece1-11d0-4e8e-8e2c-7a6c3bf38815": {
-   "name": "Opérateur de calcul AzureML",
+   "name": "AzureML Compute Operator",
    "description": "Peut accéder aux opérations CRUD et effectuer des opérations CRUD sur les ressources de calcul gérées par Machine Learning Services (y compris les machines virtuelles notebook)."
   },
   "e582369a-e17b-42a5-b10c-874c387c530b": {
-   "name": "Azure Arc Contributeur de machine virtuelle ScVmm",
+   "name": "Azure Arc ScVmm VM Contributor",
    "description": "Le contributeur de machine virtuelle Arc ScVmm dispose des autorisations nécessaires pour effectuer toutes les actions de machine virtuelle."
   },
   "e5e2a7ff-d759-4cd2-bb51-3152d37e2eb1": {
-   "name": "Contributeur de sauvegarde de compte de stockage",
+   "name": "Contributeur de sauvegarde du compte de stockage",
    "description": "Permet d’effectuer des opérations de sauvegarde et de restauration à l’aide de Sauvegarde Azure sur le compte de stockage."
   },
   "e79298df-d852-4c6d-84f9-5d13249d1e55": {
-   "name": "Administrateur de l’agent SRE",
+   "name": "Administrateur d’agent SRE",
    "description": "Contrôle total de l’agent : gérer les conversations, les plans de réponse aux incidents et les modes d’exécution de l’agent ; approuver et exécuter des commandes."
   },
   "e8113dce-c529-4d33-91fa-e9b972617508": {
-   "name": "Azure Intégration SQL Server connectée",
+   "name": "Onboarding Azure Connected SQL Server",
    "description": "Permet l’accès en lecture et en écriture à Azure ressources pour SQL Server sur des serveurs avec Arc."
   },
   "e89c7a3c-2f64-4fa1-a847-3e4c9ba4283a": {
@@ -1818,11 +1822,11 @@
    "description": "Lire et rechercher des données DICOM."
   },
   "e8ddcd69-c73f-4f9f-9844-4100522f16ad": {
-   "name": "Contributeur de classeur",
+   "name": "Contributeur au classeur d’exercices",
    "description": "Peut enregistrer les classeurs partagés."
   },
   "e9dba6fb-3d52-4cf0-bce3-f06ce71b9e0f": {
-   "name": "Lecteur de mise à jour d’appareil",
+   "name": "Lecteur de mise à jour de périphérique",
    "description": "Vous accorde l’accès en lecture aux opérations de gestion et de contenu, mais ne vous permet pas d’effectuer des modifications"
   },
   "ea4bfff8-7fb4-485a-aadd-d4129a0ffaa6": {
@@ -1830,63 +1834,63 @@
    "description": "Opérateur de la session utilisateur de virtualisation de bureau."
   },
   "eadc314b-1a2d-4efa-be10-5d325db5065e": {
-   "name": "Gestionnaire de Project Foundry",
+   "name": "Foundry Project Manager",
    "description": "Permet d’effectuer des actions de développement et des actions de gestion sur les projets Foundry. Comprend une condition ABAC pour limiter les attributions de rôle. Permet d’effectuer des attributions de rôles, mais limitée au rôle Utilisateur Foundry. S’applique aux nouvelles ressources Foundry."
   },
   "eb5a76d5-50e7-4c33-a449-070e7c9c4cf2": {
-   "name": "Lecteur d’agent de santé",
+   "name": "Lecteur d’agents de santé",
    "description": "Les utilisateurs disposant d’un accès de lecteur peuvent se connecter, avoir un accès en lecture seule aux ressources du bot, aux scénarios et au paramètre de configuration, à l’exception des clés d’instance et secrets du bot (y compris l’authentification, les clés de connexion de données et les clés de canaux) et les entrées de l’utilisateur final (y compris les commentaires, énoncés non reconnus et journaux de conversation)."
   },
   "eb960402-bf75-4cc3-8d68-35b34f960f72": {
-   "name": "Lecteur d’Environnements de déploiement",
+   "name": "Lecture des environnements de déploiement",
    "description": "Fournit un accès en lecture aux ressources d’environnement."
   },
   "ec156ff8-a8d1-4d15-830c-5b80698ca432": {
-   "name": "Contributeur de profil CDN",
+   "name": "Contributeur du profil CDN",
    "description": "Peut gérer cdn et Azure Front Door profils standard et Premium et leurs points de terminaison, mais ne peut pas accorder l'accès à d'autres utilisateurs."
   },
   "ed7f3fbd-7b88-4dd4-9017-9adb7ce333f8": {
-   "name": "Azure Kubernetes Service Rôle contributeur",
+   "name": "Azure Kubernetes Service Contributor Role",
    "description": "Octroie l’accès aux clusters de lecture et d’écriture Azure Kubernetes Service"
   },
   "edd66693-d32a-450b-997d-0158c03976b0": {
-   "name": "Lecteur de tâches Container Apps",
+   "name": "Lecteur d’emplois Container Apps",
    "description": "Accès en lecture aux tâches ContainerApps"
   },
   "ede9aaa3-4627-494e-be13-4aa7c256148d": {
-   "name": "Azure Gestionnaire de conformité du Centre d’API",
+   "name": "Azure API Center Compliance Manager",
    "description": "Octroie à un lecteur l’accès aux projets IA, l’accès lecteur aux comptes d’IA et les actions de données pour un projet d’IA. S’applique aux nouvelles ressources Foundry."
   },
   "eeaeda52-9324-47f6-8069-5d5bade478b2": {
-   "name": "Contributeur Domain Services",
+   "name": "Contributeur aux services de domaine",
    "description": "Peut gérer Azure services de domaine AD et les configurations réseau associées"
   },
   "ef1c2c96-4a77-49e8-b9a4-6179fe1d2fd2": {
-   "name": "Lecteur d’espace de travail API Management",
+   "name": "API Management Workspace Reader",
    "description": "Dispose d’un accès en lecture seule aux entités de l’espace de travail. Ce rôle doit être attribué sur l’étendue de l’espace de travail."
   },
   "ef318e2a-8334-4a05-9e4a-295a196c6a6e": {
-   "name": "Azure Red Hat OpenShift Informations d’identification fédérées",
+   "name": "Azure Red Hat OpenShift Federated Credential",
    "description": "Créez, mettez à jour et supprimez des identifiants fédérés sur les identités managées affectées par l’utilisateur afin de créer une relation d’approbation entre l’identité managée, OpenID Connect (OIDC) et le compte de service."
   },
   "f07febfe-79bc-46b1-8b37-790e26e6e498": {
-   "name": "Propriétaire de langue Cognitive Services",
+   "name": "Propriétaire du langage des services cognitifs",
    "description": "Accès à toutes les fonctions de lecture, test, écriture, déploiement et suppression sous le portail Langue"
   },
   "f094fb07-0703-4400-ad6a-e16dd8000e14": {
-   "name": "Administrateur du jeu d’informations d’identification de Container Registry",
+   "name": "Administrateur de l’ensemble d’identifiants du registre des conteneurs",
    "description": "Créez, lisez, mettez à jour et supprimez des jeux d’informations d’identification dans Container Registry. Ce rôle n'affecte pas les autorisations nécessaires pour stocker du contenu dans Azure Key Vault. Ce rôle n’accorde pas non plus d’autorisations pour gérer les règles de cache."
   },
   "f1082fec-a70f-419f-9230-885d2550fb38": {
-   "name": "Administrateur d’agent de santé",
+   "name": "Administration des agents de santé",
    "description": "Les utilisateurs disposant d’un accès administrateur peuvent se connecter, afficher et modifier toutes les ressources du bot, les scénarios et le paramètre de configuration, y compris les clés et secrets de l’instance de bot."
   },
   "f1a07417-d97a-45cb-824c-7a7467783830": {
-   "name": "Opérateur d’identité managée",
+   "name": "Opérateur d’identité gérée",
    "description": "Lire et attribuer une identité attribuée à l’utilisateur"
   },
   "f2310ca1-dc64-4889-bb49-c8e0fa3d47a8": {
-   "name": "Enregistreur de langue Cognitive Services",
+   "name": "Rédacteur de langage pour les services cognitifs",
    "description": "Dispose d’un accès à toutes les fonctions de lecture, test et écriture sous le portail Langue"
   },
   "f25e0fa2-a7c8-4377-a976-54943a77a395": {
@@ -1894,75 +1898,75 @@
    "description": "Gérez les coffres de clés, mais ne vous permet pas d’attribuer des rôles dans Azure RBAC et ne vous permet pas d’accéder aux secrets, clés ou certificats."
   },
   "f287ba2f-f923-4464-a5bd-721c3951d32d": {
-   "name": "Azure Lecteur Redis managé",
+   "name": "Azure Managed Redis Reader",
    "description": "Lisez Azure ressources Redis gérées et leur configuration. Impossible de modifier des ressources, de récupérer des clés d’accès ou de lire des données stockées dans le cache."
   },
   "f2dc8367-1007-4938-bd23-fe263f013447": {
-   "name": "Utilisateur Speech de Cognitive Services",
+   "name": "Utilisateur vocal des services cognitifs",
    "description": "Accès aux API de reconnaissance vocale en temps réel et de transcription par lots, à la synthèse vocale en temps réel et aux API audio longues, ainsi qu’à la lecture des données/du test/du modèle/du point de terminaison pour les modèles personnalisés. Cependant, ne peut pas créer, supprimer ou modifier les données/le test/le modèle/le point de terminaison pour les modèles personnalisés."
   },
   "f353d9bd-d4a6-484e-a77a-8050b599b867": {
-   "name": "Contributeur Automation",
+   "name": "Contributeur à l’automatisation",
    "description": "Gérez Azure Automation ressources et d’autres ressources à l’aide de Azure Automation."
   },
   "f3bd1b5c-91fa-40e7-afe7-0c11d331232c": {
-   "name": "Opérateur Container Apps",
+   "name": "Opérateur d’applications conteneurs",
    "description": "Lisez, utilisez le logstream et exécutez dans Container Apps."
   },
   "f4c81013-99ee-4d62-a7ee-b3f1f648599a": {
-   "name": "Microsoft Sentinel Contributeur Automation",
+   "name": "Microsoft Sentinel Automation Contributor",
    "description": "Contributeur Automation Microsoft Sentinel"
   },
   "f4cc2bf9-21be-47a1-bdf1-5c5804381025": {
-   "name": "Éditeur QnA Maker de Cognitive Services",
+   "name": "Éditeur de création de questions et réponses pour services cognitifs",
    "description": "Vous permet de créer, modifier, importer et exporter une base de connaissances. Vous ne pouvez pas publier ni supprimer une base de connaissances."
   },
   "f526a384-b230-433a-b45c-95f59c4a2dec": {
-   "name": "Azure Event Hubs Propriétaire des données",
+   "name": "Azure Event Hubs Data Owner",
    "description": "Permet un accès complet aux ressources Azure Event Hubs."
   },
   "f54b6d04-23c6-443e-b462-9c16ab7b4a52": {
-   "name": "Opérateur MUA de sauvegarde",
+   "name": "Opérateur de secours MUA",
    "description": "Sauvegarde multiutilisateur-autorisation. Permet à l’utilisateur d’effectuer une opération critique protégée par resourceguard"
   },
   "f5819b54-e033-4d82-ac66-4fec3cbf3f4c": {
-   "name": "Azure Machine connectée Resource Manager",
+   "name": "Azure Connected Machine Resource Manager",
    "description": "Rôle personnalisé pour Azure Local fournisseur de ressources (Fournisseur de ressources Microsoft.AzureStackHCI) pour gérer les machines de calcul hybrides et les points de terminaison de connectivité hybride dans un groupe de ressources"
   },
   "f58310d9-a9f6-439a-9e8d-f62e7b41a168": {
-   "name": "Administrateur Access Control basé sur les Access Control",
+   "name": "Administrateur de Access Control basé sur les rôles",
    "description": "Gérez l’accès aux ressources Azure en affectant des rôles à l’aide de Azure RBAC. Ce rôle ne vous permet pas de gérer l’accès à l’aide d’autres méthodes, telles que Azure Policy."
   },
   "f5880b48-c26d-48be-b172-7927bfa1c8f1": {
-   "name": "Azure Contributeur du Registre des services Spring Cloud",
+   "name": "Contributeur au registre du service cloud Azure Spring",
    "description": "Autoriser l’accès en lecture, écriture et suppression à Azure Spring Cloud Service Registry"
   },
   "f69b8690-cc87-41d6-b77a-a4bc3c0a966f": {
-   "name": "Contributeur de services de labo",
+   "name": "Contributeur aux services de laboratoire",
    "description": "Vous permet de contrôler entièrement tous les scénarios de services de labo dans le groupe de ressources."
   },
   "f6c7c914-8db3-469d-8ca1-694a8f32e121": {
-   "name": "Scientifique des données AzureML",
+   "name": "AzureML Scientifique des données",
    "description": "Peut effectuer toutes les actions dans un espace de travail Azure Machine Learning, à l’exception de la création ou de la suppression de ressources de calcul et de la modification de l’espace de travail lui-même."
   },
   "f6e92014-8af2-414d-9948-9b1abf559285": {
-   "name": "Gestionnaire de passerelle Arc",
+   "name": "Arc Gateway Manager",
    "description": "Gérer les ressources de passerelle Arc"
   },
   "f72c8140-2111-481c-87ff-72b910f6e3f8": {
-   "name": "Propriétaire LUIS de Cognitive Services",
+   "name": "Propriétaire de LUIS des services cognitifs",
    "description": "Accès à toutes les fonctions de lecture, test, écriture, déploiement et suppression sous LUIS"
   },
   "f7669afb-68b2-44b4-9c5f-6d2a47fddda0": {
-   "name": "Contributeur Container Apps SessionPools",
+   "name": "Conteneur Applications SessionPools Contributeur",
    "description": "Gestion complète des pools de sessions Container Apps, notamment la création, la suppression et les mises à jour."
   },
   "f7b75c60-3036-4b75-91c3-6b41c27c1689": {
-   "name": "Acheteur de réservation",
+   "name": "Acheteur sur réservation",
    "description": "Vous permet d’acheter des réservations"
   },
   "fa0d39e6-28e5-40cf-8521-1eb320653a4c": {
-   "name": "Lecteur d’Optimisation du carbone",
+   "name": "Lecteur d’optimisation carbone",
    "description": "Autoriser l’accès en lecture à Azure données d’optimisation du carbone"
   },
   "fa23ad8b-c56e-40d8-ac0c-ce449e1d2c64": {
@@ -1970,19 +1974,19 @@
    "description": "Autorise l’accès en lecture aux données de facturation"
   },
   "fa6cecf6-5db3-4c43-8470-c540bcb4eafa": {
-   "name": "Administrateur de réseau Elastic SAN",
+   "name": "Administrateur réseau SAN élastique",
    "description": "Autorise l’accès à créer des points de terminaison privés sur des ressources SAN et à lire des ressources SAN"
   },
   "fb1c8493-542b-48eb-b624-b4c8fea62acd": {
-   "name": "Administrateur de la sécurité",
+   "name": "Administrateur de sécurité",
    "description": "Affichez et mettez à jour les autorisations pour Microsoft Defender for Cloud. Les mêmes autorisations que le rôle Lecteur de sécurité, mais peuvent créer, mettre à jour et supprimer des connecteurs de sécurité, mettre à jour la stratégie de sécurité et ignorer les alertes et les recommandations. Pour Microsoft Defender pour IoT, consultez Azure rôles d’utilisateur pour la surveillance OT et Enterprise IoT."
   },
   "fb382eab-e894-4461-af04-94435c366c3f": {
-   "name": "Contributeur des tâches de Container Registry",
+   "name": "Contributeur aux tâches du registre des conteneurs",
    "description": "Fournit des autorisations pour configurer, lire, lister, déclencher ou annuler des tâches de Container Registry, des exécutions de tâches, des journaux des tâches, des exécutions rapides, des builds rapides et des pools d’agents de tâches. Les autorisations accordées pour la gestion des tâches peuvent être utilisées pour les autorisations complètes du plan de données du registre, notamment la lecture/écriture/suppression d’images de conteneur dans les registres. Les autorisations accordées pour la gestion des tâches peuvent également être utilisées pour exécuter des directives de génération créées par le client et exécuter des scripts pour générer des artefacts logiciels."
   },
   "fb879df8-f326-4884-b1cf-06f3ad86be52": {
-   "name": "Connexion de l’utilisateur aux machines virtuelles",
+   "name": "Connexion utilisateur de machine virtuelle",
    "description": "Affichez Machines Virtuelles dans le portail et connectez-vous en tant qu’utilisateur normal."
   },
   "fbdf93bf-df7d-467e-a4d2-9458aa1360c8": {
@@ -1990,7 +1994,7 @@
    "description": "Peut lire Azure Cosmos DB données de compte. Consultez Contributeur de compteDocumentDB pour la gestion des comptes Azure Cosmos DB."
   },
   "fd036e6b-1266-47a0-b0bb-a05d04831731": {
-   "name": "HDInsight sur AKS Administrateur du cluster",
+   "name": "HDInsight sur AKS Cluster admin",
    "description": "Accorde à un utilisateur/groupe la possibilité de créer, supprimer et gérer des clusters au sein d’un pool de clusters donné. L’administrateur de cluster peut également exécuter des charges de travail, surveiller et gérer toutes les activités utilisateur sur ces clusters."
   },
   "fd1bd22b-8476-40bc-a0bc-69b95687b9f3": {
@@ -1998,11 +2002,11 @@
    "description": "Peut lire les propriétés du fournisseur d’attestation"
   },
   "fd53cd77-2268-407a-8f46-7e7863d0f521": {
-   "name": "Propriétaire de l’API REST SignalR",
+   "name": "Propriétaire de l’API REST de SignalR",
    "description": "Accès complet aux API REST Azure SignalR Service"
   },
   "fd8ea4d5-6509-4db0-bada-356ab233b4fa": {
-   "name": "Azure Migrate Propriétaire",
+   "name": "Azure Migrate Owner",
    "description": "Octroie un accès complet pour créer et gérer des projets Azure Migrate, notamment la découverte basée sur l’appliance, la création du rapport d’évaluation de cas d’entreprise et l’exécution des migrations ; Accorde également la possibilité d’attribuer Azure Migrate rôles spécifiques dans Azure RBAC."
   },
   "fd8ea4d5-6509-4db0-bada-356ab233b4fb": {
@@ -2010,11 +2014,11 @@
    "description": "Accorde un accès complet à la création et à la gestion de projets Azure Local Azure Migrate, y compris la découverte et l’exécution de migrations par appliance ; Permet également d’attribuer des rôles spécifiques à Azure Migrate Local dans Azure RBAC"
   },
   "fe86443c-f201-4fc4-9d2a-ac61149fbda0": {
-   "name": "Contributeur App Configuration",
+   "name": "Contributeur de configuration d’application",
    "description": "Accorde l’autorisation pour toutes les opérations de gestion, sauf le vidage, pour les ressources App Configuration. Ce rôle n’accorde pas l’accès aux ressources du plan de données, telles que les valeurs clés, les instantanés et les indicateurs de fonctionnalité."
   },
   "ffc6bbe0-e443-4c3b-bf54-26581bb2f78e": {
-   "name": "Lecteur Automation de conformité des applications",
+   "name": "Lecteur d’automatisation de conformité des applications",
    "description": "Autorise l’accès en lecture seule à l’outil App Compliance Automation pour Microsoft 365"
   }
  },

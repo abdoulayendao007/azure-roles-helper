@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-11-18T00:08:23+00:00",
- "count": 149,
+ "generatedAt": "2026-11-23T22:04:45+00:00",
+ "count": 150,
  "roles": [
   {
    "id": "db506228-d27e-4b7d-95e5-295956d6615f",
@@ -2144,6 +2144,16 @@
     "microsoft.office365.messageCenter/messages/read",
     "microsoft.office365.serviceHealth/allEntities/allTasks",
     "microsoft.office365.supportTickets/allEntities/allTasks",
+    "microsoft.office365.webPortal/allEntities/standard/read"
+   ]
+  },
+  {
+   "id": "749877fd-c267-4b82-94fd-cc50a0e4bff4",
+   "name": "Organizational Data Source Reader",
+   "description": "Read organizational data source configurations, data quality reports, and metadata in Microsoft 365 without configuring data ingestion, connections, or settings.",
+   "isPrivileged": false,
+   "actions": [
+    "microsoft.microsoft365.organizationalData/allEntities/allProperties/read",
     "microsoft.office365.webPortal/allEntities/standard/read"
    ]
   },
