@@ -171,6 +171,13 @@
   ol.portal li { padding: 5px 0 5px 4px; }
   ol.portal li::marker { font-weight: 700; color: var(--pine); }
 
+  /* Mode d'emploi en tête de chaque onglet */
+  .intro { max-width: 70ch; margin: 0 0 26px; color: var(--muted); }
+  .intro p { margin: 0 0 6px; }
+  .intro p:first-child { color: var(--ink); font-size: 1.04rem; margin-bottom: 8px; }
+  .intro strong { color: var(--ink); font-weight: 600; }
+  .intro .linkbtn { font-weight: 600; }
+
   /* Sélecteur Rôles essentiels / Tous les rôles */
   .scope-switch { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 4px; margin: 0 0 14px; overflow: hidden; }
   .scope-switch button { background: var(--sheet); border: 0; padding: 8px 16px; font: 600 .92rem var(--text); color: var(--muted); cursor: pointer; }
@@ -248,6 +255,10 @@
 <main class="wrap">
   <!-- ASSISTANT -->
   <section id="wizard" class="active">
+    <div class="intro" id="wiz-intro">
+      <p data-i18n="intro_wizard"></p>
+      <p><span data-i18n="ex_label"></span> <span data-i18n="ex_wizard"></span> <button type="button" class="linkbtn" id="try-wizard" data-i18n="try_example"></button></p>
+    </div>
     <div class="steps" id="wiz-steps"></div>
     <div id="wiz-body"></div>
   </section>
@@ -256,6 +267,10 @@
   <section id="compare">
     <div class="card">
       <h2 data-i18n="cmp_title">Comparer jusqu'à 3 rôles</h2>
+      <div class="intro">
+        <p data-i18n="intro_compare"></p>
+        <p><span data-i18n="ex_label"></span> <span data-i18n="ex_compare"></span> <button type="button" class="linkbtn" data-cmp="contributor,owner,user-access-administrator" data-i18n="see_compare"></button></p>
+      </div>
       <div class="form">
         <div><label for="cmp1" data-i18n-n="cmp_role" data-n="1">Rôle 1</label><select id="cmp1"></select></div>
         <div><label for="cmp2" data-i18n-n="cmp_role" data-n="2">Rôle 2</label><select id="cmp2"></select></div>
@@ -274,6 +289,12 @@
   <!-- ROLES : essentiels commentés + tous les rôles intégrés -->
   <section id="roles">
     <div class="card">
+      <div class="intro">
+        <p data-i18n="intro_roles"></p>
+        <p data-i18n-html="def_guide"></p>
+        <p data-i18n-html="def_all"></p>
+        <p><span data-i18n="examples_label"></span> <button type="button" class="linkbtn" id="ex-role-card" data-i18n="ex_roles_1"></button>, <button type="button" class="linkbtn" id="ex-role-perm" data-i18n="ex_roles_2"></button></p>
+      </div>
       <div class="scope-switch" role="group">
         <button type="button" data-scope="guide" class="on"></button><button type="button" data-scope="all"></button>
       </div>
@@ -318,6 +339,7 @@
 
   <!-- BASES -->
   <section id="basics">
+    <div class="intro"><p data-i18n="intro_basics"></p></div>
     <div class="fr-only">
       <div class="card">
         <h2>Deux systèmes de rôles distincts</h2>
@@ -923,6 +945,16 @@ const I18N = {
     headline: "Quel rôle donner, sans donner trop ?",
     subtitle: "Un assistant de moindre privilège pour Azure RBAC et Microsoft Entra ID, appuyé sur les recommandations de Microsoft.",
     tab_wizard: "Assistant", tab_roles: "Rôles", tab_compare: "Comparer", tab_basics: "Azure RBAC vs Entra ID",
+    ex_label: "Exemple :", examples_label: "Exemples :", try_example: "Essayer cet exemple", see_compare: "Voir cette comparaison",
+    intro_wizard: "Décris ce que la personne ou l'application doit faire, et l'assistant te propose le rôle le plus restreint qui suffit.",
+    ex_wizard: "un nouveau technicien doit réinitialiser des mots de passe.",
+    intro_roles: "Consulte le détail d'un rôle quand tu connais déjà son nom, ou cherche quels rôles donnent accès à quelque chose.",
+    def_guide: "<strong>Rôles essentiels</strong> : les 46 rôles les plus courants, expliqués simplement (ce qu'ils permettent, ce qu'ils ne permettent pas, le niveau de risque).",
+    def_all: "<strong>Tous les rôles intégrés</strong> : la liste officielle complète de Microsoft, avec le détail technique de chaque permission.",
+    ex_roles_1: "Que peut faire Helpdesk Administrator ?", ex_roles_2: "Quels rôles donnent accès aux clés d'un compte de stockage ?",
+    intro_compare: "Mets deux ou trois rôles côte à côte pour voir ce qui les distingue, quand tu hésites entre eux.",
+    ex_compare: "Contributeur peut tout gérer sauf les accès, Propriétaire peut en plus donner des accès, User Access Administrator ne peut que donner des accès.",
+    intro_basics: "Pourquoi un Administrateur général ne voit pas les ressources Azure, et pourquoi un Propriétaire ne peut pas créer d'utilisateurs : les deux systèmes de rôles expliqués.",
     scope_guide: n => `Rôles essentiels (${n})`, scope_all: "Tous les rôles intégrés", scope_all_n: n => `Tous les rôles intégrés (${n})`,
     guide_meta: n => `Les ${n} rôles les plus utilisés, avec ce qu'ils permettent, ce qu'ils ne permettent pas et à quoi faire attention.`,
     guide_empty: q => `Aucun rôle essentiel ne correspond à « ${q} ».`, search_all_roles: "Chercher dans tous les rôles intégrés",
@@ -975,6 +1007,16 @@ const I18N = {
     headline: "Which role to give, without giving too much?",
     subtitle: "A least-privilege assistant for Azure RBAC and Microsoft Entra ID, backed by Microsoft's own recommendations.",
     tab_wizard: "Assistant", tab_roles: "Roles", tab_compare: "Compare", tab_basics: "Azure RBAC vs Entra ID",
+    ex_label: "Example:", examples_label: "Examples:", try_example: "Try this example", see_compare: "See this comparison",
+    intro_wizard: "Describe what the person or application needs to do, and the assistant suggests the most restricted role that is enough.",
+    ex_wizard: "a new technician needs to reset passwords.",
+    intro_roles: "Look up a role's details when you already know its name, or find which roles grant access to something.",
+    def_guide: "<strong>Essential roles</strong>: the 46 most common roles, explained simply (what they allow, what they don't, risk level).",
+    def_all: "<strong>All built-in roles</strong>: Microsoft's complete official list, with the technical detail of every permission.",
+    ex_roles_1: "What can Helpdesk Administrator do?", ex_roles_2: "Which roles grant access to a storage account's keys?",
+    intro_compare: "Put two or three roles side by side to see what sets them apart, when you're hesitating between them.",
+    ex_compare: "Contributor can manage everything except access, Owner can also grant access, User Access Administrator can only grant access.",
+    intro_basics: "Why a Global Administrator can't see Azure resources, and why an Owner can't create users: the two role systems explained.",
     scope_guide: n => `Essential roles (${n})`, scope_all: "All built-in roles", scope_all_n: n => `All built-in roles (${n})`,
     guide_meta: n => `The ${n} most used roles, with what they allow, what they don't and what to watch out for.`,
     guide_empty: q => `No essential role matches "${q}".`, search_all_roles: "Search all built-in roles",
@@ -1230,6 +1272,7 @@ function renderSteps() {
 }
 function renderWizard() {
   renderSteps();
+  $("#wiz-intro").style.display = wiz.step === 1 ? "" : "none";
   const body = $("#wiz-body");
   if (wiz.step === 1) {
     body.innerHTML = `
@@ -1619,7 +1662,7 @@ function renderRoles() {
   if (guide) {
     document.querySelectorAll(".all-help").forEach(el => el.style.display = "none");
     $("#all-more").style.display = "none";
-    $("#roles-meta").textContent = t("guide_meta", ROLES.length);
+    $("#roles-meta").textContent = "";
     renderCatalog();
   } else if (ALL.ready) {
     renderAllMeta(); renderAll();
@@ -1652,11 +1695,30 @@ document.addEventListener("click", e => {
   if (navigator.clipboard) navigator.clipboard.writeText(txt).then(done).catch(() => {});
 });
 
+/* ---------- Exemples cliquables ---------- */
+$("#try-wizard").onclick = async () => {
+  wiz.domain = "entra";
+  const d = await loadData();
+  let area = null, task = null;
+  if (d.tasks) for (const a of d.tasks.areas) { const tk = a.tasks.find(x => /^reset password of non-admins$/i.test(x.task)); if (tk) { area = a; task = tk; break; } }
+  if (task) { wiz.q = "reset password"; wiz.area = ""; wiz.msTask = { area, task }; }
+  else { wiz.noTasks = true; wiz.msTask = null; wiz.need = NEEDS.find(n => n.role === "helpdesk-admin"); }
+  wiz.step = 3; renderWizard();
+  $("#wizard").scrollIntoView({ behavior: "smooth", block: "start" });
+};
+$("#ex-role-card").onclick = () => openDetail("helpdesk-admin");
+$("#ex-role-perm").onclick = () => {
+  $("#all-mode").value = "perm";
+  $("#all-search").value = "Microsoft.Storage/storageAccounts/listKeys/action";
+  setScope("all");
+};
+
 /* ---------- Changement de langue ---------- */
 function applyStatic() {
   document.documentElement.lang = LANG;
   document.title = t("title");
   document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = t(el.dataset.i18n));
+  document.querySelectorAll("[data-i18n-html]").forEach(el => el.innerHTML = t(el.dataset.i18nHtml));
   document.querySelectorAll("[data-i18n-n]").forEach(el => el.textContent = t(el.dataset.i18nN, el.dataset.n));
   document.querySelectorAll("[data-i18n-ph]").forEach(el => el.placeholder = t(el.dataset.i18nPh));
   document.querySelectorAll("[data-i18n-href]").forEach(el => el.href = lurl(el.dataset.i18nHref));
