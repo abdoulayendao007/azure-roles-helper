@@ -2,7 +2,7 @@
 
 Assistant web pour choisir le rôle **Azure RBAC** ou **Entra ID** au moindre privilège, comprendre ce qu'il permet (et ne permet pas) et copier la commande d'attribution.
 
-**Site :** https://abdoulayendao007.github.io/azure-roles-helper/
+**Site :** https://abdoulayendao007.github.io/azure-roles-helper/       
 **Version de développement :** https://abdoulayendao007.github.io/azure-roles-helper/dev/
 
 ## Branches
