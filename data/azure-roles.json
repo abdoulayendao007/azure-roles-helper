@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-11-23T22:04:44+00:00",
- "count": 994,
+ "generatedAt": "2026-11-29T14:41:07+00:00",
+ "count": 995,
  "roles": [
   {
    "id": "76c40f53-2c1e-4841-aeb5-e870be0528ba",
@@ -1252,7 +1252,10 @@
     "Microsoft.Network/networkInterfaces/write",
     "Microsoft.Network/networkManagers/ipamPools/associateResourcesToPool/action",
     "Microsoft.Network/networkSecurityGroups/join/action",
+    "Microsoft.Network/routeTables/delete",
     "Microsoft.Network/routeTables/join/action",
+    "Microsoft.Network/routeTables/read",
+    "Microsoft.Network/routeTables/write",
     "Microsoft.Network/serviceEndpointPolicies/join/action",
     "Microsoft.Network/virtualNetworks/peer/action",
     "Microsoft.Network/virtualNetworks/read",
@@ -13416,6 +13419,17 @@
    "notDataActions": []
   },
   {
+   "id": "bc578a8a-7f30-4777-bc46-55f9058a8388",
+   "name": "EBM Calc Data User",
+   "description": "Process health data in EBM Calc service API",
+   "actions": [],
+   "notActions": [],
+   "dataActions": [
+    "Microsoft.HealthBot/healthBots/AIActions/EBMcalc/Process/Action"
+   ],
+   "notDataActions": []
+  },
+  {
    "id": "53e48117-a530-4075-bcbe-d91913e3bdb8",
    "name": "Edge Management Copilot User",
    "description": "Enables users access to Edge Management Copilot.",
@@ -20417,6 +20431,8 @@
     "Microsoft.DataMigration/sqlMigrationServices/regenerateAuthKeys/action",
     "Microsoft.DataMigration/sqlMigrationServices/validateIR/action",
     "Microsoft.DataMigration/sqlMigrationServices/write",
+    "Microsoft.Sql/servers/administrators/read",
+    "Microsoft.Sql/servers/administrators/write",
     "Microsoft.Sql/servers/databases/delete",
     "Microsoft.Sql/servers/databases/read",
     "Microsoft.Sql/servers/databases/write",
@@ -20452,6 +20468,8 @@
     "Microsoft.DataMigration/sqlMigrationServices/regenerateAuthKeys/action",
     "Microsoft.DataMigration/sqlMigrationServices/validateIR/action",
     "Microsoft.DataMigration/sqlMigrationServices/write",
+    "Microsoft.Sql/managedInstances/administrators/read",
+    "Microsoft.Sql/managedInstances/administrators/write",
     "Microsoft.Sql/managedInstances/databases/delete",
     "Microsoft.Sql/managedInstances/databases/read",
     "Microsoft.Sql/managedInstances/databases/write",

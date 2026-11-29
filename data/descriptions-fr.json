@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-23T22:04:47+00:00",
+ "generatedAt": "2026-11-29T14:41:08+00:00",
  "sources": {
   "azure": "https://learn.microsoft.com/fr-fr/azure/role-based-access-control/built-in-roles",
   "entra": "https://learn.microsoft.com/fr-fr/entra/identity/role-based-access-control/permissions-reference"
@@ -243,11 +243,11 @@
   },
   "1cfa4eac-9a23-481c-a793-bfb6958e836b": {
    "name": "Azure Migrate Execute Expert",
-   "description": "Octroie un accès restreint sur un projet Azure Migrate pour effectuer uniquement des opérations liées à la migration, notamment la réplication, l’exécution des migrations de test, le suivi et la surveillance de la progression de la migration et l’initiation des migrations sans agent et basées sur des agents."
+   "description": "Accorde un accès restreint sur un projet Azure Catalyst pour effectuer uniquement des opérations liées à la migration, incluant la réplication, l’exécution de migrations de test, le suivi et le suivi de l’avancement de la migration, ainsi que l’initiation de migrations sans agent et basées sur des agents."
   },
   "1cfa4eac-9a23-481c-a793-bfb6958e836c": {
    "name": "Azure Local Migrate Execute Expert",
-   "description": "Accorde un accès restreint à un projet Azure Migrate basé sur Azure Local uniquement pour effectuer des opérations liées à la migration, y compris la réplication, l’exécution des migrations, le suivi et le suivi de la progression des migrations, ainsi que l’initiation des migrations sans agent."
+   "description": "Accorde un accès restreint à un projet Azure Catalyst basé sur Azure Local pour effectuer uniquement des opérations liées à la migration, incluant la réplication, l’exécution des migrations, le suivi et le suivi de l’avancement de la migration, ainsi que l’initiation des migrations sans agent."
   },
   "1d18fff3-a72a-46b5-b4a9-0b38a3cd7e63": {
    "name": "Utilisateur de virtualisation de bureau",
@@ -791,7 +791,7 @@
   },
   "5d5dddae-e124-4753-972d-aae60b37deb4": {
    "name": "Migrer Arc Discovery Reader - Aperçu",
-   "description": "Lisez les métadonnées de Azure Arc ressources de serveur activées et les métadonnées, les performances et l’adéquation de migration des ressources SQL Server avec Arc. Les utilisateurs qui créent Azure Migrate projet qui utilise la découverte de ressources Arc nécessitent ce rôle sur l’étendue Arc du projet. Pour activer la synchronisation périodique, Azure Migrate identité managée de projet doit être affectée à ce rôle. Ce rôle est en préversion et susceptible d’être changé."
+   "description": "Lisez les métadonnées de Azure Arc ressources de serveur activées et les métadonnées, les performances et l’adéquation de migration des ressources SQL Server avec Arc. Les utilisateurs créant un projet Azure Catalyst utilisant la découverte des ressources Arc nécessitent ce rôle dans le périmètre Arc du projet. Pour permettre la synchronisation périodique, l’identité gérée par projet Azure Catalyst doit se voir attribuer ce rôle. Ce rôle est en préversion et susceptible d’être changé."
   },
   "5d977122-f97e-4b4d-a52f-6b43003ddb4d": {
    "name": "Azure Container Instances Contributor Role",
@@ -1007,7 +1007,7 @@
   },
   "7859c0b0-0bb9-4994-bd12-cd529af7d646": {
    "name": "Azure Migrate Decide et Plan Expert",
-   "description": "Accorde un accès restreint sur Azure Migrate projet pour effectuer uniquement des opérations de planification, notamment la découverte basée sur l’appliance, la gestion de l’inventaire, l’identification des dépendances du serveur, la création de rapports d’évaluation de cas d’entreprise et d’évaluation."
+   "description": "Accorde un accès restreint sur le projet Azure Catalyst pour ne réaliser que des opérations de planification, incluant la découverte basée sur l’appliance, la gestion de l’inventaire, l’identification des dépendances des serveurs, la création de business case et de rapports d’évaluation."
   },
   "78cf819f-0969-4ebe-8759-015c6efcd5bf": {
    "name": "Contributeur de l’espace de travail pour dramaturge",
@@ -1503,7 +1503,7 @@
   },
   "ba480ccd-6499-4709-b581-8f38bb215c63": {
    "name": "Azure Migrate Service Reader",
-   "description": "Accorde l’accès requis à l’identité managée affectée par le système de Azure Migrate ressource de projet."
+   "description": "Accorde l’accès requis à l’identité gérée assignée au système de la ressource du projet Azure Catalyst."
   },
   "ba92f5b4-2d11-453d-a403-e96b0029c9fe": {
    "name": "Contributeur de données de stockage blob",
@@ -2007,11 +2007,11 @@
   },
   "fd8ea4d5-6509-4db0-bada-356ab233b4fa": {
    "name": "Azure Migrate Owner",
-   "description": "Octroie un accès complet pour créer et gérer des projets Azure Migrate, notamment la découverte basée sur l’appliance, la création du rapport d’évaluation de cas d’entreprise et l’exécution des migrations ; Accorde également la possibilité d’attribuer Azure Migrate rôles spécifiques dans Azure RBAC."
+   "description": "Accorde un accès complet pour créer et gérer des projets Azure Catalyst, incluant la découverte par appliance, la création de business case et de rapport d’évaluation ainsi que l’exécution des migrations ; Permet également d’attribuer des rôles spécifiques à Azure Migrate dans Azure RBAC."
   },
   "fd8ea4d5-6509-4db0-bada-356ab233b4fb": {
    "name": "Azure Local Migrate Owner",
-   "description": "Accorde un accès complet à la création et à la gestion de projets Azure Local Azure Migrate, y compris la découverte et l’exécution de migrations par appliance ; Permet également d’attribuer des rôles spécifiques à Azure Migrate Local dans Azure RBAC"
+   "description": "Accorde un accès complet pour créer et gérer des projets Azure Catalyst basés sur Azure Local, y compris la découverte et l’exécution des migrations par appliance ; Accorde également la possibilité d’attribuer des rôles spécifiques à Azure Migrate Local dans Azure RBAC"
   },
   "fe86443c-f201-4fc4-9d2a-ac61149fbda0": {
    "name": "Contributeur de configuration d’application",
