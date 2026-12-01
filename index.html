@@ -179,9 +179,13 @@
   .intro .linkbtn { font-weight: 600; }
   .intro .examples { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
 
-  .ops { display: flex; flex-wrap: wrap; gap: 6px; }
-  .ops button { background: var(--sheet); border: 1px solid var(--line-strong); border-radius: 4px; padding: 5px 9px; font: .78rem/1.4 var(--mono); color: var(--ink); cursor: pointer; text-align: left; overflow-wrap: anywhere; }
-  .ops button:hover { border-color: var(--pine); color: var(--pine); }
+  .ops { display: flex; flex-direction: column; border-top: 1px solid var(--line); max-width: 760px; }
+  .ops button { display: block; width: 100%; background: none; border: 0; border-bottom: 1px solid var(--line); padding: 10px 6px; text-align: left; cursor: pointer; color: var(--ink); }
+  .ops button:hover { background: var(--pine-soft); }
+  .ops button:hover .op-name { color: var(--pine); }
+  .op-name { display: block; font: 600 .95rem/1.35 var(--text); overflow-wrap: anywhere; }
+  .op-code { display: block; margin-top: 2px; font: .78rem/1.45 var(--mono); color: var(--muted); overflow-wrap: anywhere; }
+  .op-code mark { background: var(--pine-soft); color: var(--ink); font-weight: 600; padding: 0 1px; border-radius: 2px; }
 
   /* Sélecteur Rôles essentiels / Tous les rôles */
   .scope-switch { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 4px; margin: 0 0 14px; overflow: hidden; }
@@ -1633,11 +1637,91 @@ function permList(title, items, hit, miss) {
   return `<label>${title} (${items.length})</label><div class="perms">${items.map(p =>
     `<div class="${hit.includes(p) ? "hit" : miss.includes(p) ? "miss" : ""}">${esc(p)}</div>`).join("")}</div>`;
 }
+/* Noms lisibles des types de ressources les plus courants (clé : fournisseur/type, en minuscules) */
+const RES_NAMES = {
+  "microsoft.storage/storageaccounts": ["Comptes de stockage", "Storage accounts"],
+  "microsoft.classicstorage/storageaccounts": ["Comptes de stockage classiques", "Classic storage accounts"],
+  "microsoft.keyvault/vaults": ["Coffres Key Vault", "Key Vaults"],
+  "microsoft.keyvault/vaults/secrets": ["Secrets Key Vault", "Key Vault secrets"],
+  "microsoft.keyvault/vaults/keys": ["Clés Key Vault", "Key Vault keys"],
+  "microsoft.keyvault/vaults/certificates": ["Certificats Key Vault", "Key Vault certificates"],
+  "microsoft.compute/virtualmachines": ["Machines virtuelles", "Virtual machines"],
+  "microsoft.compute/disks": ["Disques managés", "Managed disks"],
+  "microsoft.compute/snapshots": ["Instantanés de disque", "Disk snapshots"],
+  "microsoft.network/virtualnetworks": ["Réseaux virtuels", "Virtual networks"],
+  "microsoft.network/networksecuritygroups": ["Groupes de sécurité réseau (NSG)", "Network security groups (NSG)"],
+  "microsoft.network/publicipaddresses": ["Adresses IP publiques", "Public IP addresses"],
+  "microsoft.network/loadbalancers": ["Équilibreurs de charge", "Load balancers"],
+  "microsoft.documentdb/databaseaccounts": ["Comptes Cosmos DB", "Cosmos DB accounts"],
+  "microsoft.sql/servers": ["Serveurs SQL", "SQL servers"],
+  "microsoft.sql/servers/databases": ["Bases de données SQL", "SQL databases"],
+  "microsoft.web/sites": ["Applications App Service", "App Service apps"],
+  "microsoft.operationalinsights/workspaces": ["Espaces de travail Log Analytics", "Log Analytics workspaces"],
+  "microsoft.containerregistry/registries": ["Registres de conteneurs (ACR)", "Container registries (ACR)"],
+  "microsoft.containerservice/managedclusters": ["Clusters AKS", "AKS clusters"],
+  "microsoft.eventhub/namespaces": ["Espaces de noms Event Hubs", "Event Hubs namespaces"],
+  "microsoft.servicebus/namespaces": ["Espaces de noms Service Bus", "Service Bus namespaces"],
+  "microsoft.cognitiveservices/accounts": ["Comptes Azure AI Services", "Azure AI Services accounts"],
+  "microsoft.machinelearningservices/workspaces": ["Espaces de travail Machine Learning", "Machine Learning workspaces"],
+  "microsoft.machinelearningservices/workspaces/computes": ["Ressources de calcul Machine Learning", "Machine Learning computes"],
+  "microsoft.signalrservice/signalr": ["Services SignalR", "SignalR services"],
+  "microsoft.communication/communicationservices": ["Communication Services", "Communication Services"],
+  "microsoft.authorization/roleassignments": ["Attributions de rôles", "Role assignments"],
+  "microsoft.directory/users": ["Utilisateurs Entra ID", "Entra ID users"],
+  "microsoft.directory/groups": ["Groupes Entra ID", "Entra ID groups"],
+  "microsoft.directory/applications": ["Inscriptions d'applications", "App registrations"],
+  "microsoft.directory/serviceprincipals": ["Applications d'entreprise", "Enterprise applications"],
+  "microsoft.directory/devices": ["Appareils Entra ID", "Entra ID devices"]
+};
+/* Services les plus courants, affichés en premier */
+const PRIO = ["microsoft.storage", "microsoft.keyvault", "microsoft.compute", "microsoft.network", "microsoft.documentdb", "microsoft.sql",
+  "microsoft.web", "microsoft.operationalinsights", "microsoft.containerregistry", "microsoft.containerservice", "microsoft.directory"];
+/* Types de ressources les plus demandés, affichés tout en haut */
+const TOP_RES = ["microsoft.directory/users", "microsoft.storage/storageaccounts", "microsoft.keyvault/vaults/secrets", "microsoft.keyvault/vaults", "microsoft.compute/virtualmachines"];
+function describeOp(op) {
+  const parts = op.split("/");
+  const prov = parts[0], provL = prov.toLowerCase();
+  const entra = provL === "microsoft.directory";
+  const last = parts[parts.length - 1].toLowerCase();
+  const end = last === "action" ? parts.length - 2 : parts.length - 1;
+  const res = parts.slice(1, Math.max(end, 2));
+  let name = null, key = null, used = 0;
+  for (let i = res.length; i >= 1 && !name; i--) {
+    const k = (prov + "/" + res.slice(0, i).join("/")).toLowerCase();
+    if (RES_NAMES[k]) { name = RES_NAMES[k][LANG === "fr" ? 0 : 1]; key = k; used = i; }
+  }
+  const short = entra ? "Entra ID" : prov.replace(/^microsoft\./i, "");
+  const detail = res.slice(used).join(" › ");
+  let label;
+  if (name) label = name + (detail ? " › " + detail : "");
+  else label = `${short} › ${res.join(" › ")}`;
+  const p = PRIO.indexOf(provL), top = TOP_RES.indexOf(key);
+  const verb = last === "action" ? parts[parts.length - 2] : parts[parts.length - 1];
+  return { label, verb, rank: (top >= 0 ? top : 100 + (p < 0 ? 99 : p) * 2 + (name ? 0 : 1)) };
+}
+function highlight(text, q) {
+  const words = q.split(/\s+/).filter(Boolean).map(w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  if (!words.length) return esc(text);
+  const rx = new RegExp("(" + words.join("|") + ")", "gi");
+  return text.split(rx).map((part, i) => i % 2 ? `<mark>${esc(part)}</mark>` : esc(part)).join("");
+}
+
 /* Plusieurs permissions contiennent le mot tapé : on propose de choisir la bonne */
 function renderOpsPicker(cands, q) {
-  const max = 40, shown = cands.slice(0, max);
+  const max = 40;
+  const described = cands.map(o => ({ ...o, ...describeOp(o.op) }));
+  /* Même nom pour plusieurs permissions : on précise l'action (lire, modifier...) */
+  const count = {};
+  described.forEach(o => count[o.label] = (count[o.label] || 0) + 1);
+  const VERBS = { read: ["lire", "read"], write: ["écrire", "write"], delete: ["supprimer", "delete"], update: ["modifier", "update"],
+    create: ["créer", "create"], allproperties: ["toutes les propriétés", "all properties"], standard: ["propriétés standard", "standard properties"] };
+  described.forEach(o => {
+    if (count[o.label] > 1 || o.op.toLowerCase().startsWith("microsoft.directory/")) { const v = VERBS[o.verb.toLowerCase()]; o.label += ` (${v ? v[LANG === "fr" ? 0 : 1] : o.verb})`; }
+  });
+  const sorted = described.sort((a, b) => a.rank - b.rank || a.label.localeCompare(b.label, LOC()));
+  const shown = sorted.slice(0, max);
   $("#all-list").innerHTML = `<p class="sub">${t("ops_pick", cands.length, esc(q))}</p>
-    <div class="ops">${shown.map(o => `<button type="button" data-op="${esc(o.op)}">${esc(o.op)}</button>`).join("")}</div>
+    <div class="ops">${shown.map(o => `<button type="button" data-op="${esc(o.op)}"><span class="op-name">${esc(o.label)}</span><span class="op-code">${highlight(o.op, q)}</span></button>`).join("")}</div>
     ${cands.length > max ? `<p class="sub" style="margin-top:10px">${t("ops_more", cands.length - max)}</p>` : ""}`;
   $("#all-more").style.display = "none";
   $("#all-list").querySelectorAll("[data-op]").forEach(b => b.onclick = () => { $("#all-search").value = b.dataset.op; ALL.shown = 40; renderAll(); });
