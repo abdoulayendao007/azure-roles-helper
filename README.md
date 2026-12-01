@@ -2,7 +2,10 @@
 
 Assistant web pour choisir le rôle **Azure RBAC** ou **Entra ID** au moindre privilège, comprendre ce qu'il permet (et ne permet pas) et copier la commande d'attribution.
 
-**Site :** https://abdoulayendao007.github.io/azure-roles-helper/
+![Recommandation Password Administrator dans l'assistant](docs/apercu.png)
+
+**Site :** https://abdoulayendao007.github.io/azure-roles-helper/  
+**English version:** https://abdoulayendao007.github.io/azure-roles-helper/?lang=en  
 **Version de développement :** https://abdoulayendao007.github.io/azure-roles-helper/dev/
 
 ## Branches
@@ -117,6 +120,13 @@ Ajouter une entrée dans le tableau `ROLES` de `index.html`, puis éventuellemen
 
 - [Rôles intégrés Azure](https://learn.microsoft.com/fr-fr/azure/role-based-access-control/built-in-roles)
 - [Rôles intégrés Entra ID](https://learn.microsoft.com/fr-fr/entra/identity/role-based-access-control/permissions-reference)
+
+## Licence
+
+Le code de ce projet est publié sous licence [MIT](LICENSE).
+
+- Les définitions de rôles, les tâches et les traductions françaises (dossier `data/`) proviennent de Microsoft et restent soumises à leurs conditions d'utilisation.
+- Les polices du dossier `fonts/` sont sous licence SIL Open Font License (voir les fichiers de licence dans ce dossier).
 
 ## Auteur
 

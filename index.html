@@ -177,6 +177,7 @@
   .intro p:first-child { color: var(--ink); font-size: 1.04rem; margin-bottom: 8px; }
   .intro strong { color: var(--ink); font-weight: 600; }
   .intro .linkbtn { font-weight: 600; }
+  .intro .examples { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
 
   /* Sélecteur Rôles essentiels / Tous les rôles */
   .scope-switch { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 4px; margin: 0 0 14px; overflow: hidden; }
@@ -226,6 +227,15 @@
   footer { color: var(--muted); font-size: .86rem; padding: 28px 0 40px; border-top: 1px solid var(--line); }
   footer .wrap > span { display: block; max-width: 80ch; }
   html[lang="fr"] .en-only, html[lang="en"] .fr-only { display: none !important; }
+
+  /* Mobile : rien ne doit élargir la page */
+  .intro .linkbtn, .all-help .linkbtn { white-space: normal; text-align: left; overflow-wrap: anywhere; }
+  #all-list p.sub code, .note code, .warn code { overflow-wrap: anywhere; word-break: break-all; }
+  @media (max-width: 700px) {
+    #basics table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    #basics th, #basics td { min-width: 150px; }
+  }
+  @media (max-width: 600px) { .toolbar select, .toolbar input { flex: 1 1 100%; width: 100%; min-width: 0; max-width: 100%; } }
 
   @media (prefers-reduced-motion: reduce) { .pass { animation: none; } }
   @media (max-width: 600px) { .wrap { padding: 0 16px; } header { padding-top: 28px; }
@@ -293,7 +303,7 @@
         <p data-i18n="intro_roles"></p>
         <p data-i18n-html="def_guide"></p>
         <p data-i18n-html="def_all"></p>
-        <p><span data-i18n="examples_label"></span> <button type="button" class="linkbtn" id="ex-role-card" data-i18n="ex_roles_1"></button>, <button type="button" class="linkbtn" id="ex-role-perm" data-i18n="ex_roles_2"></button></p>
+        <p class="examples"><span data-i18n="examples_label"></span><button type="button" class="linkbtn" id="ex-role-card" data-i18n="ex_roles_1"></button><button type="button" class="linkbtn" id="ex-role-perm" data-i18n="ex_roles_2"></button></p>
       </div>
       <div class="scope-switch" role="group">
         <button type="button" data-scope="guide" class="on"></button><button type="button" data-scope="all"></button>
@@ -951,7 +961,7 @@ const I18N = {
     intro_roles: "Consulte le détail d'un rôle quand tu connais déjà son nom, ou cherche quels rôles donnent accès à quelque chose.",
     def_guide: "<strong>Rôles essentiels</strong> : les 46 rôles les plus courants, expliqués simplement (ce qu'ils permettent, ce qu'ils ne permettent pas, le niveau de risque).",
     def_all: "<strong>Tous les rôles intégrés</strong> : la liste officielle complète de Microsoft, avec le détail technique de chaque permission.",
-    ex_roles_1: "Que peut faire Helpdesk Administrator ?", ex_roles_2: "Quels rôles donnent accès aux clés d'un compte de stockage ?",
+    ex_roles_1: "Que peut faire Helpdesk Administrator\u00a0?", ex_roles_2: "Quels rôles donnent accès aux clés d'un compte de stockage\u00a0?",
     intro_compare: "Mets deux ou trois rôles côte à côte pour voir ce qui les distingue, quand tu hésites entre eux.",
     ex_compare: "Contributeur peut tout gérer sauf les accès, Propriétaire peut en plus donner des accès, User Access Administrator ne peut que donner des accès.",
     intro_basics: "Pourquoi un Administrateur général ne voit pas les ressources Azure, et pourquoi un Propriétaire ne peut pas créer d'utilisateurs : les deux systèmes de rôles expliqués.",
