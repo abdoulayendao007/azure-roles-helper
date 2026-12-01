@@ -179,6 +179,14 @@
   .intro .linkbtn { font-weight: 600; }
   .intro .examples { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
 
+  .ops { display: flex; flex-direction: column; border-top: 1px solid var(--line); max-width: 760px; }
+  .ops button { display: block; width: 100%; background: none; border: 0; border-bottom: 1px solid var(--line); padding: 10px 6px; text-align: left; cursor: pointer; color: var(--ink); }
+  .ops button:hover { background: var(--pine-soft); }
+  .ops button:hover .op-name { color: var(--pine); }
+  .op-name { display: block; font: 600 .95rem/1.35 var(--text); overflow-wrap: anywhere; }
+  .op-code { display: block; margin-top: 2px; font: .78rem/1.45 var(--mono); color: var(--muted); overflow-wrap: anywhere; }
+  .op-code mark { background: var(--pine-soft); color: var(--ink); font-weight: 600; padding: 0 1px; border-radius: 2px; }
+
   /* Sélecteur Rôles essentiels / Tous les rôles */
   .scope-switch { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 4px; margin: 0 0 14px; overflow: hidden; }
   .scope-switch button { background: var(--sheet); border: 0; padding: 8px 16px; font: 600 .92rem var(--text); color: var(--muted); cursor: pointer; }
@@ -327,14 +335,14 @@
         </select>
       </div>
       <p class="sub all-help fr-only" style="display:none;font-size:.88rem">
-        Saisis une opération complète, par exemple
+        Tape une partie du nom, comme <button class="linkbtn" data-ex="listKeys">listKeys</button>, ou une opération complète, par exemple
         <button class="linkbtn" data-ex="Microsoft.Storage/storageAccounts/listKeys/action">Microsoft.Storage/storageAccounts/listKeys/action</button>,
         <button class="linkbtn" data-ex="Microsoft.KeyVault/vaults/secrets/getSecret/action">Microsoft.KeyVault/vaults/secrets/getSecret/action</button> ou
         <button class="linkbtn" data-ex="microsoft.directory/users/password/update">microsoft.directory/users/password/update</button>.
         Les caractères génériques (<code>*</code>) et les exclusions (NotActions) sont pris en compte. Les résultats sont triés du plus restreint au plus large (estimation).
       </p>
       <p class="sub all-help en-only" style="display:none;font-size:.88rem">
-        Enter a full operation, for example
+        Type part of the name, like <button class="linkbtn" data-ex="listKeys">listKeys</button>, or a full operation, for example
         <button class="linkbtn" data-ex="Microsoft.Storage/storageAccounts/listKeys/action">Microsoft.Storage/storageAccounts/listKeys/action</button>,
         <button class="linkbtn" data-ex="Microsoft.KeyVault/vaults/secrets/getSecret/action">Microsoft.KeyVault/vaults/secrets/getSecret/action</button> or
         <button class="linkbtn" data-ex="microsoft.directory/users/password/update">microsoft.directory/users/password/update</button>.
@@ -968,7 +976,10 @@ const I18N = {
     scope_guide: n => `Rôles essentiels (${n})`, scope_all: "Tous les rôles intégrés", scope_all_n: n => `Tous les rôles intégrés (${n})`,
     guide_meta: n => `Les ${n} rôles les plus utilisés, avec ce qu'ils permettent, ce qu'ils ne permettent pas et à quoi faire attention.`,
     guide_empty: q => `Aucun rôle essentiel ne correspond à « ${q} ».`, search_all_roles: "Chercher dans tous les rôles intégrés",
-    perm_ph: "Ex. : Microsoft.Storage/storageAccounts/listKeys/action",
+    perm_ph: "Ex. : listKeys, getSecret ou une opération complète",
+    ops_pick: (n, q) => `${n} permissions contiennent « ${q} ». Choisis celle qui t'intéresse :`,
+    ops_more: n => `… et ${n} autres. Précise ta recherche (ex. : storage listKeys).`,
+    ops_none: q => `Aucune permission connue ne contient « ${q} ». Vérifie l'orthographe, ou tape l'opération complète (ex. : Microsoft.Compute/virtualMachines/start/action).`,
     risk1: "Faible", risk2: "Moyen", risk3: "Élevé", risk4: "Critique", risk: n => "Risque " + ["", "faible", "moyen", "élevé", "critique"][n],
     scope_mg: "Groupe d'administration", scope_sub: "Abonnement", scope_rg: "Groupe de ressources", scope_resource: "Ressource",
     recommended: "recommandé", privileged: "Privilégié", in_guide: "Dans le guide",
@@ -1030,7 +1041,10 @@ const I18N = {
     scope_guide: n => `Essential roles (${n})`, scope_all: "All built-in roles", scope_all_n: n => `All built-in roles (${n})`,
     guide_meta: n => `The ${n} most used roles, with what they allow, what they don't and what to watch out for.`,
     guide_empty: q => `No essential role matches "${q}".`, search_all_roles: "Search all built-in roles",
-    perm_ph: "E.g. Microsoft.Storage/storageAccounts/listKeys/action",
+    perm_ph: "E.g. listKeys, getSecret or a full operation",
+    ops_pick: (n, q) => `${n} permissions contain "${q}". Pick the one you mean:`,
+    ops_more: n => `… and ${n} more. Narrow your search (e.g. storage listKeys).`,
+    ops_none: q => `No known permission contains "${q}". Check the spelling, or type the full operation (e.g. Microsoft.Compute/virtualMachines/start/action).`,
     risk1: "Low", risk2: "Medium", risk3: "High", risk4: "Critical", risk: n => ["", "Low", "Medium", "High", "Critical"][n] + " risk",
     scope_mg: "Management group", scope_sub: "Subscription", scope_rg: "Resource group", scope_resource: "Resource",
     recommended: "recommended", privileged: "Privileged", in_guide: "In the guide",
@@ -1595,6 +1609,10 @@ async function loadAll() {
   ALL.d = d;
   if (d.azure) ALL.roles.push(...d.azure.roles);
   if (d.entra) ALL.roles.push(...d.entra.roles);
+  const seen = new Map();
+  ALL.roles.forEach(r => [...r.actions, ...(r.notActions || []), ...(r.dataActions || []), ...(r.notDataActions || [])]
+    .forEach(op => { if (!op.includes("*")) { const k = r.type + ":" + op.toLowerCase(); if (!seen.has(k)) seen.set(k, { op, type: r.type }); } }));
+  ALL.ops = [...seen.values()].sort((a, b) => a.op.localeCompare(b.op));
   ALL.ready = true;
   renderScopeButtons();
   if (SCOPE === "all") { renderAllMeta(); renderAll(); }
@@ -1619,20 +1637,122 @@ function permList(title, items, hit, miss) {
   return `<label>${title} (${items.length})</label><div class="perms">${items.map(p =>
     `<div class="${hit.includes(p) ? "hit" : miss.includes(p) ? "miss" : ""}">${esc(p)}</div>`).join("")}</div>`;
 }
+/* Noms lisibles des types de ressources les plus courants (clé : fournisseur/type, en minuscules) */
+const RES_NAMES = {
+  "microsoft.storage/storageaccounts": ["Comptes de stockage", "Storage accounts"],
+  "microsoft.classicstorage/storageaccounts": ["Comptes de stockage classiques", "Classic storage accounts"],
+  "microsoft.keyvault/vaults": ["Coffres Key Vault", "Key Vaults"],
+  "microsoft.keyvault/vaults/secrets": ["Secrets Key Vault", "Key Vault secrets"],
+  "microsoft.keyvault/vaults/keys": ["Clés Key Vault", "Key Vault keys"],
+  "microsoft.keyvault/vaults/certificates": ["Certificats Key Vault", "Key Vault certificates"],
+  "microsoft.compute/virtualmachines": ["Machines virtuelles", "Virtual machines"],
+  "microsoft.compute/disks": ["Disques managés", "Managed disks"],
+  "microsoft.compute/snapshots": ["Instantanés de disque", "Disk snapshots"],
+  "microsoft.network/virtualnetworks": ["Réseaux virtuels", "Virtual networks"],
+  "microsoft.network/networksecuritygroups": ["Groupes de sécurité réseau (NSG)", "Network security groups (NSG)"],
+  "microsoft.network/publicipaddresses": ["Adresses IP publiques", "Public IP addresses"],
+  "microsoft.network/loadbalancers": ["Équilibreurs de charge", "Load balancers"],
+  "microsoft.documentdb/databaseaccounts": ["Comptes Cosmos DB", "Cosmos DB accounts"],
+  "microsoft.sql/servers": ["Serveurs SQL", "SQL servers"],
+  "microsoft.sql/servers/databases": ["Bases de données SQL", "SQL databases"],
+  "microsoft.web/sites": ["Applications App Service", "App Service apps"],
+  "microsoft.operationalinsights/workspaces": ["Espaces de travail Log Analytics", "Log Analytics workspaces"],
+  "microsoft.containerregistry/registries": ["Registres de conteneurs (ACR)", "Container registries (ACR)"],
+  "microsoft.containerservice/managedclusters": ["Clusters AKS", "AKS clusters"],
+  "microsoft.eventhub/namespaces": ["Espaces de noms Event Hubs", "Event Hubs namespaces"],
+  "microsoft.servicebus/namespaces": ["Espaces de noms Service Bus", "Service Bus namespaces"],
+  "microsoft.cognitiveservices/accounts": ["Comptes Azure AI Services", "Azure AI Services accounts"],
+  "microsoft.machinelearningservices/workspaces": ["Espaces de travail Machine Learning", "Machine Learning workspaces"],
+  "microsoft.machinelearningservices/workspaces/computes": ["Ressources de calcul Machine Learning", "Machine Learning computes"],
+  "microsoft.signalrservice/signalr": ["Services SignalR", "SignalR services"],
+  "microsoft.communication/communicationservices": ["Communication Services", "Communication Services"],
+  "microsoft.authorization/roleassignments": ["Attributions de rôles", "Role assignments"],
+  "microsoft.directory/users": ["Utilisateurs Entra ID", "Entra ID users"],
+  "microsoft.directory/groups": ["Groupes Entra ID", "Entra ID groups"],
+  "microsoft.directory/applications": ["Inscriptions d'applications", "App registrations"],
+  "microsoft.directory/serviceprincipals": ["Applications d'entreprise", "Enterprise applications"],
+  "microsoft.directory/devices": ["Appareils Entra ID", "Entra ID devices"]
+};
+/* Services les plus courants, affichés en premier */
+const PRIO = ["microsoft.storage", "microsoft.keyvault", "microsoft.compute", "microsoft.network", "microsoft.documentdb", "microsoft.sql",
+  "microsoft.web", "microsoft.operationalinsights", "microsoft.containerregistry", "microsoft.containerservice", "microsoft.directory"];
+/* Types de ressources les plus demandés, affichés tout en haut */
+const TOP_RES = ["microsoft.directory/users", "microsoft.storage/storageaccounts", "microsoft.keyvault/vaults/secrets", "microsoft.keyvault/vaults", "microsoft.compute/virtualmachines"];
+function describeOp(op) {
+  const parts = op.split("/");
+  const prov = parts[0], provL = prov.toLowerCase();
+  const entra = provL === "microsoft.directory";
+  const last = parts[parts.length - 1].toLowerCase();
+  const end = last === "action" ? parts.length - 2 : parts.length - 1;
+  const res = parts.slice(1, Math.max(end, 2));
+  let name = null, key = null, used = 0;
+  for (let i = res.length; i >= 1 && !name; i--) {
+    const k = (prov + "/" + res.slice(0, i).join("/")).toLowerCase();
+    if (RES_NAMES[k]) { name = RES_NAMES[k][LANG === "fr" ? 0 : 1]; key = k; used = i; }
+  }
+  const short = entra ? "Entra ID" : prov.replace(/^microsoft\./i, "");
+  const detail = res.slice(used).join(" › ");
+  let label;
+  if (name) label = name + (detail ? " › " + detail : "");
+  else label = `${short} › ${res.join(" › ")}`;
+  const p = PRIO.indexOf(provL), top = TOP_RES.indexOf(key);
+  const verb = last === "action" ? parts[parts.length - 2] : parts[parts.length - 1];
+  return { label, verb, rank: (top >= 0 ? top : 100 + (p < 0 ? 99 : p) * 2 + (name ? 0 : 1)) };
+}
+function highlight(text, q) {
+  const words = q.split(/\s+/).filter(Boolean).map(w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  if (!words.length) return esc(text);
+  const rx = new RegExp("(" + words.join("|") + ")", "gi");
+  return text.split(rx).map((part, i) => i % 2 ? `<mark>${esc(part)}</mark>` : esc(part)).join("");
+}
+
+/* Plusieurs permissions contiennent le mot tapé : on propose de choisir la bonne */
+function renderOpsPicker(cands, q) {
+  const max = 40;
+  const described = cands.map(o => ({ ...o, ...describeOp(o.op) }));
+  /* Même nom pour plusieurs permissions : on précise l'action (lire, modifier...) */
+  const count = {};
+  described.forEach(o => count[o.label] = (count[o.label] || 0) + 1);
+  const VERBS = { read: ["lire", "read"], write: ["écrire", "write"], delete: ["supprimer", "delete"], update: ["modifier", "update"],
+    create: ["créer", "create"], allproperties: ["toutes les propriétés", "all properties"], standard: ["propriétés standard", "standard properties"] };
+  described.forEach(o => {
+    if (count[o.label] > 1 || o.op.toLowerCase().startsWith("microsoft.directory/")) { const v = VERBS[o.verb.toLowerCase()]; o.label += ` (${v ? v[LANG === "fr" ? 0 : 1] : o.verb})`; }
+  });
+  const sorted = described.sort((a, b) => a.rank - b.rank || a.label.localeCompare(b.label, LOC()));
+  const shown = sorted.slice(0, max);
+  $("#all-list").innerHTML = `<p class="sub">${t("ops_pick", cands.length, esc(q))}</p>
+    <div class="ops">${shown.map(o => `<button type="button" data-op="${esc(o.op)}"><span class="op-name">${esc(o.label)}</span><span class="op-code">${highlight(o.op, q)}</span></button>`).join("")}</div>
+    ${cands.length > max ? `<p class="sub" style="margin-top:10px">${t("ops_more", cands.length - max)}</p>` : ""}`;
+  $("#all-more").style.display = "none";
+  $("#all-list").querySelectorAll("[data-op]").forEach(b => b.onclick = () => { $("#all-search").value = b.dataset.op; ALL.shown = 40; renderAll(); });
+}
 function renderAll() {
   if (!ALL.roles.length) return;
   const mode = $("#all-mode").value, q = $("#all-search").value.trim(), ty = $("#all-type").value;
   document.querySelectorAll(".all-help").forEach(el => el.style.display = mode === "perm" ? "" : "none");
   let list = ALL.roles.filter(r => !ty || r.type === ty);
   const info = new Map();
+  let perm = q;
   if (mode === "perm" && q) {
-    list = list.filter(r => { const g = grants(r, q); info.set(r, g); return g.ok; });
+    const ql = q.toLowerCase();
+    const known = ALL.ops.some(o => o.op.toLowerCase() === ql);
+    if (!known && !q.includes("*")) {
+      const cands = ALL.ops.filter(o => (!ty || o.type === ty) && matches(o.op, q));
+      if (cands.length === 1) perm = cands[0].op;
+      else if (cands.length > 1) { renderOpsPicker(cands, q); return; }
+      else if (!q.includes("/")) {
+        $("#all-list").innerHTML = `<p class="sub">${t("ops_none", esc(q))}</p>`;
+        $("#all-more").style.display = "none";
+        return;
+      }
+    }
+    list = list.filter(r => { const g = grants(r, perm); info.set(r, g); return g.ok; });
     list.sort((a, b) => breadth(a) - breadth(b));
   } else if (q) {
     list = list.filter(r => { const f = frOf(r); return matches(r.name + " " + r.description + (f ? " " + f.name + " " + f.description : ""), q); });
   }
   const shown = list.slice(0, ALL.shown);
-  $("#all-list").innerHTML = `<p class="sub">${mode === "perm" && q ? t("all_count_perm", list.length, esc(q)) : t("all_count", list.length)}</p>` +
+  $("#all-list").innerHTML = `<p class="sub">${mode === "perm" && q ? t("all_count_perm", list.length, esc(perm)) : t("all_count", list.length)}</p>` +
     shown.map(r => {
       const g = info.get(r) || { hit: [], miss: [] };
       const cur = curatedByName[r.type + ":" + r.name.toLowerCase()];
