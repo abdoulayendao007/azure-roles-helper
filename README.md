@@ -4,9 +4,9 @@ Assistant web pour choisir le rôle **Azure RBAC** ou **Entra ID** au moindre pr
 
 ![Recommandation Password Administrator dans l'assistant](docs/apercu.png)
 
-**Site :** https://abdoulayendao007.github.io/azure-roles-helper/  
-**English version:** https://abdoulayendao007.github.io/azure-roles-helper/?lang=en  
-**Version de développement :** https://abdoulayendao007.github.io/azure-roles-helper/dev/
+**Site :** https://roles.ndaotech.com/  
+**English version:** https://roles.ndaotech.com/?lang=en  
+**Version de développement :** https://roles.ndaotech.com/dev/
 
 ## Branches
 
