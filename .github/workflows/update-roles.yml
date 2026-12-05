@@ -41,6 +41,10 @@ jobs:
         if: always()
         run: python3 scripts/export_fr.py
 
+      - name: Classer les rôles par service
+        if: always()
+        run: python3 scripts/export_categories.py
+
       - name: Commit si changement
         if: always()
         run: |
