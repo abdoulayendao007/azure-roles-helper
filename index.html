@@ -369,11 +369,7 @@
           <option value="perm" data-i18n="all_mode_perm">Quels rôles accordent cette permission ?</option>
         </select>
         <input id="all-search" type="search">
-        <select id="all-type">
-          <option value="" data-i18n="all_both">Azure RBAC et Entra ID</option>
-          <option value="azure">Azure RBAC</option>
-          <option value="entra">Entra ID</option>
-        </select>
+        <select id="role-svc" aria-label="Service"><option value="">Tous les rôles</option></select>
         <select id="cat-risk" class="guide-only">
           <option value="" data-i18n="all_risks">Tous les niveaux de risque</option>
           <option value="1" data-i18n="risk1">Faible</option><option value="2" data-i18n="risk2">Moyen</option>
@@ -1030,7 +1026,7 @@ const I18N = {
     risk1: "Faible", risk2: "Moyen", risk3: "Élevé", risk4: "Critique", risk: n => "Risque " + ["", "faible", "moyen", "élevé", "critique"][n],
     scope_mg: "Groupe d'administration", scope_sub: "Abonnement", scope_rg: "Groupe de ressources", scope_resource: "Ressource",
     recommended: "recommandé", privileged: "Privilégié", in_guide: "Dans le guide",
-    cat_search_ph: "Rechercher un rôle, une action (ex. : mot de passe, blob, VM)", all_types: "Tous les types", all_risks: "Tous les niveaux de risque",
+    cat_search_ph: "Rechercher un rôle, une action (ex. : mot de passe, blob, VM)", all_types: "Tous les types", all_risks: "Tous les niveaux de risque", all_services: "Tous les rôles", svc_all_type: t => `Tout ${t}`,
     no_role: "Aucun rôle ne correspond.",
     cmp_title: "Comparer jusqu'à 3 rôles", cmp_role: n => "Rôle " + n, cmp_frequent: "Comparaisons fréquentes :",
     cmp_q1: "Propriétaire / Contributeur / Administrateur de l'accès utilisateur", cmp_q2: "Réinitialisation de mots de passe et MFA",
@@ -1039,7 +1035,7 @@ const I18N = {
     row_role: "Rôle", row_type: "Type", row_risk: "Risque", row_desc: "Description", row_can: "Permet", row_cannot: "Ne permet pas", row_scope: "Portée", row_tip: "Conseil",
     scope_tenant_or_au: "Tenant ou unité administrative", scope_tenant: "Tenant",
     all_title: "Tous les rôles intégrés", loading: "Chargement…", all_mode_text: "Rechercher par nom ou description", all_mode_perm: "Quels rôles accordent cette permission ?",
-    all_ph: "Ex. : backup, Key Vault, réseau", all_both: "Azure RBAC et Entra ID", more: "Afficher plus",
+    all_ph: "Ex. : backup, Key Vault, réseau", more: "Afficher plus",
     all_meta: (parts) => "Source : export officiel, " + parts.join(" et ") + ".", n_azure: n => `${n} rôles Azure RBAC`, n_entra: n => `${n} rôles Entra ID`,
     all_file: "Cet onglet charge des fichiers JSON : ouvre la page depuis GitHub Pages ou un petit serveur local (<code>python3 -m http.server</code>).",
     all_nodata: "Les données n'ont pas encore été générées. Lance le workflow « Mise à jour des rôles intégrés » dans l'onglet Actions du dépôt.",
@@ -1096,7 +1092,7 @@ const I18N = {
     risk1: "Low", risk2: "Medium", risk3: "High", risk4: "Critical", risk: n => ["", "Low", "Medium", "High", "Critical"][n] + " risk",
     scope_mg: "Management group", scope_sub: "Subscription", scope_rg: "Resource group", scope_resource: "Resource",
     recommended: "recommended", privileged: "Privileged", in_guide: "In the guide",
-    cat_search_ph: "Search a role or an action (e.g. password, blob, VM)", all_types: "All types", all_risks: "All risk levels",
+    cat_search_ph: "Search a role or an action (e.g. password, blob, VM)", all_types: "All types", all_risks: "All risk levels", all_services: "All roles", svc_all_type: t => `All ${t}`,
     no_role: "No matching role.",
     cmp_title: "Compare up to 3 roles", cmp_role: n => "Role " + n, cmp_frequent: "Common comparisons:",
     cmp_q1: "Owner / Contributor / User Access Administrator", cmp_q2: "Password reset and MFA",
@@ -1105,7 +1101,7 @@ const I18N = {
     row_role: "Role", row_type: "Type", row_risk: "Risk", row_desc: "Description", row_can: "Allows", row_cannot: "Does not allow", row_scope: "Scope", row_tip: "Tip",
     scope_tenant_or_au: "Tenant or administrative unit", scope_tenant: "Tenant",
     all_title: "All built-in roles", loading: "Loading…", all_mode_text: "Search by name or description", all_mode_perm: "Which roles grant this permission?",
-    all_ph: "E.g. backup, Key Vault, network", all_both: "Azure RBAC and Entra ID", more: "Show more",
+    all_ph: "E.g. backup, Key Vault, network", more: "Show more",
     all_meta: (parts) => "Source: official export, " + parts.join(" and ") + ".", n_azure: n => `${n} Azure RBAC roles`, n_entra: n => `${n} Entra ID roles`,
     all_file: "This tab loads JSON files: open the page from GitHub Pages or a small local server (<code>python3 -m http.server</code>).",
     all_nodata: "The data has not been generated yet. Run the \"Mise à jour des rôles intégrés\" workflow in the repository's Actions tab.",
@@ -1394,10 +1390,11 @@ function renderWizard() {
 /* ---------- Catalogue ---------- */
 function renderCatalog() {
   const raw = $("#all-search").value.trim(), q = raw.toLowerCase();
-  const ty = $("#all-type").value, k = $("#cat-risk").value;
+  const k = $("#cat-risk").value;
+  fillSvcSelect(ROLES);
   const list = ROLES.filter(r => {
-    if (ty && r.type !== ty) return false;
     if (k && String(r.risk) !== k) return false;
+    if (!svcOk(r)) return false;
     if (!q) return true;
     return matches([r.name, r.fr, rf(r, "desc"), r.cat, ...rf(r, "can"), ...rf(r, "cannot"), rf(r, "tips")].join(" "), q);
   });
@@ -1454,15 +1451,89 @@ let DATA_P = null;
 function loadData() {
   if (!DATA_P) {
     const get = f => fetch(`data/${f}.json`, { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
-    DATA_P = Promise.allSettled([get("azure-roles"), get("entra-roles"), get("entra-tasks"), get("descriptions-fr")]).then(([a, e, tk, fr]) => {
+    DATA_P = Promise.allSettled([get("azure-roles"), get("entra-roles"), get("entra-tasks"), get("descriptions-fr"), get("categories")]).then(([a, e, tk, fr, ct]) => {
       const d = { azure: a.value || null, entra: e.value || null, tasks: tk.value || null, fr: fr.value || null, byName: {} };
       FRDESC = d.fr;
+      CATS = ct.value || null;
+      BYNAME = d.byName;
       [["azure", d.azure], ["entra", d.entra]].forEach(([k, j]) => j && j.roles.forEach(r => { r.type = k; d.byName[k + ":" + r.name.toLowerCase()] = r; }));
       return d;
     });
   }
   return DATA_P;
 }
+/* ---------- Classement par service ----------
+   Azure : catégories de la page Microsoft « Azure built-in roles ».
+   Entra : services selon la page Microsoft « Roles across Microsoft services ». */
+let CATS = null, BYNAME = null;
+const SVC_ORDER = {
+  azure: ["Privileged", "General", "Compute", "Networking", "Storage", "Web and Mobile", "Containers", "Databases", "Analytics",
+    "AI + machine learning", "Internet of Things", "Integration", "Identity", "Security", "DevOps", "Migration", "Monitor",
+    "Management and governance", "Hybrid + multicloud", "Other"],
+  entra: ["transversal", "entra", "exchange", "sharepoint", "teams", "intune", "defender", "purview", "powerplatform", "fabric",
+    "viva", "copilot", "billing", "other"],
+};
+const SVC_LABEL = {
+  fr: {
+    "Privileged": "Privilégiés", "General": "Général", "Compute": "Calcul", "Networking": "Réseau", "Storage": "Stockage",
+    "Web and Mobile": "Web et mobile", "Containers": "Conteneurs", "Databases": "Bases de données", "Analytics": "Analytique",
+    "AI + machine learning": "IA et machine learning", "Internet of Things": "Internet des objets", "Integration": "Intégration",
+    "Identity": "Identité", "Security": "Sécurité", "DevOps": "DevOps", "Migration": "Migration", "Monitor": "Supervision",
+    "Management and governance": "Gestion et gouvernance", "Hybrid + multicloud": "Hybride et multicloud",
+    "Other": "Non classés par Microsoft",
+    transversal: "Rôles globaux", entra: "Entra ID", exchange: "Exchange", sharepoint: "SharePoint", teams: "Teams",
+    intune: "Intune et Windows", defender: "Defender", purview: "Purview",
+    powerplatform: "Power Platform et Dynamics 365", fabric: "Fabric et Power BI", viva: "Viva", copilot: "Copilot et Recherche",
+    billing: "Facturation et partenaires", other: "Autres services Microsoft 365",
+  },
+  en: {
+    "Privileged": "Privileged", "General": "General", "Compute": "Compute", "Networking": "Networking", "Storage": "Storage",
+    "Web and Mobile": "Web and mobile", "Containers": "Containers", "Databases": "Databases", "Analytics": "Analytics",
+    "AI + machine learning": "AI and machine learning", "Internet of Things": "Internet of Things", "Integration": "Integration",
+    "Identity": "Identity", "Security": "Security", "DevOps": "DevOps", "Migration": "Migration", "Monitor": "Monitoring",
+    "Management and governance": "Management and governance", "Hybrid + multicloud": "Hybrid and multicloud",
+    "Other": "Not categorized by Microsoft",
+    transversal: "Global roles", entra: "Entra ID", exchange: "Exchange", sharepoint: "SharePoint", teams: "Teams",
+    intune: "Intune and Windows", defender: "Defender", purview: "Purview",
+    powerplatform: "Power Platform and Dynamics 365", fabric: "Fabric and Power BI", viva: "Viva", copilot: "Copilot and Search",
+    billing: "Billing and partners", other: "Other Microsoft 365 services",
+  },
+};
+const svcLabel = k => SVC_LABEL[LANG][k] || k;
+/* Service d'un rôle officiel (avec ID) ou d'un rôle du guide (retrouvé par son nom) */
+function svcOf(r) {
+  if (!CATS) return null;
+  if (!r.id || !CATS[r.type] || !(String(r.id).toLowerCase() in CATS[r.type])) {
+    const off = BYNAME && BYNAME[r.type + ":" + r.name.toLowerCase()];
+    if (!off || off === r) return null;
+    r = off;
+  }
+  return r.type + ":" + CATS[r.type][String(r.id).toLowerCase()];
+}
+/* Un seul menu pour le type et le service : "" = tous, "azure:*" = tout Azure RBAC, "azure:Compute" = un service.
+   Le nombre de rôles de chaque entrée est calculé pour la vue affichée. */
+function fillSvcSelect(roles) {
+  const sel = $("#role-svc"), cur = sel.value;
+  const n = {};
+  roles.forEach(r => {
+    n[r.type + ":*"] = (n[r.type + ":*"] || 0) + 1;
+    const k = svcOf(r); if (k) n[k] = (n[k] || 0) + 1;
+  });
+  const groups = ["azure", "entra"].filter(g => n[g + ":*"]).map(g => {
+    const label = g === "azure" ? "Azure RBAC" : "Entra ID";
+    const opts = SVC_ORDER[g].filter(k => n[g + ":" + k]).map(k => `<option value="${g}:${esc(k)}">${esc(svcLabel(k))} (${n[g + ":" + k]})</option>`).join("");
+    return `<optgroup label="${label}"><option value="${g}:*">${esc(t("svc_all_type", label))} (${n[g + ":*"]})</option>${opts}</optgroup>`;
+  }).join("");
+  sel.innerHTML = `<option value="">${esc(t("all_services"))} (${roles.length})</option>` + groups;
+  sel.value = [...sel.options].some(o => o.value === cur) ? cur : "";
+}
+const svcType = () => ($("#role-svc").value.split(":")[0] || "");
+const svcOk = r => {
+  const v = $("#role-svc").value;
+  if (!v) return true;
+  return v.endsWith(":*") ? r.type === v.slice(0, -2) : svcOf(r) === v;
+};
+
 /* Nom et description en français publiés par Microsoft Learn, associés par ID */
 let FRDESC = null;
 function frOf(r) {
@@ -1778,9 +1849,10 @@ function renderOpsPicker(cands, q) {
 }
 function renderAll() {
   if (!ALL.roles.length) return;
-  const mode = $("#all-mode").value, q = $("#all-search").value.trim(), ty = $("#all-type").value;
+  const mode = $("#all-mode").value, q = $("#all-search").value.trim(), ty = svcType();
   document.querySelectorAll(".all-help").forEach(el => el.style.display = mode === "perm" ? "" : "none");
-  let list = ALL.roles.filter(r => !ty || r.type === ty);
+  fillSvcSelect(ALL.roles);
+  let list = ALL.roles.filter(svcOk);
   const info = new Map();
   let perm = q;
   if (mode === "perm" && q) {
@@ -1844,6 +1916,7 @@ function renderRoles() {
     $("#all-more").style.display = "none";
     $("#roles-meta").textContent = "";
     renderCatalog();
+    if (!CATS) loadData().then(() => { if (SCOPE === "guide" && CATS) renderCatalog(); });
   } else if (ALL.ready) {
     renderAllMeta(); renderAll();
   } else {
@@ -1856,11 +1929,11 @@ document.querySelectorAll("[data-scope]").forEach(b => b.onclick = () => setScop
 let allTimer;
 const refreshRoles = () => { ALL.shown = 40; SCOPE === "guide" ? renderCatalog() : renderAll(); };
 $("#all-search").addEventListener("input", () => { clearTimeout(allTimer); allTimer = setTimeout(refreshRoles, 200); });
-$("#all-type").addEventListener("change", refreshRoles);
 $("#cat-risk").addEventListener("change", renderCatalog);
+$("#role-svc").addEventListener("change", refreshRoles);
 $("#all-mode").addEventListener("change", () => { ALL.shown = 40; renderRoles(); });
 $("#all-more").onclick = () => { ALL.shown += 40; renderAll(); };
-document.querySelectorAll("[data-ex]").forEach(b => b.onclick = () => { $("#all-search").value = b.dataset.ex; ALL.shown = 40; renderAll(); });
+document.querySelectorAll("[data-ex]").forEach(b => b.onclick = () => { $("#all-search").value = b.dataset.ex; $("#role-svc").value = ""; ALL.shown = 40; renderAll(); });
 
 /* ---------- Onglets et copie ---------- */
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
@@ -1890,6 +1963,7 @@ $("#ex-role-card").onclick = () => openDetail("helpdesk-admin");
 $("#ex-role-perm").onclick = () => {
   $("#all-mode").value = "perm";
   $("#all-search").value = "Microsoft.Storage/storageAccounts/listKeys/action";
+  $("#role-svc").value = "";
   setScope("all");
 };
 
