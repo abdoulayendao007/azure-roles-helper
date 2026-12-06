@@ -164,6 +164,14 @@
   ul.can li::before, ul.cannot li::before { position: absolute; left: 0; top: 6px; font-weight: 700; }
   ul.can li::before { content: "+"; color: var(--rk1); }
   ul.cannot li::before { content: "−"; color: var(--rk4); }
+  .sens { margin-top: 22px; }
+  .sens h3 { margin-bottom: 4px; }
+  .sens .sens-note { font-size: .86rem; color: var(--muted); margin: 0 0 8px; }
+  ul.sens-list { padding: 0; list-style: none; margin: 0; }
+  ul.sens-list li { padding: 7px 0 7px 22px; position: relative; border-bottom: 1px solid var(--line); }
+  ul.sens-list li::before { content: "!"; position: absolute; left: 4px; top: 7px; font-weight: 700; color: var(--rk3); }
+  ul.sens-list code { display: block; font-size: .78rem; color: var(--muted); overflow-wrap: anywhere; margin-top: 2px; }
+  ul.sens-list .tag { margin-left: 6px; vertical-align: 1px; }
 
   .note, .warn { padding: 12px 16px; margin-top: 16px; font-size: .94rem; border-left: 3px solid var(--pine); background: var(--pine-soft); }
   .warn { border-left-color: var(--rk3); background: var(--rk3-bg); }
@@ -516,8 +524,8 @@ const ROLES = [
     tips: "Le bon choix pour déléguer la gestion des accès. Toujours ajouter une condition qui exclut Propriétaire, UAA et RBAC Admin." },
   { id: "vm-contributor", name: "Virtual Machine Contributor", fr: "Contributeur de machines virtuelles", type: "azure", cat: "Calcul", risk: 3, scope: "rg",
     desc: "Gère les VM sans gérer le réseau ou le stockage auxquels elles sont reliées. Peut aussi agir à l'intérieur des VM grâce à Run Command et aux extensions.",
-    can: ["Créer, démarrer, arrêter, redimensionner et supprimer des VM", "Gérer disques, extensions et jeux de mise à l'échelle", "Connecter une VM à un sous-réseau existant", "Exécuter des commandes dans la VM avec les droits SYSTEM ou root (Run Command)", "Réinitialiser le mot de passe d'un compte local avec une extension"],
-    cannot: ["Se connecter à la VM avec un compte Entra (RDP/SSH via Entra)", "Gérer le réseau virtuel ou le compte de stockage"],
+    can: ["Créer, démarrer, arrêter, redimensionner et supprimer des VM", "Gérer disques, extensions et jeux de mise à l'échelle", "Connecter une VM à un sous-réseau existant", "Exécuter des commandes dans la VM avec les droits SYSTEM ou root (Run Command)", "Réinitialiser le mot de passe d'un compte local avec une extension", "Lister les clés d'accès des comptes de stockage (accès complet à leurs données)"],
+    cannot: ["Se connecter à la VM avec un compte Entra (RDP/SSH via Entra)", "Gérer le réseau virtuel ou la configuration du compte de stockage"],
     tips: "Pour les opérateurs d'infrastructure. Run Command donne un contrôle complet du système d'exploitation : à limiter aux VM concernées, au niveau du groupe de ressources." },
   { id: "vm-admin-login", name: "Virtual Machine Administrator Login", fr: "Connexion de l'administrateur aux machines virtuelles", type: "azure", cat: "Calcul", risk: 3, scope: "resource",
     desc: "Se connecter à une VM avec son compte Entra ID en tant qu'administrateur local.",
@@ -792,8 +800,8 @@ const ROLE_EN = {
     cannot: ["Manage access through other means (e.g. Azure Policy)", "Create or modify resources"],
     tips: "The right choice to delegate access management. Always add a condition that excludes Owner, UAA and RBAC Admin." },
   "vm-contributor": { desc: "Manages VMs without managing the network or storage they are connected to. Can also act inside the VMs through Run Command and extensions.",
-    can: ["Create, start, stop, resize and delete VMs", "Manage disks, extensions and scale sets", "Connect a VM to an existing subnet", "Run commands inside the VM as SYSTEM or root (Run Command)", "Reset a local account password with an extension"],
-    cannot: ["Sign in to the VM with an Entra account (RDP/SSH with Entra ID)", "Manage the virtual network or storage account"],
+    can: ["Create, start, stop, resize and delete VMs", "Manage disks, extensions and scale sets", "Connect a VM to an existing subnet", "Run commands inside the VM as SYSTEM or root (Run Command)", "Reset a local account password with an extension", "List storage account access keys (full access to their data)"],
+    cannot: ["Sign in to the VM with an Entra account (RDP/SSH with Entra ID)", "Manage the virtual network or the storage account configuration"],
     tips: "For infrastructure operators. Run Command gives full control of the operating system: limit it to the VMs concerned, at resource group level." },
   "vm-admin-login": { desc: "Sign in to a VM with an Entra ID account as local administrator.",
     can: ["View VMs in the portal", "Sign in as administrator (Windows or Linux with Entra ID sign-in)"],
@@ -1029,6 +1037,10 @@ const I18N = {
     risk1: "Faible", risk2: "Moyen", risk3: "Élevé", risk4: "Critique", risk: n => "Risque " + ["", "faible", "moyen", "élevé", "critique"][n],
     scope_mg: "Groupe d'administration", scope_sub: "Abonnement", scope_rg: "Groupe de ressources", scope_resource: "Ressource",
     recommended: "recommandé", privileged: "Privilégié", in_guide: "Dans le guide",
+    sens_title: "Permissions sensibles", sens_ms: "Privilégiée selon Microsoft",
+    sens_note_entra: "Calculé automatiquement à partir des permissions officielles du rôle (Microsoft Graph). L'étiquette « privilégiée » vient de Microsoft.",
+    sens_note_azure: "Calculé automatiquement à partir des permissions officielles du rôle. Microsoft n'étiquette pas les permissions Azure une à une : cette liste de permissions sensibles est une sélection NdaoTech.",
+    sens_none: "Aucune permission sensible repérée dans ce rôle.", sens_more: n => `et ${n} autres permissions privilégiées`,
     cat_search_ph: "Rechercher un rôle, une action (ex. : mot de passe, blob, VM)", all_types: "Tous les types", all_risks: "Tous les niveaux de risque", all_services: "Tous les rôles", svc_all_type: t => `Tout ${t}`,
     no_role: "Aucun rôle ne correspond.",
     cmp_title: "Comparer jusqu'à 3 rôles", cmp_role: n => "Rôle " + n, cmp_frequent: "Comparaisons fréquentes :",
@@ -1095,6 +1107,10 @@ const I18N = {
     risk1: "Low", risk2: "Medium", risk3: "High", risk4: "Critical", risk: n => ["", "Low", "Medium", "High", "Critical"][n] + " risk",
     scope_mg: "Management group", scope_sub: "Subscription", scope_rg: "Resource group", scope_resource: "Resource",
     recommended: "recommended", privileged: "Privileged", in_guide: "In the guide",
+    sens_title: "Sensitive permissions", sens_ms: "Privileged per Microsoft",
+    sens_note_entra: "Computed automatically from the role's official permissions (Microsoft Graph). The \"privileged\" label comes from Microsoft.",
+    sens_note_azure: "Computed automatically from the role's official permissions. Microsoft doesn't label Azure permissions one by one: this list of sensitive permissions is an NdaoTech selection.",
+    sens_none: "No sensitive permission found in this role.", sens_more: n => `and ${n} more privileged permissions`,
     cat_search_ph: "Search a role or an action (e.g. password, blob, VM)", all_types: "All types", all_risks: "All risk levels", all_services: "All roles", svc_all_type: t => `All ${t}`,
     no_role: "No matching role.",
     cmp_title: "Compare up to 3 roles", cmp_role: n => "Role " + n, cmp_frequent: "Common comparisons:",
@@ -1323,6 +1339,7 @@ function roleHtml(r, uid) {
     </div>
     </div>
     <div class="${r.risk >= 3 ? "warn" : "note"}"><strong>${t("tip")}</strong> ${esc(rf(r, "tips"))}</div>
+    <div class="sens" data-sens="${r.type}:${esc(r.name)}"></div>
     <p style="margin-top:10px;font-size:.9rem"><a href="${msUrl(r.type, r.name)}" target="_blank" rel="noopener">${t("verify_ms")}</a></p>
     ${commandsHtml(r, uid)}`;
 }
@@ -1331,6 +1348,7 @@ function openDetail(id) {
   const card = $("#detail-card");
   card.innerHTML = `<button class="btn ghost back" id="close-detail">${t("close")}</button>` + roleHtml(r, uid);
   wireCmd(card, r, uid);
+  fillSensitive(card);
   $("#detail-overlay").classList.add("open");
   $("#close-detail").onclick = closeDetail;
 }
@@ -1454,10 +1472,11 @@ let DATA_P = null;
 function loadData() {
   if (!DATA_P) {
     const get = f => fetch(`data/${f}.json`, { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
-    DATA_P = Promise.allSettled([get("azure-roles"), get("entra-roles"), get("entra-tasks"), get("descriptions-fr"), get("categories")]).then(([a, e, tk, fr, ct]) => {
+    DATA_P = Promise.allSettled([get("azure-roles"), get("entra-roles"), get("entra-tasks"), get("descriptions-fr"), get("categories"), get("entra-privileged-actions")]).then(([a, e, tk, fr, ct, pa]) => {
       const d = { azure: a.value || null, entra: e.value || null, tasks: tk.value || null, fr: fr.value || null, byName: {} };
       FRDESC = d.fr;
       CATS = ct.value || null;
+      PRIV_ACTIONS = (pa.value && pa.value.actions) || null;
       BYNAME = d.byName;
       [["azure", d.azure], ["entra", d.entra]].forEach(([k, j]) => j && j.roles.forEach(r => { r.type = k; d.byName[k + ":" + r.name.toLowerCase()] = r; }));
       return d;
@@ -1570,6 +1589,7 @@ function officialHtml(r, uid) {
       </div>
     </div>
     <p><a href="${msUrl(r.type, r.name)}" target="_blank" rel="noopener">${t("ms_doc")}</a></p>
+    <div class="sens" data-sens="${r.type}:${esc(r.name)}"></div>
     ${permList(r.type === "azure" ? "Actions" : t("allowed_actions"), r.actions, [], [])}
     ${permList("NotActions", r.notActions, [], [])}
     ${permList("DataActions", r.dataActions, [], [])}
@@ -1584,6 +1604,7 @@ async function openRoleByName(type, name) {
   const uid = ++uidSeq, card = $("#detail-card");
   card.innerHTML = `<button class="btn ghost back" id="close-detail">${t("close")}</button>` + officialHtml(r, uid);
   wireCmd(card, { type: r.type, name: r.name, scope: "rg", isPrivileged: r.isPrivileged }, uid);
+  fillSensitive(card);
   $("#detail-overlay").classList.add("open");
   $("#close-detail").onclick = closeDetail;
 }
@@ -1697,6 +1718,107 @@ async function renderMsResult(body) {
 
 /* ---------- Tous les rôles (données officielles) ---------- */
 const ALL = { loaded: false, ready: false, roles: [], shown: 40, d: null };
+/* ---------- Permissions sensibles (calculées depuis les permissions officielles) ----------
+   Entra : permissions que Microsoft étiquette « privilégiées » (Graph, champ isPrivileged), plus LAPS.
+   Azure : Microsoft n'étiquette pas les permissions une à une, d'où une courte sélection NdaoTech. */
+let PRIV_ACTIONS = null;
+const ENTRA_EXTRA = {
+  "microsoft.directory/deviceLocalCredentials/password/read": "Read all properties of the backed up local administrator account credentials for Microsoft Entra joined devices, including the password",
+};
+const PRIV_FR = {
+  "microsoft.directory/bitlockerKeys/key/read": "Lire les métadonnées et la clé BitLocker des appareils",
+  "microsoft.directory/deviceLocalCredentials/password/read": "Lire le mot de passe administrateur local sauvegardé des appareils (LAPS)",
+  "microsoft.directory/users/password/update": "Réinitialiser des mots de passe, dans les limites que Microsoft fixe pour ce rôle",
+  "microsoft.directory/users/authenticationMethods/create": "Ajouter des méthodes d'authentification aux utilisateurs",
+  "microsoft.directory/users/authenticationMethods/delete": "Supprimer des méthodes d'authentification des utilisateurs",
+  "microsoft.directory/users/authenticationMethods/basic/update": "Modifier les méthodes d'authentification des utilisateurs",
+  "microsoft.directory/users/authenticationMethods/standard/read": "Lire les méthodes d'authentification des utilisateurs",
+  "microsoft.directory/users/invalidateAllRefreshTokens": "Forcer la déconnexion des utilisateurs (révoquer les sessions)",
+  "microsoft.directory/users/create": "Créer des utilisateurs", "microsoft.directory/users/delete": "Supprimer des utilisateurs",
+  "microsoft.directory/users/disable": "Désactiver des utilisateurs", "microsoft.directory/users/enable": "Réactiver des utilisateurs",
+  "microsoft.directory/users/userPrincipalName/update": "Modifier le nom d'utilisateur principal (UPN)",
+  "microsoft.directory/users/allProperties/allTasks": "Créer, supprimer et modifier entièrement les utilisateurs",
+  "microsoft.directory/users/allProperties/read": "Lire toutes les propriétés des utilisateurs",
+  "microsoft.directory/users/lifeCycleInfo/read": "Lire les informations de cycle de vie des utilisateurs (date de départ…)",
+  "microsoft.directory/applications/credentials/update": "Ajouter ou modifier les secrets et certificats des applications",
+  "microsoft.directory/applications/allProperties/allTasks": "Créer, supprimer et modifier entièrement les applications",
+  "microsoft.directory/servicePrincipals/credentials/update": "Ajouter ou modifier les secrets et certificats des principaux de service",
+  "microsoft.directory/servicePrincipals/allProperties/allTasks": "Créer, supprimer et modifier entièrement les principaux de service",
+  "microsoft.directory/oAuth2PermissionGrants/allProperties/allTasks": "Gérer entièrement les consentements OAuth 2.0",
+  "microsoft.directory/oAuth2PermissionGrants/create": "Accorder des consentements OAuth 2.0",
+  "microsoft.directory/oAuth2PermissionGrants/createAsOwner": "Accorder des consentements OAuth 2.0 (en tant que propriétaire)",
+  "microsoft.directory/oAuth2PermissionGrants/basic/update": "Modifier des consentements OAuth 2.0",
+  "microsoft.directory/authorizationPolicy/allProperties/allTasks": "Gérer entièrement la stratégie d'autorisation du tenant",
+  "microsoft.directory/policies/allProperties/allTasks": "Créer, supprimer et modifier entièrement les stratégies",
+  "microsoft.directory/policies/basic/update": "Modifier les stratégies",
+  "microsoft.directory/domains/allProperties/allTasks": "Créer, supprimer et modifier entièrement les domaines",
+  "microsoft.directory/domains/federation/update": "Modifier la fédération des domaines",
+  "microsoft.directory/hybridAuthenticationPolicy/allProperties/allTasks": "Gérer la stratégie d'authentification hybride",
+  "microsoft.directory/groups/allProperties/allTasks": "Créer, supprimer et modifier entièrement les groupes",
+  "microsoft.directory/devices/allProperties/allTasks": "Créer, supprimer et modifier entièrement les appareils",
+  "microsoft.directory/deviceManagementPolicies/basic/update": "Modifier les stratégies de gestion des appareils (MDM et MAM)",
+  "microsoft.directory/deviceRegistrationPolicy/basic/update": "Modifier la stratégie d'inscription des appareils",
+  "microsoft.directory/identityProtection/allProperties/allTasks": "Gérer entièrement ID Protection",
+  "microsoft.directory/identityProtection/allProperties/update": "Modifier ID Protection",
+  "microsoft.directory/entitlementManagement/allProperties/allTasks": "Gérer entièrement la gestion des droits d'utilisation",
+  "microsoft.directory/customAuthenticationExtensions/allProperties/allTasks": "Gérer les extensions d'authentification personnalisées",
+  "microsoft.directory/onPasswordSubmitCustomAuthenticationExtension/allProperties/allTasks": "Gérer les extensions d'authentification déclenchées à la saisie du mot de passe",
+  "microsoft.directory/resourceNamespaces/resourceActions/authenticationContext/update": "Modifier le contexte d'authentification de l'accès conditionnel des actions protégées",
+  "microsoft.directory/identityProviders/allProperties/allTasks": "Configurer les fournisseurs d'identité (Azure AD B2C)",
+  "microsoft.directory/b2cTrustFrameworkKeySet/allProperties/allTasks": "Configurer les jeux de clés (Azure AD B2C)",
+  "microsoft.directory/agentIdentityBlueprints/allProperties/update": "Modifier les modèles d'identité d'agent",
+  "microsoft.directory/agentIdentityBlueprints/credentials/update": "Modifier les identifiants des modèles d'identité d'agent",
+  "microsoft.directory/agentUsers/create": "Créer des utilisateurs agents", "microsoft.directory/agentUsers/delete": "Supprimer des utilisateurs agents",
+  "microsoft.directory/agentUsers/disable": "Désactiver des utilisateurs agents", "microsoft.directory/agentUsers/enable": "Réactiver des utilisateurs agents",
+  "microsoft.directory/agentUsers/invalidateAllRefreshTokens": "Forcer la déconnexion des utilisateurs agents",
+  "microsoft.directory/agentUsers/lifeCycleInfo/read": "Lire les informations de cycle de vie des utilisateurs agents",
+  "microsoft.directory/agentUsers/lifeCycleInfo/update": "Modifier les informations de cycle de vie des utilisateurs agents",
+  "microsoft.directory/agentUsers/userPrincipalName/update": "Modifier l'UPN des utilisateurs agents",
+};
+/* Libellé anglais remplacé quand la description Microsoft induirait en erreur hors contexte */
+const PRIV_EN = {
+  "microsoft.directory/users/password/update": "Reset passwords, within the limits Microsoft sets for this role",
+};
+/* Ordre d'affichage : d'abord ce qui donne accès à des secrets ou à des comptes */
+const SENS_FIRST = ["bitlockerKeys", "deviceLocalCredentials", "users/password", "authenticationMethods", "credentials/update", "oAuth2PermissionGrants", "roleAssignments", "domains/federation"];
+const sensRank = perm => { const i = SENS_FIRST.findIndex(k => perm.includes(k)); return i < 0 ? 99 : i; };
+const AZ_SENSITIVE = [
+  { p: "Microsoft.Authorization/roleAssignments/write", fr: "Attribuer des rôles Azure, y compris à soi-même", en: "Assign Azure roles, including to itself" },
+  { p: "Microsoft.Authorization/policyAssignments/write", fr: "Attribuer des stratégies Azure Policy", en: "Assign Azure Policy definitions" },
+  { p: "Microsoft.Authorization/policyExemptions/write", fr: "Créer des exemptions Azure Policy (lever une protection)", en: "Create Azure Policy exemptions (lift a guardrail)" },
+  { p: "Microsoft.Authorization/locks/delete", fr: "Supprimer des verrous de ressources", en: "Delete resource locks" },
+  { p: "Microsoft.Storage/storageAccounts/listKeys/action", fr: "Lister les clés d'accès d'un compte de stockage (accès complet aux données)", en: "List storage account access keys (full data access)" },
+  { p: "Microsoft.Compute/virtualMachines/runCommand/action", fr: "Exécuter des commandes dans les VM (Run Command)", en: "Run commands inside VMs (Run Command)" },
+  { p: "Microsoft.Compute/virtualMachines/extensions/write", fr: "Installer des extensions de VM (par exemple pour réinitialiser un mot de passe local)", en: "Install VM extensions (for example to reset a local password)" },
+  { p: "Microsoft.Compute/virtualMachines/loginAsAdmin/action", fr: "Se connecter en administrateur aux VM avec Entra ID", en: "Sign in to VMs as administrator with Entra ID", data: true },
+  { p: "Microsoft.KeyVault/vaults/secrets/getSecret/action", fr: "Lire la valeur des secrets Key Vault", en: "Read Key Vault secret values", data: true },
+  { p: "Microsoft.KeyVault/vaults/write", fr: "Modifier un coffre Key Vault, y compris ses stratégies d'accès", en: "Modify a Key Vault, including its access policies" },
+  { p: "Microsoft.Web/sites/config/list/action", fr: "Lire les paramètres et chaînes de connexion des App Services", en: "Read App Service settings and connection strings" },
+  { p: "Microsoft.Network/networkSecurityGroups/securityRules/write", fr: "Modifier les règles NSG (ouvrir un accès réseau)", en: "Modify NSG rules (open network access)" },
+];
+function sensitiveOf(off) {
+  if (off.type === "entra") {
+    const known = { ...(PRIV_ACTIONS || {}), ...ENTRA_EXTRA };
+    return off.actions.filter(a => a in known).map(a => ({
+      perm: a, ms: !!(PRIV_ACTIONS && a in PRIV_ACTIONS),
+      label: LANG === "fr" ? (PRIV_FR[a] || known[a]) : (PRIV_EN[a] || known[a]),
+    })).sort((x, y) => sensRank(x.perm) - sensRank(y.perm));
+  }
+  const allowed = (allow, deny, perm) => (allow || []).some(p => patMatch(p, perm)) && !(deny || []).some(p => patMatch(p, perm));
+  return AZ_SENSITIVE.filter(s => s.data ? allowed(off.dataActions, off.notDataActions, s.p) : allowed(off.actions, off.notActions, s.p))
+    .map(s => ({ perm: s.p, ms: false, label: s[LANG] }));
+}
+async function fillSensitive(card) {
+  const box = card.querySelector("[data-sens]");
+  if (!box) return;
+  const d = await loadData();
+  const off = d.byName[box.dataset.sens.toLowerCase()];
+  if (!off || (off.type === "entra" && !PRIV_ACTIONS)) return;
+  const list = sensitiveOf(off), MAX = 10;
+  const items = list.slice(0, MAX).map(x => `<li>${esc(x.label)}${x.ms ? ` <span class="tag risk4">${t("sens_ms")}</span>` : ""}<code>${esc(x.perm)}</code></li>`).join("");
+  box.innerHTML = `<h3>${t("sens_title")}</h3><p class="sens-note">${t(off.type === "entra" ? "sens_note_entra" : "sens_note_azure")}</p>` +
+    (list.length ? `<ul class="sens-list">${items}${list.length > MAX ? `<li>${esc(t("sens_more", list.length - MAX))}</li>` : ""}</ul>` : `<p class="sens-note">${t("sens_none")}</p>`);
+}
 const curatedByName = Object.fromEntries(ROLES.map(r => [r.type + ":" + r.name.toLowerCase(), r.id]));
 const rxCache = new Map();
 function patMatch(pattern, perm) {

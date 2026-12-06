@@ -79,6 +79,40 @@ def entra_roles():
     return sorted(roles, key=lambda x: x["name"].lower())
 
 
+PRIV_ACTIONS = ("https://graph.microsoft.com/beta/roleManagement/directory/resourceNamespaces/"
+                "microsoft.directory/resourceActions?$filter=isPrivileged%20eq%20true")
+
+
+def entra_privileged_actions(summary):
+    """Permissions Entra que Microsoft étiquette « privilégiées » (champ isPrivileged), avec leur description."""
+    token = az("account", "get-access-token", "--resource-type", "ms-graph")["accessToken"]
+    url, actions = PRIV_ACTIONS, {}
+    while url:
+        req = urllib.request.Request(url, headers={"Authorization": f"Bearer {token}"})
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            page = json.load(resp)
+        for a in page.get("value", []):
+            if a.get("isPrivileged") and a.get("name"):
+                actions[a["name"]] = (a.get("description") or "").strip()
+        url = page.get("@odata.nextLink")
+    if len(actions) < 20:
+        raise RuntimeError(f"seulement {len(actions)} permissions privilégiées reçues")
+    path = DATA / "entra-privileged-actions.json"
+    old = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    actions = dict(sorted(actions.items()))
+    if old.get("actions") == actions:
+        summary.append(f"- **permissions privilégiées Entra** : {len(actions)}, aucun changement")
+        return
+    path.write_text(json.dumps({
+        "generatedAt": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+        "source": "Microsoft Graph : roleManagement/directory/resourceNamespaces/microsoft.directory/resourceActions (isPrivileged)",
+        "count": len(actions),
+        "actions": actions,
+    }, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    added = sorted(set(actions) - set(old.get("actions", {})))
+    summary.append(f"- **permissions privilégiées Entra** : {len(actions)}, mises à jour" + (f" (ajoutées : {', '.join(added)})" if old and added else ""))
+
+
 def save(kind, roles, summary):
     path = DATA / f"{kind}-roles.json"
     old = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"roles": []}
@@ -113,6 +147,11 @@ def main():
             failed = True
             print(f"::error::Export {kind} impossible : {exc}")
             summary.append(f"- **{kind}** : échec ({exc})")
+    try:
+        entra_privileged_actions(summary)
+    except Exception as exc:  # non bloquant : on garde la liste précédente
+        print(f"::warning::Permissions privilégiées Entra : {exc}")
+        summary.append(f"- **permissions privilégiées Entra** : échec ({exc}), liste précédente conservée")
     text = "\n".join(summary)
     print(text)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
