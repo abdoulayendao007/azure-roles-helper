@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-05T21:17:26+00:00",
+ "generatedAt": "2026-12-06T23:46:39+00:00",
  "sources": {
   "azure": "https://learn.microsoft.com/azure/role-based-access-control/built-in-roles",
   "entra": "https://learn.microsoft.com/entra/identity/role-based-access-control/m365-workload-docs"
@@ -61,6 +61,7 @@
   "0f2ebee7-ffd4-4fc0-b3b7-664099fdad5d": "Containers",
   "0f37683f-2463-46b6-9ce7-9b788b988ba2": "Security",
   "0f641de8-0b88-4198-bdef-bd8b45ceba96": "Security",
+  "0f78a79f-9839-41b4-9e57-1367c03d3fb7": "Other",
   "0f99d363-226e-4dca-9920-b807cf8e1a5f": "Networking",
   "0fa44ee9-7a7d-466b-9bb2-2bf446b1204d": "Compute",
   "0fb8eba5-a2bb-4abe-b1c1-49dfad359bb0": "Containers",
@@ -613,6 +614,7 @@
   "9a0e5da3-6c70-4a35-b13a-715cd5a7919a": "Hybrid + multicloud",
   "9a2eb804-9386-45a4-a977-605001278085": "Other",
   "9a6bb34c-81a2-4692-b7e4-d892eb1f56b5": "DevOps",
+  "9b4783a4-a2b0-49de-abac-91fa7ad9820c": "Other",
   "9b7fa17d-e63e-47b0-bb0a-15c516ac86ec": "Databases",
   "9c1607d1-791d-4c68-885d-c7b7aaff7c8a": "Internet of Things",
   "9c77f8a7-b0b9-4462-844c-de6e66add8ba": "Containers",

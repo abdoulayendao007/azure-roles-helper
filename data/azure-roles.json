@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-11-29T14:41:07+00:00",
- "count": 995,
+ "generatedAt": "2026-12-06T23:46:37+00:00",
+ "count": 997,
  "roles": [
   {
    "id": "76c40f53-2c1e-4841-aeb5-e870be0528ba",
@@ -10301,6 +10301,7 @@
     "Microsoft.Resources/subscriptions/resourceGroups/read",
     "Microsoft.Web/connectorGateways/connections/*",
     "Microsoft.Web/connectorGateways/customConnectors/*",
+    "Microsoft.Web/connectorGateways/generateTools/action",
     "Microsoft.Web/connectorGateways/mcpserverconfigs/*",
     "Microsoft.Web/connectorGateways/read",
     "Microsoft.Web/connectorGateways/triggerconfigs/*"
@@ -14298,6 +14299,28 @@
    "dataActions": [
     "Microsoft.CognitiveServices/accounts/AIServices/endpoints/interact/action"
    ],
+   "notDataActions": []
+  },
+  {
+   "id": "9b4783a4-a2b0-49de-abac-91fa7ad9820c",
+   "name": "Foundry Local Contributor",
+   "description": "Manage Foundry Local control-plane resources.",
+   "actions": [
+    "Microsoft.FoundryLocal/*"
+   ],
+   "notActions": [],
+   "dataActions": [],
+   "notDataActions": []
+  },
+  {
+   "id": "0f78a79f-9839-41b4-9e57-1367c03d3fb7",
+   "name": "Foundry Local Reader",
+   "description": "Read Foundry Local control-plane resources.",
+   "actions": [
+    "Microsoft.FoundryLocal/*/read"
+   ],
+   "notActions": [],
+   "dataActions": [],
    "notDataActions": []
   },
   {
