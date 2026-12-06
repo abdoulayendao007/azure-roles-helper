@@ -96,11 +96,34 @@ for (const r of CANNOT_PROOF ? ROLES : []) {
   });
 }
 
+/* ---------- Traductions françaises des permissions privilégiées ----------
+   Signale une permission privilégiée sans traduction quand un rôle intégré l'utilise (elle s'afficherait en anglais). */
+const trIssues = [];
+const frm = html.match(/const PRIV_FR = (\{[\s\S]*?\n\});/);
+const am = html.match(/const AUTH_METHOD_FR = (\{[\s\S]*?\n\});/);
+const vm = html.match(/const AUTH_VERB_FR = (\{[^\n]*\});/);
+let priv = {};
+try { priv = read("entra-privileged-actions.json").actions || {}; } catch (e) {}
+if (frm && am && vm) {
+  const PRIV_FR = Function(`return (${frm[1]});`)(), AM = Function(`return (${am[1]});`)(), AV = Function(`return (${vm[1]});`)();
+  const translated = perm => {
+    if (PRIV_FR[perm]) return true;
+    const m = perm.match(/^microsoft\.directory\/users\/authenticationMethods\.([A-Za-z0-9]+)\/(.+)$/);
+    return !!(m && AV[m[2]] && AM[m[1]]);
+  };
+  const used = new Map();
+  entra.forEach(r => r.actions.forEach(a => { if (a in priv && !translated(a)) used.set(a, [...(used.get(a) || []), r.name]); }));
+  used.forEach((roles, a) => trIssues.push(`${a} (${roles.slice(0, 3).join(", ")}${roles.length > 3 ? "…" : ""}) : traduction française à ajouter dans PRIV_FR`));
+}
+
 const lines = ["## Fiches du guide : « ne peut pas »"];
 if (proofIssues.length) proofIssues.forEach(i => { console.log(`::warning::${i}`); lines.push(`- ${i}`); });
 else lines.push(`- Toutes les phrases vérifiables sont confirmées par les permissions officielles`);
 lines.push(`- À relire à la main (non vérifiables par les permissions) : ${docClaims.length}`);
 docClaims.forEach(d => lines.push(`  - ${d}`));
+lines.push("", "## Traductions des permissions privilégiées");
+if (trIssues.length) trIssues.forEach(i => { console.log(`::warning::${i}`); lines.push(`- ${i}`); });
+else lines.push("- Toutes les permissions privilégiées utilisées par les rôles intégrés sont traduites");
 lines.push("", "## Niveaux de risque du guide");
 if (issues.length) {
   issues.forEach(i => { console.log(`::warning::${i}`); lines.push(`- ${i}`); });

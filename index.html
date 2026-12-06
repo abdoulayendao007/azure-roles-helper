@@ -1830,7 +1830,33 @@ const PRIV_FR = {
   "microsoft.directory/agentUsers/lifeCycleInfo/read": "Lire les informations de cycle de vie des utilisateurs agents",
   "microsoft.directory/agentUsers/lifeCycleInfo/update": "Modifier les informations de cycle de vie des utilisateurs agents",
   "microsoft.directory/agentUsers/userPrincipalName/update": "Modifier l'UPN des utilisateurs agents",
+  "microsoft.directory/applications.myOrganization/allProperties/update": "Modifier toutes les propriétés, y compris privilégiées, des applications monolocataires",
+  "microsoft.directory/applications.myOrganization/credentials/update": "Modifier les secrets et certificats des applications monolocataires",
+  "microsoft.directory/applications/allProperties/update": "Modifier toutes les propriétés, y compris privilégiées, de tous les types d'applications",
+  "microsoft.directory/authorizationPolicy/guestUserSettings/update": "Modifier les paramètres des utilisateurs invités dans la stratégie d'autorisation",
+  "microsoft.directory/groups/allProperties/update": "Modifier toutes les propriétés, y compris privilégiées, des groupes de sécurité et Microsoft 365 (hors groupes attribuables à des rôles)",
+  "microsoft.directory/oAuth2PermissionGrants/delete": "Supprimer des consentements OAuth 2.0",
+  "microsoft.directory/onPasswordUpdateCustomAuthenticationExtension/allProperties/allTasks": "Gérer les extensions d'authentification déclenchées au changement de mot de passe",
+  "microsoft.directory/servicePrincipals/allProperties/update": "Modifier toutes les propriétés, y compris privilégiées, des principaux de service",
+  "microsoft.directory/servicePrincipals/synchronization.customSecurityAttributes/schema/read": "Lire les attributs de sécurité personnalisés du schéma de synchronisation",
+  "microsoft.directory/servicePrincipals/synchronization.customSecurityAttributes/schema/update": "Modifier le mappage des attributs de sécurité personnalisés du schéma de synchronisation",
+  "microsoft.directory/tenantGovernance/requests/allProperties/update": "Modifier le statut des demandes de gouvernance du tenant",
+  "microsoft.directory/users/identities/update": "Modifier les propriétés d'identité des utilisateurs",
 };
+/* Permissions par méthode d'authentification (users/authenticationMethods.<méthode>/<verbe>) : traduites par famille.
+   Une future méthode s'affiche avec son nom technique tant qu'elle n'est pas dans AUTH_METHOD_FR. */
+const AUTH_METHOD_FR = {
+  email: "e-mail", fido2: "FIDO2 (clé de sécurité)", microsoftAuthenticator: "Microsoft Authenticator", password: "mot de passe",
+  passwordlessMicrosoftAuthenticator: "Microsoft Authenticator sans mot de passe", securityQuestion: "questions de sécurité",
+  sms: "SMS", softwareOath: "jeton OATH logiciel", temporaryAccessPass: "Temporary Access Pass", voice: "appel vocal",
+};
+const AUTH_VERB_FR = { "create": "Ajouter la méthode {m} aux utilisateurs", "delete": "Supprimer la méthode {m} des utilisateurs", "basic/update": "Modifier la méthode {m} des utilisateurs", "standard/read": "Lire la méthode {m} des utilisateurs" };
+function privFr(perm) {
+  if (PRIV_FR[perm]) return PRIV_FR[perm];
+  const m = perm.match(/^microsoft\.directory\/users\/authenticationMethods\.([A-Za-z0-9]+)\/(.+)$/);
+  if (m && AUTH_VERB_FR[m[2]]) return AUTH_VERB_FR[m[2]].replace("{m}", AUTH_METHOD_FR[m[1]] || m[1]);
+  return null;
+}
 /* Libellé anglais remplacé quand la description Microsoft induirait en erreur hors contexte */
 const PRIV_EN = {
   "microsoft.directory/users/password/update": "Reset passwords, within the limits Microsoft sets for this role",
@@ -1857,7 +1883,7 @@ function sensitiveOf(off) {
     const known = { ...(PRIV_ACTIONS || {}), ...ENTRA_EXTRA };
     return off.actions.filter(a => a in known).map(a => ({
       perm: a, ms: !!(PRIV_ACTIONS && a in PRIV_ACTIONS),
-      label: LANG === "fr" ? (PRIV_FR[a] || known[a]) : (PRIV_EN[a] || known[a]),
+      label: LANG === "fr" ? (privFr(a) || known[a]) : (PRIV_EN[a] || known[a]),
     })).sort((x, y) => sensRank(x.perm) - sensRank(y.perm));
   }
   const allowed = (allow, deny, perm) => (allow || []).some(p => patMatch(p, perm)) && !(deny || []).some(p => patMatch(p, perm));
