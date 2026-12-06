@@ -215,7 +215,7 @@
     .reco .pass { margin-bottom: 0; }
     .reco .cols { grid-template-columns: 1fr; gap: 0; }
     .reco .cols h3:first-child { margin-top: 0; }
-    .reco .cols > div + div h3 { margin-top: 24px; }
+    .reco .cols > div + div h3:first-child { margin-top: 24px; }
   }
   #detail-overlay .card { max-width: 1100px; }
 
@@ -588,9 +588,9 @@ const ROLES = [
     cannot: ["Gérer les ressources supervisées"],
     tips: "Pour l'équipe qui met en place les alertes." },
   { id: "backup-contributor", name: "Backup Contributor", fr: "Contributeur de sauvegarde", type: "azure", cat: "Sauvegarde", risk: 2, scope: "rg",
-    desc: "Gère le service de sauvegarde, sans pouvoir créer de coffres ni donner d'accès.",
-    can: ["Configurer et gérer la sauvegarde", "Lancer sauvegardes et restaurations", "Arrêter la protection et supprimer des données de sauvegarde"],
-    cannot: ["Créer des coffres Recovery Services", "Attribuer des rôles"],
+    desc: "Gère le service de sauvegarde, sans pouvoir supprimer de coffres ni donner d'accès.",
+    can: ["Créer et configurer des coffres Recovery Services", "Configurer et gérer la sauvegarde", "Lancer sauvegardes et restaurations", "Arrêter la protection et supprimer des données de sauvegarde"],
+    cannot: ["Supprimer des coffres Recovery Services", "Attribuer des rôles"],
     tips: "Peut supprimer des sauvegardes : activer la suppression réversible et l'immuabilité sur le coffre." },
   { id: "backup-operator", name: "Backup Operator", fr: "Opérateur de sauvegarde", type: "azure", cat: "Sauvegarde", risk: 2, scope: "rg",
     desc: "Gère la sauvegarde sauf la suppression des sauvegardes, la création de coffres et l'attribution d'accès.",
@@ -731,6 +731,62 @@ const ROLES = [
     tips: "Pour le support qui doit diagnostiquer un problème de connexion." }
 ];
 
+/* Preuve de chaque « ne peut pas » du guide, dans le même ordre que le tableau cannot.
+   Une liste de permissions : le rôle ne doit en accorder aucune (préfixe data: pour une DataAction).
+   "readonly" : le rôle ne doit accorder que des lectures. "doc" : non vérifiable par les permissions (documentation Microsoft).
+   Vérifié chaque semaine par scripts/check_risks.js à partir des permissions officielles. */
+const ROLE_W = ["Microsoft.Compute/virtualMachines/write", "Microsoft.Storage/storageAccounts/write", "Microsoft.Resources/subscriptions/resourceGroups/write"];
+const RA_W = ["Microsoft.Authorization/roleAssignments/write"];
+const E_RA = ["microsoft.directory/roleAssignments/allProperties/allTasks"];
+const CANNOT_PROOF = {
+  "owner": ["doc", ["data:Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read", "data:Microsoft.KeyVault/vaults/secrets/getSecret/action"]],
+  "contributor": [RA_W, ["Microsoft.Authorization/policyAssignments/write"], ["Microsoft.Authorization/locks/write", "Microsoft.Authorization/locks/delete"]],
+  "reader": ["readonly", ["data:Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read", "data:Microsoft.KeyVault/vaults/secrets/getSecret/action"], ["Microsoft.Storage/storageAccounts/listKeys/action"]],
+  "user-access-administrator": [ROLE_W],
+  "rbac-admin": [["Microsoft.Authorization/policyAssignments/write"], ROLE_W],
+  "vm-contributor": [["data:Microsoft.Compute/virtualMachines/login/action"], ["Microsoft.Network/virtualNetworks/write", "Microsoft.Storage/storageAccounts/write"]],
+  "vm-admin-login": [["Microsoft.Compute/virtualMachines/start/action", "Microsoft.Compute/virtualMachines/write", "Microsoft.Compute/virtualMachines/deallocate/action"]],
+  "vm-user-login": [["data:Microsoft.Compute/virtualMachines/loginAsAdmin/action"], ["Microsoft.Compute/virtualMachines/start/action", "Microsoft.Compute/virtualMachines/write"]],
+  "network-contributor": [RA_W, ["Microsoft.Compute/virtualMachines/write", "Microsoft.Storage/storageAccounts/write"]],
+  "storage-account-contributor": [RA_W],
+  "blob-data-owner": [["Microsoft.Storage/storageAccounts/write"]],
+  "blob-data-contributor": [["data:Microsoft.Storage/storageAccounts/blobServices/containers/blobs/modifyPermissions/action"], ["Microsoft.Storage/storageAccounts/write"]],
+  "blob-data-reader": [["data:Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write", "data:Microsoft.Storage/storageAccounts/blobServices/containers/blobs/delete"], ["Microsoft.Storage/storageAccounts/write"]],
+  "kv-administrator": [["Microsoft.KeyVault/vaults/write"], RA_W],
+  "kv-secrets-officer": [["data:Microsoft.KeyVault/vaults/keys/create/action", "data:Microsoft.KeyVault/vaults/certificates/create/action"], ["Microsoft.Authorization/roleAssignments/write", "Microsoft.KeyVault/vaults/accessPolicies/write"]],
+  "kv-secrets-user": [["data:Microsoft.KeyVault/vaults/secrets/setSecret/action", "data:Microsoft.KeyVault/vaults/secrets/delete"], ["data:Microsoft.KeyVault/vaults/keys/read", "data:Microsoft.KeyVault/vaults/certificates/read"]],
+  "monitoring-reader": [["Microsoft.Insights/metricAlerts/write", "Microsoft.Insights/diagnosticSettings/write"]],
+  "monitoring-contributor": [["Microsoft.Compute/virtualMachines/write", "Microsoft.Storage/storageAccounts/write"]],
+  "backup-contributor": [["Microsoft.RecoveryServices/Vaults/delete"], RA_W],
+  "backup-operator": [["Microsoft.RecoveryServices/Vaults/backupFabrics/protectionContainers/protectedItems/delete"], ["Microsoft.RecoveryServices/Vaults/write"], RA_W],
+  "cost-management-reader": [["Microsoft.Consumption/budgets/write", "Microsoft.CostManagement/budgets/write"], ["Microsoft.Compute/virtualMachines/read", "Microsoft.Storage/storageAccounts/read"]],
+  "resource-policy-contributor": [["Microsoft.Compute/virtualMachines/write", "Microsoft.Storage/storageAccounts/write"]],
+  "tag-contributor": [["Microsoft.Compute/virtualMachines/write", "Microsoft.Storage/storageAccounts/write"]],
+  "acrpull": [["Microsoft.ContainerRegistry/registries/push/write", "Microsoft.ContainerRegistry/registries/artifacts/delete"]],
+  "avd-user": [["Microsoft.DesktopVirtualization/hostPools/write", "Microsoft.DesktopVirtualization/applicationGroups/write"]],
+  "security-admin-azure": [["Microsoft.Compute/virtualMachines/write", "Microsoft.Storage/storageAccounts/write"], RA_W],
+  "global-admin": ["doc"],
+  "global-reader": ["readonly", "doc"],
+  "privileged-role-admin": [["microsoft.directory/users/create", "microsoft.directory/users/delete", "microsoft.directory/users/password/update"]],
+  "user-admin": ["doc", E_RA],
+  "helpdesk-admin": [["microsoft.directory/users/create", "microsoft.directory/users/delete"], "doc"],
+  "password-admin": [["microsoft.directory/users/invalidateAllRefreshTokens"], ["microsoft.directory/users/authenticationMethods/create", "microsoft.directory/users/authenticationMethods/delete"], ["microsoft.directory/users/create"]],
+  "auth-admin": ["doc", "doc"],
+  "privileged-auth-admin": [E_RA],
+  "groups-admin": [["microsoft.directory/users/create", "microsoft.directory/users/delete"], ["microsoft.directory/groupsAssignableToRoles/create", "microsoft.directory/groupsAssignableToRoles/allProperties/update"]],
+  "license-admin": [["microsoft.commerce.billing/allEntities/allProperties/allTasks"], ["microsoft.directory/users/create"]],
+  "exchange-admin": [["microsoft.office365.sharePoint/allEntities/allTasks", "microsoft.teams/allEntities/allProperties/allTasks", "microsoft.intune/allEntities/allTasks"]],
+  "sharepoint-admin": [["microsoft.office365.exchange/allEntities/basic/allTasks", "microsoft.teams/allEntities/allProperties/allTasks", "microsoft.intune/allEntities/allTasks"]],
+  "teams-admin": [["microsoft.office365.exchange/allEntities/basic/allTasks", "microsoft.office365.sharePoint/allEntities/allTasks", "microsoft.intune/allEntities/allTasks"]],
+  "intune-admin": [["microsoft.directory/conditionalAccessPolicies/create"]],
+  "security-admin-entra": [E_RA],
+  "security-reader-entra": ["readonly"],
+  "ca-admin": [["microsoft.directory/users/create", "microsoft.directory/users/password/update", "microsoft.directory/users/authenticationMethods/create"]],
+  "cloud-app-admin": [["microsoft.directory/connectorGroups/create", "microsoft.directory/connectors/create"]],
+  "billing-admin": [["microsoft.directory/users/assignLicense", "microsoft.directory/groups/assignLicense"]],
+  "reports-reader": ["readonly"],
+};
+
 const NEEDS = [
   // Azure
   { d: "azure", label: "Consulter les ressources sans rien modifier", role: "reader", alts: [] },
@@ -851,9 +907,9 @@ const ROLE_EN = {
     can: ["Create and modify alert rules and action groups", "Configure diagnostic settings", "Manage monitoring workbooks and dashboards"],
     cannot: ["Manage the monitored resources"],
     tips: "For the team that sets up alerting." },
-  "backup-contributor": { desc: "Manages the backup service, without creating vaults or granting access.",
-    can: ["Configure and manage backup", "Run backups and restores", "Stop protection and delete backup data"],
-    cannot: ["Create Recovery Services vaults", "Assign roles"],
+  "backup-contributor": { desc: "Manages the backup service, without deleting vaults or granting access.",
+    can: ["Create and configure Recovery Services vaults", "Configure and manage backup", "Run backups and restores", "Stop protection and delete backup data"],
+    cannot: ["Delete Recovery Services vaults", "Assign roles"],
     tips: "Can delete backups: enable soft delete and immutability on the vault." },
   "backup-operator": { desc: "Manages backup except deleting backups, creating vaults and granting access.",
     can: ["Run backups and restores", "Manage protected items"],
