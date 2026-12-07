@@ -10,10 +10,11 @@ Quel rôle donner, sans donner trop ? Un assistant de moindre privilège pour Az
 
 - Un assistant qui part du besoin (« réinitialiser un mot de passe », « lire des clés BitLocker »…) et propose le rôle le plus restreint qui suffit, avec la source Microsoft
 - Les 46 rôles les plus courants expliqués simplement : ce qu'ils permettent, ce qu'ils ne permettent pas, le niveau de risque
-- Tous les rôles intégrés Azure RBAC et Entra ID, avec une recherche « quels rôles accordent cette permission ? »
+- Tous les rôles intégrés Azure RBAC et Entra ID, filtrables par service, avec une recherche « quels rôles accordent cette permission ? »
+- Sur chaque fiche, les permissions sensibles du rôle, calculées à partir de ses permissions officielles
 - Une comparaison de rôles côte à côte, et les étapes dans le portail ou la commande prête à copier
 
-Les rôles sont mis à jour chaque semaine à partir des données officielles de Microsoft.
+Les rôles sont mis à jour chaque semaine à partir des données officielles de Microsoft, et les fiches commentées sont vérifiées automatiquement contre ces données.
 
 ## Avertissement
 
