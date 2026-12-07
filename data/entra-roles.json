@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-23T22:04:45+00:00",
+ "generatedAt": "2026-12-07T23:48:16+00:00",
  "count": 150,
  "roles": [
   {
@@ -3031,10 +3031,7 @@
    "description": "Manage Tenant Governance, service principals, application role assignments, and permission grants through the approved Tenant Governance application.",
    "isPrivileged": true,
    "actions": [
-    "microsoft.directory/crossTenantAccessPolicy/basic/update",
     "microsoft.directory/crossTenantAccessPolicy/default/standard/read",
-    "microsoft.directory/crossTenantAccessPolicy/partners/create",
-    "microsoft.directory/crossTenantAccessPolicy/partners/delete",
     "microsoft.directory/crossTenantAccessPolicy/partners/standard/read",
     "microsoft.directory/crossTenantAccessPolicy/standard/read",
     "microsoft.directory/signInReports/allProperties/read",
