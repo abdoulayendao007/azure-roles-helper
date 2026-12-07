@@ -1372,6 +1372,7 @@ function wireCmd(container, r, uid) {
   const f = () => renderCmd(container, r, uid);
   container.querySelectorAll("[data-k]").forEach(el => el.addEventListener("input", f));
   f();
+  fillSensitive(container);
 }
 
 /* ---------- Fiche détaillée ---------- */
@@ -1404,7 +1405,6 @@ function openDetail(id) {
   const card = $("#detail-card");
   card.innerHTML = `<button class="btn ghost back" id="close-detail">${t("close")}</button>` + roleHtml(r, uid);
   wireCmd(card, r, uid);
-  fillSensitive(card);
   $("#detail-overlay").classList.add("open");
   $("#close-detail").onclick = closeDetail;
 }
@@ -1660,7 +1660,6 @@ async function openRoleByName(type, name) {
   const uid = ++uidSeq, card = $("#detail-card");
   card.innerHTML = `<button class="btn ghost back" id="close-detail">${t("close")}</button>` + officialHtml(r, uid);
   wireCmd(card, { type: r.type, name: r.name, scope: "rg", isPrivileged: r.isPrivileged }, uid);
-  fillSensitive(card);
   $("#detail-overlay").classList.add("open");
   $("#close-detail").onclick = closeDetail;
 }
