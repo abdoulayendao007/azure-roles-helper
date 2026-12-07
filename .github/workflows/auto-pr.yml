@@ -1,0 +1,58 @@
+name: PR automatique dev vers main
+
+# À chaque push sur dev, ouvre (ou met à jour) la pull request dev → main.
+# La PR est créée par github-actions[bot] : il ne reste qu'à tester sur /dev/ puis fusionner.
+# Prérequis : Settings > Actions > General > « Allow GitHub Actions to create and approve pull requests ».
+
+on:
+  push:
+    branches: [dev]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: auto-pr
+  cancel-in-progress: false
+
+jobs:
+  pr:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Ouvrir ou mettre à jour la PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git fetch -q origin main
+          COUNT=$(git rev-list --count --no-merges origin/main..HEAD)
+          if [ "$COUNT" -eq 0 ]; then
+            echo "dev ne contient rien de nouveau par rapport à main."
+            exit 0
+          fi
+
+          if [ "$COUNT" -eq 1 ]; then
+            TITLE=$(git log -1 --no-merges --format=%s origin/main..HEAD)
+          else
+            TITLE="Mises à jour du site ($COUNT changements)"
+          fi
+          {
+            echo "Changements de dev à fusionner dans main :"
+            echo
+            git log --reverse --no-merges --format='- %s' origin/main..HEAD
+            echo
+            echo "Aperçu : https://roles.ndaotech.com/dev/"
+          } > body.md
+
+          PR=$(gh pr list --base main --head dev --state open --json number --jq '.[0].number // empty')
+          if [ -z "$PR" ]; then
+            gh pr create --base main --head dev --title "$TITLE" --body-file body.md
+          else
+            gh pr edit "$PR" --title "$TITLE" --body-file body.md
+            echo "PR n° $PR mise à jour."
+          fi
