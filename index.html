@@ -295,7 +295,7 @@
 
   @media (prefers-reduced-motion: reduce) { .pass { animation: none; } }
   @media (max-width: 600px) { .wrap { padding: 0 16px; } header { padding-top: 28px; }
-    nav { gap: 20px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -16px; padding-right: 16px; } nav button { white-space: nowrap; } .pass-body { padding: 16px 18px; } }
+    nav { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; } nav button { white-space: nowrap; text-align: left; padding: 10px 0; } .pass-body { padding: 16px 18px; } }
   @media print { header nav, .lang, .back, .ctabs, .copy, footer { display: none; } body { background: #fff; } }
 </style>
 </head>
