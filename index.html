@@ -9,6 +9,16 @@
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="img/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<script>
+  /* Statistiques de visite anonymes et sans cookies (GoatCounter), seulement sur le site principal, pas sur /dev/ */
+  if (location.hostname === "roles.ndaotech.com" && !location.pathname.startsWith("/dev/")) {
+    var gc = document.createElement("script");
+    gc.async = true;
+    gc.src = "https://gc.zgo.at/count.js";
+    gc.dataset.goatcounter = "https://ndaotech-roles.goatcounter.com/count";
+    document.head.appendChild(gc);
+  }
+</script>
 <link rel="preload" href="fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
 <style>
   /* Polices hébergées avec la page (licence SIL OFL, voir fonts/) : aucune requête vers un service tiers */
