@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-07T23:48:15+00:00",
- "count": 995,
+ "generatedAt": "2026-12-15T07:38:04+00:00",
+ "count": 1001,
  "roles": [
   {
    "id": "76c40f53-2c1e-4841-aeb5-e870be0528ba",
@@ -3488,6 +3488,7 @@
    "actions": [
     "microsoft.deviceregistry/assetendpointprofiles/*",
     "microsoft.deviceregistry/assets/*",
+    "Microsoft.DeviceRegistry/locations/asyncOperationStatuses/read",
     "microsoft.deviceregistry/namespaces/assets/*",
     "microsoft.deviceregistry/namespaces/certificateAuthorities/certificatePolicies/read",
     "microsoft.deviceregistry/namespaces/certificateAuthorities/read",
@@ -9058,6 +9059,8 @@
    "actions": [],
    "notActions": [],
    "dataActions": [
+    "Microsoft.CloudDevicePlatform/sandboxPartners/artifacts/read",
+    "Microsoft.CloudDevicePlatform/sandboxPartners/artifacts/write",
     "Microsoft.CloudDevicePlatform/sandboxPartners/images/read",
     "Microsoft.CloudDevicePlatform/sandboxPartners/images/write",
     "Microsoft.CloudDevicePlatform/sandboxPartners/policies/read",
@@ -9066,8 +9069,12 @@
     "Microsoft.CloudDevicePlatform/sandboxPartners/pools/write",
     "Microsoft.CloudDevicePlatform/sandboxPartners/sandboxes/read",
     "Microsoft.CloudDevicePlatform/sandboxPartners/sandboxes/write",
+    "Microsoft.CloudDevicePlatform/sandboxPartners/sessions/read",
+    "Microsoft.CloudDevicePlatform/sandboxPartners/sessions/write",
     "Microsoft.CloudDevicePlatform/sandboxPartners/volumes/read",
-    "Microsoft.CloudDevicePlatform/sandboxPartners/volumes/write"
+    "Microsoft.CloudDevicePlatform/sandboxPartners/volumes/write",
+    "Microsoft.CloudDevicePlatform/sandboxPartners/workspaces/read",
+    "Microsoft.CloudDevicePlatform/sandboxPartners/workspaces/write"
    ],
    "notDataActions": []
   },
@@ -10301,6 +10308,7 @@
     "Microsoft.Resources/subscriptions/resourceGroups/read",
     "Microsoft.Web/connectorGateways/connections/*",
     "Microsoft.Web/connectorGateways/customConnectors/*",
+    "Microsoft.Web/connectorGateways/generateTools/action",
     "Microsoft.Web/connectorGateways/mcpserverconfigs/*",
     "Microsoft.Web/connectorGateways/read",
     "Microsoft.Web/connectorGateways/triggerconfigs/*"
@@ -10359,6 +10367,25 @@
     "Microsoft.App/artifactApps/exec/action",
     "Microsoft.App/artifactApps/logstream/action"
    ],
+   "notDataActions": []
+  },
+  {
+   "id": "6236a244-6661-41a1-bd9b-411633affa66",
+   "name": "Container Apps Artifact Contributor",
+   "description": "Grants permission to create, update, and delete Container Apps Artifacts, but does not grant access to pull the contents of the Artifact.",
+   "actions": [
+    "Microsoft.App/artifacts/delete",
+    "Microsoft.App/artifacts/read",
+    "Microsoft.App/artifacts/versions/cancel/action",
+    "Microsoft.App/artifacts/versions/disable/action",
+    "Microsoft.App/artifacts/versions/enable/action",
+    "Microsoft.App/artifacts/versions/operationStatus/read",
+    "Microsoft.App/artifacts/versions/read",
+    "Microsoft.App/artifacts/write",
+    "Microsoft.Resources/deployments/*"
+   ],
+   "notActions": [],
+   "dataActions": [],
    "notDataActions": []
   },
   {
@@ -14298,6 +14325,28 @@
    "dataActions": [
     "Microsoft.CognitiveServices/accounts/AIServices/endpoints/interact/action"
    ],
+   "notDataActions": []
+  },
+  {
+   "id": "9b4783a4-a2b0-49de-abac-91fa7ad9820c",
+   "name": "Foundry Local Contributor",
+   "description": "Manage Foundry Local control-plane resources.",
+   "actions": [
+    "Microsoft.FoundryLocal/*"
+   ],
+   "notActions": [],
+   "dataActions": [],
+   "notDataActions": []
+  },
+  {
+   "id": "0f78a79f-9839-41b4-9e57-1367c03d3fb7",
+   "name": "Foundry Local Reader",
+   "description": "Read Foundry Local control-plane resources.",
+   "actions": [
+    "Microsoft.FoundryLocal/*/read"
+   ],
+   "notActions": [],
+   "dataActions": [],
    "notDataActions": []
   },
   {
@@ -19060,6 +19109,33 @@
    "notDataActions": []
   },
   {
+   "id": "30b3bcf2-670a-4bdc-8669-7e0ae0c0dfda",
+   "name": "Quantum Workspace Owner",
+   "description": "Create, read, and modify Workspace and job data. Make Workspace Data Contributor role assignments.",
+   "actions": [
+    "Microsoft.Authorization/*/read",
+    "Microsoft.Authorization/roleAssignments/delete",
+    "Microsoft.Authorization/roleAssignments/write",
+    "Microsoft.Insights/alertRules/*",
+    "Microsoft.Management/managementGroups/read",
+    "Microsoft.Quantum/locations/*",
+    "Microsoft.Quantum/suiteOffers/*",
+    "Microsoft.Quantum/Workspaces/*",
+    "Microsoft.ResourceHealth/availabilityStatuses/read",
+    "Microsoft.Resources/deployments/*",
+    "Microsoft.Resources/subscriptions/read",
+    "Microsoft.Resources/subscriptions/resourceGroups/read",
+    "Microsoft.Resources/subscriptions/resourceGroups/write",
+    "Microsoft.Support/*"
+   ],
+   "notActions": [],
+   "dataActions": [
+    "Microsoft.Quantum/suiteOffers/*",
+    "Microsoft.Quantum/Workspaces/*"
+   ],
+   "notDataActions": []
+  },
+  {
    "id": "0e5f05e5-9ab9-446b-b98d-1e2157c94125",
    "name": "Quota Request Operator",
    "description": "Read and create quota requests, get quota request status, and create support tickets.",
@@ -19677,6 +19753,59 @@
    "dataActions": [
     "Microsoft.InferenceService/inferenceAccounts/invoke/semanticReranker/action"
    ],
+   "notDataActions": []
+  },
+  {
+   "id": "24a4f4fe-2e18-4dbe-a77a-c0392e0cf51d",
+   "name": "Service Catalog Contributor Role",
+   "description": "Service Catalog Contributor Role to create, update, delete, and read Microsoft.Mission service catalogs and read catalog services. Does not grant access to Template Specs or other resources in the catalog managed resource group; use native Azure roles (for example, Template Spec Contributor).",
+   "actions": [
+    "Microsoft.Authorization/*/read",
+    "Microsoft.Features/features/read",
+    "Microsoft.Features/providers/features/read",
+    "Microsoft.Insights/alertRules/read",
+    "Microsoft.Mission/catalogServices/read",
+    "Microsoft.Mission/Locations/OperationStatuses/read",
+    "Microsoft.Mission/Locations/OperationStatuses/write",
+    "Microsoft.Mission/Operations/read",
+    "Microsoft.Mission/register/action",
+    "Microsoft.Mission/serviceCatalogs/delete",
+    "Microsoft.Mission/serviceCatalogs/read",
+    "Microsoft.Mission/serviceCatalogs/write",
+    "Microsoft.ResourceHealth/availabilityStatuses/read",
+    "Microsoft.Resources/deployments/read",
+    "Microsoft.Resources/deployments/write",
+    "Microsoft.Resources/subscriptions/operationresults/read",
+    "Microsoft.Resources/subscriptions/read",
+    "Microsoft.Resources/subscriptions/resourcegroups/deployments/read",
+    "Microsoft.Resources/subscriptions/resourceGroups/read"
+   ],
+   "notActions": [],
+   "dataActions": [],
+   "notDataActions": []
+  },
+  {
+   "id": "f50b7c3a-e374-4ba0-8a4b-5fb13a86bd35",
+   "name": "Service Catalog Reader Role",
+   "description": "Service Catalog Reader Role to read Microsoft.Mission service catalogs and catalog services. Does not grant access to Template Specs or other resources in the catalog managed resource group; use native Azure roles (for example, Template Spec Reader).",
+   "actions": [
+    "Microsoft.Authorization/*/read",
+    "Microsoft.Features/features/read",
+    "Microsoft.Features/providers/features/read",
+    "Microsoft.Insights/alertRules/read",
+    "Microsoft.Mission/catalogServices/read",
+    "Microsoft.Mission/Locations/OperationStatuses/read",
+    "Microsoft.Mission/Operations/read",
+    "Microsoft.Mission/serviceCatalogs/read",
+    "Microsoft.ResourceHealth/availabilityStatuses/read",
+    "Microsoft.Resources/deployments/read",
+    "Microsoft.Resources/subscriptions/operationresults/read",
+    "Microsoft.Resources/subscriptions/read",
+    "Microsoft.Resources/subscriptions/resourcegroups/deployments/read",
+    "Microsoft.Resources/subscriptions/resourceGroups/read"
+   ],
+   "notActions": [],
+   "dataActions": [],
    "notDataActions": []
   },
   {
@@ -20608,6 +20737,7 @@
    "description": "Manage Agent Session resources without granting access to unrelated Microsoft.App resources.",
    "actions": [
     "Microsoft.App/agentSessions/delete",
+    "Microsoft.App/agentSessions/deprovision/action",
     "Microsoft.App/agentSessions/provision/action",
     "Microsoft.App/agentSessions/read",
     "Microsoft.App/agentSessions/write"
@@ -20834,7 +20964,8 @@
     "Microsoft.Storage/storageAccounts/storageTaskAssignments/delete",
     "Microsoft.Storage/storageAccounts/storageTaskAssignments/read",
     "Microsoft.Storage/storageAccounts/storageTaskAssignments/reports/read",
-    "Microsoft.Storage/storageAccounts/storageTaskAssignments/write"
+    "Microsoft.Storage/storageAccounts/storageTaskAssignments/write",
+    "Microsoft.StorageActions/storageTasks/read"
    ],
    "notActions": [],
    "dataActions": [],
