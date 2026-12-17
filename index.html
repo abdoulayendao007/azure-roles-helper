@@ -308,6 +308,18 @@
     nav { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; } nav button { white-space: nowrap; text-align: left; padding: 10px 0; } .pass-body { padding: 16px 18px; } }
   @media print { header nav, .lang, .back, .ctabs, .copy, footer { display: none; } body { background: #fff; } }
   .cmp-scroll { overflow-x: auto; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .picker { position: relative; }
+  .pick-btn { width: 100%; text-align: left; padding: 9px 32px 9px 11px; border: 1px solid var(--line-strong); border-radius: 4px; background: var(--sheet); color: var(--ink); font: inherit; font-size: .95rem; cursor: pointer; position: relative; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pick-btn::after { content: "▾"; position: absolute; right: 11px; top: 50%; transform: translateY(-50%); color: var(--muted); }
+  .pick-panel { position: absolute; z-index: 30; left: 0; top: calc(100% + 4px); width: max(100%, 300px); max-width: calc(100vw - 32px); background: var(--sheet); border: 1px solid var(--line-strong); border-radius: 4px; box-shadow: 0 10px 28px rgba(0,0,0,.14); padding: 8px; }
+  .pick-panel input { margin-bottom: 6px; }
+  .pick-list { max-height: 320px; overflow: auto; list-style: none; margin: 0; padding: 0; }
+  .pick-list .grp { font-size: .76rem; color: var(--muted); padding: 10px 8px 3px; }
+  .pick-list li[role=option] { padding: 7px 8px; border-radius: 3px; cursor: pointer; }
+  .pick-list li[role=option].hi { background: var(--line); }
+  .pick-list .fr { display: block; font-size: .8rem; color: var(--muted); }
+  .pick-empty { padding: 8px; color: var(--muted); }
 </style>
 </head>
 <body>
@@ -1116,7 +1128,7 @@ const I18N = {
     cmp_q1: "Propriétaire / Contributeur / Administrateur de l'accès utilisateur", cmp_q2: "Réinitialisation de mots de passe et MFA",
     cmp_q3: "Stockage : plan de contrôle vs données", cmp_q4: "Administrateur général vs Propriétaire", cmp_q5: "Rôles d'applications Entra", cmp_q6: "Key Vault : lire un secret, utiliser une clé, lire les métadonnées",
     cmp_grp_guide: "Rôles commentés", cmp_grp_all: "Tous les rôles intégrés", cmp_row_sens: "Permissions sensibles", cmp_row_priv: "Étiquette Microsoft",
-    cmp_not_rated: "Non évalué (rôle non commenté)", cmp_na: "Non commenté : voir les permissions sensibles et la fiche officielle", cmp_open: "Ouvrir la fiche", cmp_row_card: "Fiche",
+    cmp_not_rated: "Non évalué (rôle non commenté)", cmp_na: "Non commenté : voir les permissions sensibles et la fiche officielle", cmp_open: "Ouvrir la fiche", cmp_row_card: "Fiche", cmp_search: "Rechercher un rôle (nom anglais ou français)", cmp_no_match: "Aucun rôle ne correspond.", cmp_more: n => `${n} autres résultats : précise ta recherche`,
     cmp_none: "(aucun)", cmp_pick: "Choisis au moins un rôle.",
     row_role: "Rôle", row_type: "Type", row_risk: "Risque", row_desc: "Description", row_can: "Permet", row_cannot: "Ne permet pas", row_scope: "Portée", row_tip: "Conseil",
     scope_tenant_or_au: "Tenant ou unité administrative", scope_tenant: "Tenant",
@@ -1188,7 +1200,7 @@ const I18N = {
     cmp_q1: "Owner / Contributor / User Access Administrator", cmp_q2: "Password reset and MFA",
     cmp_q3: "Storage: control plane vs data", cmp_q4: "Global Administrator vs Owner", cmp_q5: "Entra application roles", cmp_q6: "Key Vault: read a secret, use a key, read metadata",
     cmp_grp_guide: "Commented roles", cmp_grp_all: "All built-in roles", cmp_row_sens: "Sensitive permissions", cmp_row_priv: "Microsoft label",
-    cmp_not_rated: "Not rated (not a commented role)", cmp_na: "Not commented: see the sensitive permissions and the official card", cmp_open: "Open the card", cmp_row_card: "Card",
+    cmp_not_rated: "Not rated (not a commented role)", cmp_na: "Not commented: see the sensitive permissions and the official card", cmp_open: "Open the card", cmp_row_card: "Card", cmp_search: "Search a role", cmp_no_match: "No matching role.", cmp_more: n => `${n} more results: refine your search`,
     cmp_none: "(none)", cmp_pick: "Pick at least one role.",
     row_role: "Role", row_type: "Type", row_risk: "Risk", row_desc: "Description", row_can: "Allows", row_cannot: "Does not allow", row_scope: "Scope", row_tip: "Tip",
     scope_tenant_or_au: "Tenant or administrative unit", scope_tenant: "Tenant",
@@ -1519,17 +1531,85 @@ function fillCompareSelects() {
   const grp = (label, items) => items ? `<optgroup label="${esc(label)}">${items}</optgroup>` : "";
   const parts = ["azure", "entra"].map(ty => {
     const tl = ty === "azure" ? "Azure RBAC" : "Entra ID";
-    let html = grp(`${tl} : ${t("cmp_grp_guide")}`, ROLES.filter(r => r.type === ty).map(r => `<option value="${r.id}">${esc(r.name)}</option>`).join(""));
+    let html = grp(`${tl} : ${t("cmp_grp_guide")}`, ROLES.filter(r => r.type === ty).map(r => `<option value="${r.id}" data-fr="${esc(r.fr || "")}">${esc(r.name)}</option>`).join(""));
     if (cmpData && cmpData[ty]) {
       const others = cmpData[ty].roles.filter(r => !curatedByName[ty + ":" + r.name.toLowerCase()])
         .slice().sort((a, b) => a.name.localeCompare(b.name));
-      html += grp(`${tl} : ${t("cmp_grp_all")}`, others.map(r => `<option value="off:${ty}:${esc(r.name.toLowerCase())}">${esc(r.name)}</option>`).join(""));
+      html += grp(`${tl} : ${t("cmp_grp_all")}`, others.map(r => `<option value="off:${ty}:${esc(r.name.toLowerCase())}" data-fr="${esc((frOf(r) || {}).name || "")}">${esc(r.name)}</option>`).join(""));
     }
     return html;
   }).join("");
   const opts = `<option value="">${t("cmp_none")}</option>` + parts;
   CMP.forEach(s => { const v = $(s).value; $(s).innerHTML = opts; $(s).value = v; });
+  PICKERS.forEach(p => p.sync());
 }
+/* Sélecteur avec recherche : un bouton qui ouvre un champ de recherche et la liste filtrée.
+   Le <select> d'origine reste la source de la valeur (caché), pour garder le reste du code inchangé. */
+const PICKERS = [];
+function makePicker(sel) {
+  const wrap = document.createElement("div"); wrap.className = "picker";
+  sel.classList.add("sr-only"); sel.tabIndex = -1; sel.setAttribute("aria-hidden", "true");
+  sel.after(wrap);
+  const btn = document.createElement("button");
+  btn.type = "button"; btn.className = "pick-btn"; btn.setAttribute("aria-haspopup", "listbox"); btn.setAttribute("aria-expanded", "false");
+  wrap.appendChild(btn);
+  const label = document.querySelector(`label[for="${sel.id}"]`);
+  if (label) { label.removeAttribute("for"); label.id = sel.id + "-lbl"; btn.setAttribute("aria-labelledby", label.id + " " + sel.id + "-btn"); label.onclick = () => btn.click(); }
+  btn.id = sel.id + "-btn";
+  let panel = null, items = [], hi = 0;
+  const sync = () => { const o = sel.selectedOptions[0]; btn.textContent = o && o.value ? o.textContent : t("cmp_none"); };
+  const close = focus => { if (!panel) return; panel.remove(); panel = null; btn.setAttribute("aria-expanded", "false"); if (focus) btn.focus(); };
+  const choose = v => { sel.value = v; sync(); close(true); sel.dispatchEvent(new Event("change")); };
+  const mark = () => {
+    panel.querySelectorAll("li[role=option]").forEach((li, i) => { li.classList.toggle("hi", i === hi); li.setAttribute("aria-selected", i === hi ? "true" : "false"); });
+    const cur = panel.querySelector("li.hi"); if (cur) { cur.scrollIntoView({ block: "nearest" }); panel.querySelector("input").setAttribute("aria-activedescendant", cur.id); }
+  };
+  const render = q => {
+    const MAX = 80; let html = "", shown = 0, total = 0; items = [];
+    if (!q.trim()) { items.push(""); html += `<li role="option" id="${sel.id}-o0" data-i="0">${esc(t("cmp_none"))}</li>`; }
+    [...sel.children].forEach(node => {
+      const opts = node.tagName === "OPTGROUP" ? [...node.children] : [];
+      /* Microsoft écrit « identité gérée » en français : « managée » est accepté comme synonyme */
+      const q2 = norm(q).replace(/\bmanagee(s?)\b/g, "geree$1");
+      const hits = opts.filter(o => { const h = o.textContent + " " + (o.dataset.fr || ""); return matches(h, q) || matches(h, q2); });
+      total += hits.length;
+      const take = hits.slice(0, Math.max(0, MAX - shown));
+      if (!take.length) return;
+      html += `<li class="grp" role="presentation">${esc(node.label)}</li>`;
+      take.forEach(o => {
+        const i = items.length; items.push(o.value); shown++;
+        const fr = o.dataset.fr && nameKey(o.dataset.fr) !== nameKey(o.textContent) ? `<span class="fr">${esc(o.dataset.fr)}</span>` : "";
+        html += `<li role="option" id="${sel.id}-o${i}" data-i="${i}">${esc(o.textContent)}${fr}</li>`;
+      });
+    });
+    if (total > shown) html += `<li class="pick-empty" role="presentation">${esc(t("cmp_more", total - shown))}</li>`;
+    panel.querySelector("ul").innerHTML = shown || items.length ? html : `<li class="pick-empty" role="presentation">${esc(t("cmp_no_match"))}</li>`;
+    hi = 0; if (items.length) mark();
+  };
+  btn.onclick = () => {
+    if (panel) return close(true);
+    PICKERS.forEach(p => p.close());
+    panel = document.createElement("div"); panel.className = "pick-panel";
+    panel.innerHTML = `<input type="search" role="combobox" aria-expanded="true" aria-controls="${sel.id}-list" aria-autocomplete="list" placeholder="${esc(t("cmp_search"))}" aria-label="${esc(t("cmp_search"))}"><ul class="pick-list" role="listbox" id="${sel.id}-list"></ul>`;
+    wrap.appendChild(panel); btn.setAttribute("aria-expanded", "true");
+    const input = panel.querySelector("input");
+    input.oninput = () => render(input.value);
+    input.onkeydown = e => {
+      if (e.key === "ArrowDown") { e.preventDefault(); if (items.length) { hi = Math.min(hi + 1, items.length - 1); mark(); } }
+      else if (e.key === "ArrowUp") { e.preventDefault(); if (items.length) { hi = Math.max(hi - 1, 0); mark(); } }
+      else if (e.key === "Enter") { e.preventDefault(); if (items.length) choose(items[hi]); }
+      else if (e.key === "Escape") { e.preventDefault(); close(true); }
+    };
+    panel.querySelector("ul").onclick = e => { const li = e.target.closest("li[role=option]"); if (li) choose(items[+li.dataset.i]); };
+    render(""); input.focus();
+  };
+  document.addEventListener("mousedown", e => { if (panel && !wrap.contains(e.target)) close(false); });
+  document.addEventListener("keydown", e => { if (panel && e.key === "Escape") close(true); });
+  const api = { sync, close: () => close(false) };
+  PICKERS.push(api); sync();
+  return api;
+}
+CMP.forEach(s => makePicker($(s)));
 CMP.forEach(s => $(s).addEventListener("change", renderCompare));
 const cmpRole = v => {
   if (!v.startsWith("off:")) return byId[v] ? { cur: byId[v], off: BYNAME && BYNAME[byId[v].type + ":" + byId[v].name.toLowerCase()] } : null;
@@ -1571,6 +1651,7 @@ document.querySelectorAll("[data-cmp]").forEach(b => b.onclick = async () => {
   const ids = b.dataset.cmp.split(",");
   if (ids.some(i => i.startsWith("off:")) && !cmpData) { cmpData = await loadData(); fillCompareSelects(); }
   CMP.forEach((s, i) => $(s).value = ids[i] || "");
+  PICKERS.forEach(p => p.sync());
   renderCompare();
 });
 

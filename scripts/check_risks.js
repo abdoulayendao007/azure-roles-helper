@@ -116,11 +116,59 @@ if (frm && am && vm) {
   used.forEach((roles, a) => trIssues.push(`${a} (${roles.slice(0, 3).join(", ")}${roles.length > 3 ? "…" : ""}) : traduction française à ajouter dans PRIV_FR`));
 }
 
+/* ---------- Noms de rôles cités dans le texte des fiches ----------
+   Tout nom de rôle cité (descriptions, « peut », « ne peut pas », conseils, FR et EN) doit exister chez Microsoft,
+   sous son nom anglais ou son nom français officiel. Signale aussi un nom officiel suivi d'un qualificatif
+   (« rôle Propriétaire d'application », « the application Owner role ») : ce n'est alors pas un vrai rôle. */
+const nameIssues = [];
+const enm = html.match(/const ROLE_EN = (\{[\s\S]*?\n\});/);
+const ROLE_EN = enm ? Function(`return (${enm[1]});`)() : {};
+let frNames = {};
+try { frNames = read("descriptions-fr.json"); } catch (e) {}
+const official = new Set([...azure, ...entra].map(r => r.name.toLowerCase()));
+const officialFr = new Set();
+["azure", "entra"].forEach(k => Object.values(frNames[k] || {}).forEach(v => v && v.name && officialFr.add(v.name.toLowerCase().replace(/’/g, "'"))));
+const ROLE_SUFFIX = "Administrator|Reader|Contributor|Owner|Operator|User|Officer|Developer|Author|Writer|Approver|Analyst|Manager|Login|Responder|Leader|Specialist|Inviter|Agent";
+const enName = new RegExp(`\\b(?:[A-Z][A-Za-z0-9]*\\s){0,6}(?:${ROLE_SUFFIX})\\b`, "g");
+function checkEnNames(text, where) {
+  for (const m of text.matchAll(enName)) {
+    const words = m[0].split(/\s+/);
+    let ok = false;
+    for (let i = 0; i < words.length && !ok; i++) ok = official.has(words.slice(i).join(" ").toLowerCase());
+    if (!ok) nameIssues.push(`${where} : « ${m[0]} » n'est pas un nom de rôle Microsoft`);
+  }
+  for (const m of text.matchAll(/\bthe ([a-z]+) ([A-Z][A-Za-z ]*?) roles?\b/g)) {
+    if (official.has(m[2].toLowerCase())) nameIssues.push(`${where} : « ${m[1]} ${m[2]} » ressemble à un rôle mais n'en est pas un`);
+  }
+}
+function checkFrRole(text, where) {
+  for (const m of text.matchAll(/\br[ôo]les? ([A-ZÀ-Ý][^,.;:()«»"]*)/g)) {
+    const cand = m[1].replace(/’/g, "'").trim().toLowerCase();
+    let best = "";
+    [...official, ...officialFr].forEach(n => { if (cand.startsWith(n) && n.length > best.length) best = n; });
+    if (!best) {
+      if (!/^(azure|entra|microsoft|exchange)\b/.test(cand)) nameIssues.push(`${where} : « rôle ${m[1].trim()} » ne correspond à aucun rôle Microsoft`);
+      continue;
+    }
+    if (/^\s*(d'|de |des |du )/.test(cand.slice(best.length))) nameIssues.push(`${where} : « rôle ${m[1].trim()} » n'est pas un rôle (nom officiel suivi d'un qualificatif)`);
+  }
+}
+for (const r of ROLES) {
+  const fr = [r.desc, r.tips, ...r.can, ...r.cannot];
+  const e = ROLE_EN[r.id] || {};
+  const en = [e.desc, e.tips, ...(e.can || []), ...(e.cannot || [])].filter(Boolean);
+  fr.forEach(x => { checkEnNames(x, `${r.name} (FR)`); checkFrRole(x, `${r.name} (FR)`); });
+  en.forEach(x => checkEnNames(x, `${r.name} (EN)`));
+}
+
 const lines = ["## Fiches du guide : « ne peut pas »"];
 if (proofIssues.length) proofIssues.forEach(i => { console.log(`::warning::${i}`); lines.push(`- ${i}`); });
 else lines.push(`- Toutes les phrases vérifiables sont confirmées par les permissions officielles`);
 lines.push(`- À relire à la main (non vérifiables par les permissions) : ${docClaims.length}`);
 docClaims.forEach(d => lines.push(`  - ${d}`));
+lines.push("", "## Noms de rôles cités dans les fiches");
+if (nameIssues.length) nameIssues.forEach(i => { console.log(`::warning::${i}`); lines.push(`- ${i}`); });
+else lines.push("- Tous les noms de rôles cités existent chez Microsoft");
 lines.push("", "## Traductions des permissions privilégiées");
 if (trIssues.length) trIssues.forEach(i => { console.log(`::warning::${i}`); lines.push(`- ${i}`); });
 else lines.push("- Toutes les permissions privilégiées utilisées par les rôles intégrés sont traduites");
