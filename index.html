@@ -372,7 +372,7 @@
       </div>
       <div class="cmp-filter"><span class="sub" id="cmp-type-lbl" data-i18n="cmp_among">Comparer parmi :</span>
         <div class="scope-switch" role="group" aria-labelledby="cmp-type-lbl">
-          <button type="button" data-cmp-type="" class="on" aria-pressed="true" data-i18n="cmp_both">Les deux</button><button type="button" data-cmp-type="azure" aria-pressed="false">Azure RBAC</button><button type="button" data-cmp-type="entra" aria-pressed="false">Entra ID</button>
+          <button type="button" data-cmp-type="azure" class="on" aria-pressed="true">Azure RBAC</button><button type="button" data-cmp-type="entra" aria-pressed="false">Entra ID</button>
         </div>
       </div>
       <div class="form">
@@ -384,7 +384,6 @@
         <button class="linkbtn" data-cmp="owner,contributor,user-access-administrator" data-i18n="cmp_q1"></button>,
         <button class="linkbtn" data-cmp="helpdesk-admin,password-admin,auth-admin" data-i18n="cmp_q2"></button>,
         <button class="linkbtn" data-cmp="storage-account-contributor,blob-data-contributor,blob-data-reader" data-i18n="cmp_q3"></button>,
-        <button class="linkbtn" data-cmp="global-admin,global-reader,owner" data-i18n="cmp_q4"></button>,
         <button class="linkbtn" data-cmp="off:entra:application administrator,cloud-app-admin,off:entra:application developer" data-i18n="cmp_q5"></button>,
         <button class="linkbtn" data-cmp="kv-secrets-user,off:azure:key vault crypto user,off:azure:key vault reader" data-i18n="cmp_q6"></button>
       </p>
@@ -1132,9 +1131,9 @@ const I18N = {
     no_role: "Aucun rôle ne correspond.",
     cmp_title: "Comparer jusqu'à 3 rôles", cmp_role: n => "Rôle " + n, cmp_frequent: "Comparaisons fréquentes :",
     cmp_q1: "Propriétaire / Contributeur / Administrateur de l'accès utilisateur", cmp_q2: "Réinitialisation de mots de passe et MFA",
-    cmp_q3: "Stockage : plan de contrôle vs données", cmp_q4: "Administrateur général vs Propriétaire", cmp_q5: "Rôles d'applications Entra", cmp_q6: "Key Vault : lire un secret, utiliser une clé, lire les métadonnées",
+    cmp_q3: "Stockage : plan de contrôle vs données", cmp_q5: "Rôles d'applications Entra", cmp_q6: "Key Vault : lire un secret, utiliser une clé, lire les métadonnées",
     cmp_grp_guide: "Rôles commentés", cmp_grp_all: "Tous les rôles intégrés", cmp_row_sens: "Permissions sensibles", cmp_row_priv: "Étiquette Microsoft",
-    cmp_not_rated: "Non évalué (rôle non commenté)", cmp_na: "Non commenté : voir les permissions sensibles et la fiche officielle", cmp_open: "Ouvrir la fiche", cmp_row_card: "Fiche", cmp_search: "Rechercher un rôle (nom anglais ou français)", cmp_among: "Comparer parmi :", cmp_both: "Les deux", cmp_no_match: "Aucun rôle ne correspond.", cmp_more: n => `${n} autres résultats : précise ta recherche`,
+    cmp_not_rated: "Non évalué (rôle non commenté)", cmp_na: "Non commenté : voir les permissions sensibles et la fiche officielle", cmp_open: "Ouvrir la fiche", cmp_row_card: "Fiche", cmp_search: "Rechercher un rôle (nom anglais ou français)", cmp_among: "Type de rôles :", cmp_no_match: "Aucun rôle ne correspond.", cmp_more: n => `${n} autres résultats : précise ta recherche`,
     cmp_none: "(aucun)", cmp_pick: "Choisis au moins un rôle.",
     row_role: "Rôle", row_type: "Type", row_risk: "Risque", row_desc: "Description", row_can: "Permet", row_cannot: "Ne permet pas", row_scope: "Portée", row_tip: "Conseil",
     scope_tenant_or_au: "Tenant ou unité administrative", scope_tenant: "Tenant",
@@ -1204,9 +1203,9 @@ const I18N = {
     no_role: "No matching role.",
     cmp_title: "Compare up to 3 roles", cmp_role: n => "Role " + n, cmp_frequent: "Common comparisons:",
     cmp_q1: "Owner / Contributor / User Access Administrator", cmp_q2: "Password reset and MFA",
-    cmp_q3: "Storage: control plane vs data", cmp_q4: "Global Administrator vs Owner", cmp_q5: "Entra application roles", cmp_q6: "Key Vault: read a secret, use a key, read metadata",
+    cmp_q3: "Storage: control plane vs data", cmp_q5: "Entra application roles", cmp_q6: "Key Vault: read a secret, use a key, read metadata",
     cmp_grp_guide: "Commented roles", cmp_grp_all: "All built-in roles", cmp_row_sens: "Sensitive permissions", cmp_row_priv: "Microsoft label",
-    cmp_not_rated: "Not rated (not a commented role)", cmp_na: "Not commented: see the sensitive permissions and the official card", cmp_open: "Open the card", cmp_row_card: "Card", cmp_search: "Search a role", cmp_among: "Compare among:", cmp_both: "Both", cmp_no_match: "No matching role.", cmp_more: n => `${n} more results: refine your search`,
+    cmp_not_rated: "Not rated (not a commented role)", cmp_na: "Not commented: see the sensitive permissions and the official card", cmp_open: "Open the card", cmp_row_card: "Card", cmp_search: "Search a role", cmp_among: "Role type:", cmp_no_match: "No matching role.", cmp_more: n => `${n} more results: refine your search`,
     cmp_none: "(none)", cmp_pick: "Pick at least one role.",
     row_role: "Role", row_type: "Type", row_risk: "Risk", row_desc: "Description", row_can: "Allows", row_cannot: "Does not allow", row_scope: "Scope", row_tip: "Tip",
     scope_tenant_or_au: "Tenant or administrative unit", scope_tenant: "Tenant",
@@ -1552,10 +1551,13 @@ function fillCompareSelects() {
 /* Sélecteur avec recherche : un bouton qui ouvre un champ de recherche et la liste filtrée.
    Le <select> d'origine reste la source de la valeur (caché), pour garder le reste du code inchangé. */
 const PICKERS = [];
-/* Filtre facultatif « Comparer parmi » : limite les suggestions à Azure RBAC ou à Entra ID, sans retirer un rôle déjà choisi */
-let CMP_TYPE = "";
-function setCmpType(v) {
+/* On compare des rôles d'un seul type à la fois : Azure RBAC ou Entra ID.
+   Changer de type vide la comparaison en cours, puisque les rôles choisis ne sont plus du bon type. */
+let CMP_TYPE = "azure";
+function setCmpType(v, keep) {
+  const changed = v !== CMP_TYPE;
   CMP_TYPE = v;
+  if (changed && !keep) { CMP.forEach(s => $(s).value = ""); PICKERS.forEach(p => p.sync()); renderCompare(); }
   document.querySelectorAll("[data-cmp-type]").forEach(b => { const on = b.dataset.cmpType === v; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
 }
 document.querySelectorAll("[data-cmp-type]").forEach(b => b.onclick = () => { setCmpType(b.dataset.cmpType); PICKERS.forEach(p => p.close()); });
@@ -1581,7 +1583,7 @@ function makePicker(sel) {
     const PER = 40; let html = "", shown = 0, total = 0; items = [];
     if (!q.trim()) { items.push(""); html += `<li role="option" id="${sel.id}-o0" data-i="0">${esc(t("cmp_none"))}</li>`; }
     [...sel.children].forEach(node => {
-      const opts = node.tagName === "OPTGROUP" && (!CMP_TYPE || node.dataset.type === CMP_TYPE) ? [...node.children] : [];
+      const opts = node.tagName === "OPTGROUP" && node.dataset.type === CMP_TYPE ? [...node.children] : [];
       /* Microsoft écrit « identité gérée » en français : « managée » est accepté comme synonyme */
       const q2 = norm(q).replace(/\bmanagee(s?)\b/g, "geree$1");
       const hits = opts.filter(o => { const h = o.textContent + " " + (o.dataset.fr || ""); return matches(h, q) || matches(h, q2); });
@@ -1663,8 +1665,8 @@ function renderCompare() {
 document.querySelectorAll("[data-cmp]").forEach(b => b.onclick = async () => {
   const ids = b.dataset.cmp.split(",");
   if (ids.some(i => i.startsWith("off:")) && !cmpData) { cmpData = await loadData(); fillCompareSelects(); }
+  setCmpType(ids[0].startsWith("off:") ? ids[0].split(":")[1] : byId[ids[0]].type, true);
   CMP.forEach((s, i) => $(s).value = ids[i] || "");
-  setCmpType("");
   PICKERS.forEach(p => p.sync());
   renderCompare();
 });
