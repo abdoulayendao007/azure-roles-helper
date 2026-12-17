@@ -308,6 +308,7 @@
     nav { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; } nav button { white-space: nowrap; text-align: left; padding: 10px 0; } .pass-body { padding: 16px 18px; } }
   @media print { header nav, .lang, .back, .ctabs, .copy, footer { display: none; } body { background: #fff; } }
   .cmp-scroll { overflow-x: auto; }
+  .cmp-filter { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; } .cmp-filter .scope-switch { margin: 0 0 12px; } .cmp-filter .sub { margin: 0 0 12px; }
   .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
   .picker { position: relative; }
   .pick-btn { width: 100%; text-align: left; padding: 9px 32px 9px 11px; border: 1px solid var(--line-strong); border-radius: 4px; background: var(--sheet); color: var(--ink); font: inherit; font-size: .95rem; cursor: pointer; position: relative; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -368,6 +369,11 @@
       <div class="intro">
         <p data-i18n="intro_compare"></p>
         <p><span data-i18n="ex_label"></span> <span data-i18n="ex_compare"></span> <button type="button" class="linkbtn" data-cmp="contributor,owner,user-access-administrator" data-i18n="see_compare"></button></p>
+      </div>
+      <div class="cmp-filter"><span class="sub" id="cmp-type-lbl" data-i18n="cmp_among">Comparer parmi :</span>
+        <div class="scope-switch" role="group" aria-labelledby="cmp-type-lbl">
+          <button type="button" data-cmp-type="" class="on" aria-pressed="true" data-i18n="cmp_both">Les deux</button><button type="button" data-cmp-type="azure" aria-pressed="false">Azure RBAC</button><button type="button" data-cmp-type="entra" aria-pressed="false">Entra ID</button>
+        </div>
       </div>
       <div class="form">
         <div><label for="cmp1" data-i18n-n="cmp_role" data-n="1">Rôle 1</label><select id="cmp1"></select></div>
@@ -1128,7 +1134,7 @@ const I18N = {
     cmp_q1: "Propriétaire / Contributeur / Administrateur de l'accès utilisateur", cmp_q2: "Réinitialisation de mots de passe et MFA",
     cmp_q3: "Stockage : plan de contrôle vs données", cmp_q4: "Administrateur général vs Propriétaire", cmp_q5: "Rôles d'applications Entra", cmp_q6: "Key Vault : lire un secret, utiliser une clé, lire les métadonnées",
     cmp_grp_guide: "Rôles commentés", cmp_grp_all: "Tous les rôles intégrés", cmp_row_sens: "Permissions sensibles", cmp_row_priv: "Étiquette Microsoft",
-    cmp_not_rated: "Non évalué (rôle non commenté)", cmp_na: "Non commenté : voir les permissions sensibles et la fiche officielle", cmp_open: "Ouvrir la fiche", cmp_row_card: "Fiche", cmp_search: "Rechercher un rôle (nom anglais ou français)", cmp_no_match: "Aucun rôle ne correspond.", cmp_more: n => `${n} autres résultats : précise ta recherche`,
+    cmp_not_rated: "Non évalué (rôle non commenté)", cmp_na: "Non commenté : voir les permissions sensibles et la fiche officielle", cmp_open: "Ouvrir la fiche", cmp_row_card: "Fiche", cmp_search: "Rechercher un rôle (nom anglais ou français)", cmp_among: "Comparer parmi :", cmp_both: "Les deux", cmp_no_match: "Aucun rôle ne correspond.", cmp_more: n => `${n} autres résultats : précise ta recherche`,
     cmp_none: "(aucun)", cmp_pick: "Choisis au moins un rôle.",
     row_role: "Rôle", row_type: "Type", row_risk: "Risque", row_desc: "Description", row_can: "Permet", row_cannot: "Ne permet pas", row_scope: "Portée", row_tip: "Conseil",
     scope_tenant_or_au: "Tenant ou unité administrative", scope_tenant: "Tenant",
@@ -1200,7 +1206,7 @@ const I18N = {
     cmp_q1: "Owner / Contributor / User Access Administrator", cmp_q2: "Password reset and MFA",
     cmp_q3: "Storage: control plane vs data", cmp_q4: "Global Administrator vs Owner", cmp_q5: "Entra application roles", cmp_q6: "Key Vault: read a secret, use a key, read metadata",
     cmp_grp_guide: "Commented roles", cmp_grp_all: "All built-in roles", cmp_row_sens: "Sensitive permissions", cmp_row_priv: "Microsoft label",
-    cmp_not_rated: "Not rated (not a commented role)", cmp_na: "Not commented: see the sensitive permissions and the official card", cmp_open: "Open the card", cmp_row_card: "Card", cmp_search: "Search a role", cmp_no_match: "No matching role.", cmp_more: n => `${n} more results: refine your search`,
+    cmp_not_rated: "Not rated (not a commented role)", cmp_na: "Not commented: see the sensitive permissions and the official card", cmp_open: "Open the card", cmp_row_card: "Card", cmp_search: "Search a role", cmp_among: "Compare among:", cmp_both: "Both", cmp_no_match: "No matching role.", cmp_more: n => `${n} more results: refine your search`,
     cmp_none: "(none)", cmp_pick: "Pick at least one role.",
     row_role: "Role", row_type: "Type", row_risk: "Risk", row_desc: "Description", row_can: "Allows", row_cannot: "Does not allow", row_scope: "Scope", row_tip: "Tip",
     scope_tenant_or_au: "Tenant or administrative unit", scope_tenant: "Tenant",
@@ -1528,14 +1534,14 @@ function renderCatalog() {
 const CMP = ["#cmp1", "#cmp2", "#cmp3"];
 let cmpData = null;
 function fillCompareSelects() {
-  const grp = (label, items) => items ? `<optgroup label="${esc(label)}">${items}</optgroup>` : "";
+  const grp = (label, items, ty) => items ? `<optgroup label="${esc(label)}" data-type="${ty}">${items}</optgroup>` : "";
   const parts = ["azure", "entra"].map(ty => {
     const tl = ty === "azure" ? "Azure RBAC" : "Entra ID";
-    let html = grp(`${tl} : ${t("cmp_grp_guide")}`, ROLES.filter(r => r.type === ty).map(r => `<option value="${r.id}" data-fr="${esc(r.fr || "")}">${esc(r.name)}</option>`).join(""));
+    let html = grp(`${tl} : ${t("cmp_grp_guide")}`, ROLES.filter(r => r.type === ty).map(r => `<option value="${r.id}" data-fr="${esc(r.fr || "")}">${esc(r.name)}</option>`).join(""), ty);
     if (cmpData && cmpData[ty]) {
       const others = cmpData[ty].roles.filter(r => !curatedByName[ty + ":" + r.name.toLowerCase()])
         .slice().sort((a, b) => a.name.localeCompare(b.name));
-      html += grp(`${tl} : ${t("cmp_grp_all")}`, others.map(r => `<option value="off:${ty}:${esc(r.name.toLowerCase())}" data-fr="${esc((frOf(r) || {}).name || "")}">${esc(r.name)}</option>`).join(""));
+      html += grp(`${tl} : ${t("cmp_grp_all")}`, others.map(r => `<option value="off:${ty}:${esc(r.name.toLowerCase())}" data-fr="${esc((frOf(r) || {}).name || "")}">${esc(r.name)}</option>`).join(""), ty);
     }
     return html;
   }).join("");
@@ -1546,6 +1552,13 @@ function fillCompareSelects() {
 /* Sélecteur avec recherche : un bouton qui ouvre un champ de recherche et la liste filtrée.
    Le <select> d'origine reste la source de la valeur (caché), pour garder le reste du code inchangé. */
 const PICKERS = [];
+/* Filtre facultatif « Comparer parmi » : limite les suggestions à Azure RBAC ou à Entra ID, sans retirer un rôle déjà choisi */
+let CMP_TYPE = "";
+function setCmpType(v) {
+  CMP_TYPE = v;
+  document.querySelectorAll("[data-cmp-type]").forEach(b => { const on = b.dataset.cmpType === v; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+}
+document.querySelectorAll("[data-cmp-type]").forEach(b => b.onclick = () => { setCmpType(b.dataset.cmpType); PICKERS.forEach(p => p.close()); });
 function makePicker(sel) {
   const wrap = document.createElement("div"); wrap.className = "picker";
   sel.classList.add("sr-only"); sel.tabIndex = -1; sel.setAttribute("aria-hidden", "true");
@@ -1565,15 +1578,15 @@ function makePicker(sel) {
     const cur = panel.querySelector("li.hi"); if (cur) { cur.scrollIntoView({ block: "nearest" }); panel.querySelector("input").setAttribute("aria-activedescendant", cur.id); }
   };
   const render = q => {
-    const MAX = 80; let html = "", shown = 0, total = 0; items = [];
+    const PER = 40; let html = "", shown = 0, total = 0; items = [];
     if (!q.trim()) { items.push(""); html += `<li role="option" id="${sel.id}-o0" data-i="0">${esc(t("cmp_none"))}</li>`; }
     [...sel.children].forEach(node => {
-      const opts = node.tagName === "OPTGROUP" ? [...node.children] : [];
+      const opts = node.tagName === "OPTGROUP" && (!CMP_TYPE || node.dataset.type === CMP_TYPE) ? [...node.children] : [];
       /* Microsoft écrit « identité gérée » en français : « managée » est accepté comme synonyme */
       const q2 = norm(q).replace(/\bmanagee(s?)\b/g, "geree$1");
       const hits = opts.filter(o => { const h = o.textContent + " " + (o.dataset.fr || ""); return matches(h, q) || matches(h, q2); });
       total += hits.length;
-      const take = hits.slice(0, Math.max(0, MAX - shown));
+      const take = hits.slice(0, PER); /* limite par groupe : chaque groupe reste visible même sans recherche */
       if (!take.length) return;
       html += `<li class="grp" role="presentation">${esc(node.label)}</li>`;
       take.forEach(o => {
@@ -1651,6 +1664,7 @@ document.querySelectorAll("[data-cmp]").forEach(b => b.onclick = async () => {
   const ids = b.dataset.cmp.split(",");
   if (ids.some(i => i.startsWith("off:")) && !cmpData) { cmpData = await loadData(); fillCompareSelects(); }
   CMP.forEach((s, i) => $(s).value = ids[i] || "");
+  setCmpType("");
   PICKERS.forEach(p => p.sync());
   renderCompare();
 });
