@@ -307,6 +307,7 @@
   @media (max-width: 600px) { .wrap { padding: 0 16px; } header { padding-top: 28px; }
     nav { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; } nav button { white-space: nowrap; text-align: left; padding: 10px 0; } .pass-body { padding: 16px 18px; } }
   @media print { header nav, .lang, .back, .ctabs, .copy, footer { display: none; } body { background: #fff; } }
+  .cmp-scroll { overflow-x: auto; }
 </style>
 </head>
 <body>
@@ -365,7 +366,9 @@
         <button class="linkbtn" data-cmp="owner,contributor,user-access-administrator" data-i18n="cmp_q1"></button>,
         <button class="linkbtn" data-cmp="helpdesk-admin,password-admin,auth-admin" data-i18n="cmp_q2"></button>,
         <button class="linkbtn" data-cmp="storage-account-contributor,blob-data-contributor,blob-data-reader" data-i18n="cmp_q3"></button>,
-        <button class="linkbtn" data-cmp="global-admin,global-reader,owner" data-i18n="cmp_q4"></button>
+        <button class="linkbtn" data-cmp="global-admin,global-reader,owner" data-i18n="cmp_q4"></button>,
+        <button class="linkbtn" data-cmp="off:entra:application administrator,cloud-app-admin,off:entra:application developer" data-i18n="cmp_q5"></button>,
+        <button class="linkbtn" data-cmp="kv-secrets-user,off:azure:key vault crypto user,off:azure:key vault reader" data-i18n="cmp_q6"></button>
       </p>
       <div id="cmp-table"></div>
     </div>
@@ -728,7 +731,7 @@ const ROLES = [
     desc: "Gère les inscriptions d'applications et les applications d'entreprise (sauf le proxy d'application).",
     can: ["Créer et gérer inscriptions et applications d'entreprise", "Ajouter des secrets et certificats aux applications", "Accorder le consentement administrateur (hors autorisations d'application Microsoft Graph)"],
     cannot: ["Gérer le proxy d'application"],
-    tips: "Peut ajouter un secret à une application très privilégiée et l'usurper. Préférer le rôle Propriétaire d'application quand c'est possible." },
+    tips: "Peut ajouter un secret à une application très privilégiée et l'usurper. Quand c'est possible, préférer désigner la personne propriétaire de l'application concernée (ce n'est pas un rôle Entra, mais un droit limité à cette application)." },
   { id: "billing-admin", name: "Billing Administrator", fr: "Administrateur de facturation", type: "entra", cat: "Microsoft 365", risk: 2,
     desc: "Gère les achats, abonnements et tickets de support.",
     can: ["Acheter et gérer les abonnements", "Gérer les tickets de support", "Consulter l'état des services"],
@@ -1020,7 +1023,7 @@ const ROLE_EN = {
   "cloud-app-admin": { desc: "Manages app registrations and enterprise apps (except Application Proxy).",
     can: ["Create and manage app registrations and enterprise apps", "Add secrets and certificates to applications", "Grant admin consent (excluding Microsoft Graph application permissions)"],
     cannot: ["Manage Application Proxy"],
-    tips: "Can add a secret to a highly privileged app and impersonate it. Prefer the application Owner role when possible." },
+    tips: "Can add a secret to a highly privileged app and impersonate it. When possible, prefer making the person an owner of the specific application (not an Entra role, but a right limited to that application)." },
   "billing-admin": { desc: "Manages purchases, subscriptions and support tickets.",
     can: ["Purchase and manage subscriptions", "Manage support tickets", "View service health"],
     cannot: ["Assign licenses to users"],
@@ -1090,7 +1093,7 @@ const I18N = {
     def_guide: "<strong>Rôles essentiels</strong> : les 46 rôles les plus courants, expliqués simplement (ce qu'ils permettent, ce qu'ils ne permettent pas, le niveau de risque).",
     def_all: "<strong>Tous les rôles intégrés</strong> : la liste officielle complète de Microsoft, avec le détail technique de chaque permission.",
     ex_roles_1: "Que peut faire Helpdesk Administrator\u00a0?", ex_roles_2: "Quels rôles donnent accès aux clés d'un compte de stockage\u00a0?",
-    intro_compare: "Mets deux ou trois rôles côte à côte pour voir ce qui les distingue, quand tu hésites entre eux.",
+    intro_compare: "Mets deux ou trois rôles côte à côte pour voir ce qui les distingue, quand tu hésites entre eux. Tous les rôles intégrés sont proposés : les 46 rôles commentés en premier, puis tous les autres, avec les informations officielles de Microsoft.",
     ex_compare: "Contributeur peut tout gérer sauf les accès, Propriétaire peut en plus donner des accès, User Access Administrator ne peut que donner des accès.",
     intro_basics: "Pourquoi un Administrateur général ne voit pas les ressources Azure, et pourquoi un Propriétaire ne peut pas créer d'utilisateurs : les deux systèmes de rôles expliqués.",
     scope_guide: n => `Rôles essentiels (${n})`, scope_all: "Tous les rôles intégrés", scope_all_n: n => `Tous les rôles intégrés (${n})`,
@@ -1111,7 +1114,9 @@ const I18N = {
     no_role: "Aucun rôle ne correspond.",
     cmp_title: "Comparer jusqu'à 3 rôles", cmp_role: n => "Rôle " + n, cmp_frequent: "Comparaisons fréquentes :",
     cmp_q1: "Propriétaire / Contributeur / Administrateur de l'accès utilisateur", cmp_q2: "Réinitialisation de mots de passe et MFA",
-    cmp_q3: "Stockage : plan de contrôle vs données", cmp_q4: "Administrateur général vs Propriétaire",
+    cmp_q3: "Stockage : plan de contrôle vs données", cmp_q4: "Administrateur général vs Propriétaire", cmp_q5: "Rôles d'applications Entra", cmp_q6: "Key Vault : lire un secret, utiliser une clé, lire les métadonnées",
+    cmp_grp_guide: "Rôles commentés", cmp_grp_all: "Tous les rôles intégrés", cmp_row_sens: "Permissions sensibles", cmp_row_priv: "Étiquette Microsoft",
+    cmp_not_rated: "Non évalué (rôle non commenté)", cmp_na: "Non commenté : voir les permissions sensibles et la fiche officielle", cmp_open: "Ouvrir la fiche", cmp_row_card: "Fiche",
     cmp_none: "(aucun)", cmp_pick: "Choisis au moins un rôle.",
     row_role: "Rôle", row_type: "Type", row_risk: "Risque", row_desc: "Description", row_can: "Permet", row_cannot: "Ne permet pas", row_scope: "Portée", row_tip: "Conseil",
     scope_tenant_or_au: "Tenant ou unité administrative", scope_tenant: "Tenant",
@@ -1160,7 +1165,7 @@ const I18N = {
     def_guide: "<strong>Essential roles</strong>: the 46 most common roles, explained simply (what they allow, what they don't, risk level).",
     def_all: "<strong>All built-in roles</strong>: Microsoft's complete official list, with the technical detail of every permission.",
     ex_roles_1: "What can Helpdesk Administrator do?", ex_roles_2: "Which roles grant access to a storage account's keys?",
-    intro_compare: "Put two or three roles side by side to see what sets them apart, when you're hesitating between them.",
+    intro_compare: "Put two or three roles side by side to see what sets them apart, when you're hesitating between them. Every built-in role is available: the 46 commented roles first, then all the others, with Microsoft's official information.",
     ex_compare: "Contributor can manage everything except access, Owner can also grant access, User Access Administrator can only grant access.",
     intro_basics: "Why a Global Administrator can't see Azure resources, and why an Owner can't create users: the two role systems explained.",
     scope_guide: n => `Essential roles (${n})`, scope_all: "All built-in roles", scope_all_n: n => `All built-in roles (${n})`,
@@ -1181,7 +1186,9 @@ const I18N = {
     no_role: "No matching role.",
     cmp_title: "Compare up to 3 roles", cmp_role: n => "Role " + n, cmp_frequent: "Common comparisons:",
     cmp_q1: "Owner / Contributor / User Access Administrator", cmp_q2: "Password reset and MFA",
-    cmp_q3: "Storage: control plane vs data", cmp_q4: "Global Administrator vs Owner",
+    cmp_q3: "Storage: control plane vs data", cmp_q4: "Global Administrator vs Owner", cmp_q5: "Entra application roles", cmp_q6: "Key Vault: read a secret, use a key, read metadata",
+    cmp_grp_guide: "Commented roles", cmp_grp_all: "All built-in roles", cmp_row_sens: "Sensitive permissions", cmp_row_priv: "Microsoft label",
+    cmp_not_rated: "Not rated (not a commented role)", cmp_na: "Not commented: see the sensitive permissions and the official card", cmp_open: "Open the card", cmp_row_card: "Card",
     cmp_none: "(none)", cmp_pick: "Pick at least one role.",
     row_role: "Role", row_type: "Type", row_risk: "Risk", row_desc: "Description", row_can: "Allows", row_cannot: "Does not allow", row_scope: "Scope", row_tip: "Tip",
     scope_tenant_or_au: "Tenant or administrative unit", scope_tenant: "Tenant",
@@ -1503,33 +1510,67 @@ function renderCatalog() {
 }
 
 
-/* ---------- Comparer ---------- */
+/* ---------- Comparer ----------
+   Les 46 rôles commentés, puis tous les rôles intégrés (valeur « off:type:nom »).
+   Pour un rôle non commenté, seules les informations officielles sont affichées : rien n'est écrit à la main. */
+const CMP = ["#cmp1", "#cmp2", "#cmp3"];
+let cmpData = null;
 function fillCompareSelects() {
-  const opts = `<option value="">${t("cmp_none")}</option>` +
-    ["azure", "entra"].map(ty => `<optgroup label="${ty === "azure" ? "Azure RBAC" : "Entra ID"}">` +
-      ROLES.filter(r => r.type === ty).map(r => `<option value="${r.id}">${esc(r.name)}</option>`).join("") + "</optgroup>").join("");
-  ["#cmp1", "#cmp2", "#cmp3"].forEach(s => { const v = $(s).value; $(s).innerHTML = opts; $(s).value = v; });
+  const grp = (label, items) => items ? `<optgroup label="${esc(label)}">${items}</optgroup>` : "";
+  const parts = ["azure", "entra"].map(ty => {
+    const tl = ty === "azure" ? "Azure RBAC" : "Entra ID";
+    let html = grp(`${tl} : ${t("cmp_grp_guide")}`, ROLES.filter(r => r.type === ty).map(r => `<option value="${r.id}">${esc(r.name)}</option>`).join(""));
+    if (cmpData && cmpData[ty]) {
+      const others = cmpData[ty].roles.filter(r => !curatedByName[ty + ":" + r.name.toLowerCase()])
+        .slice().sort((a, b) => a.name.localeCompare(b.name));
+      html += grp(`${tl} : ${t("cmp_grp_all")}`, others.map(r => `<option value="off:${ty}:${esc(r.name.toLowerCase())}">${esc(r.name)}</option>`).join(""));
+    }
+    return html;
+  }).join("");
+  const opts = `<option value="">${t("cmp_none")}</option>` + parts;
+  CMP.forEach(s => { const v = $(s).value; $(s).innerHTML = opts; $(s).value = v; });
 }
-["#cmp1", "#cmp2", "#cmp3"].forEach(s => $(s).addEventListener("change", renderCompare));
+CMP.forEach(s => $(s).addEventListener("change", renderCompare));
+const cmpRole = v => {
+  if (!v.startsWith("off:")) return byId[v] ? { cur: byId[v], off: BYNAME && BYNAME[byId[v].type + ":" + byId[v].name.toLowerCase()] } : null;
+  const [, ty, ...rest] = v.split(":");
+  const off = BYNAME && BYNAME[ty + ":" + rest.join(":")];
+  return off ? { cur: null, off } : null;
+};
+const offPrivileged = o => o.type === "entra" ? String(o.isPrivileged).toLowerCase() === "true"
+  : !!(CATS && CATS.azure && CATS.azure[String(o.id).toLowerCase()] === "Privileged");
 function renderCompare() {
-  const ids = ["#cmp1", "#cmp2", "#cmp3"].map(s => $(s).value).filter(Boolean);
-  if (!ids.length) { $("#cmp-table").innerHTML = `<p class="sub">${t("cmp_pick")}</p>`; return; }
-  const rs = ids.map(i => byId[i]);
-  const row = (label, f) => `<tr><th>${label}</th>${rs.map(r => `<td>${f(r)}</td>`).join("")}</tr>`;
-  $("#cmp-table").innerHTML = `<div style="overflow-x:auto"><table>
-    ${row(t("row_role"), r => `<strong>${esc(r.name)}</strong><br><span class="fr">${esc(subName(r))}</span>`)}
-    ${row(t("row_type"), typeTag)}
-    ${row(t("row_risk"), riskTag)}
-    ${row(t("row_desc"), r => esc(rf(r, "desc")))}
-    ${row(t("row_can"), r => `<ul class="can">${rf(r, "can").map(x => `<li>${esc(x)}</li>`).join("")}</ul>`)}
-    ${row(t("row_cannot"), r => `<ul class="cannot">${rf(r, "cannot").map(x => `<li>${esc(x)}</li>`).join("")}</ul>`)}
-    ${row(t("row_scope"), r => r.type === "azure" ? t("scope_" + r.scope) + " (" + t("recommended") + ")" : (r.au ? t("scope_tenant_or_au") : t("scope_tenant")))}
-    ${row(t("row_tip"), r => esc(rf(r, "tips")))}
+  const rs = CMP.map(s => $(s).value).filter(Boolean).map(cmpRole).filter(Boolean);
+  if (!rs.length) { $("#cmp-table").innerHTML = `<p class="sub">${t("cmp_pick")}</p>`; return; }
+  const na = `<span class="sub">${t("cmp_na")}</span>`;
+  const row = (label, f) => `<tr><th>${label}</th>${rs.map(x => `<td>${f(x)}</td>`).join("")}</tr>`;
+  const sens = x => {
+    if (!x.off || (x.off.type === "entra" && !PRIV_ACTIONS)) return "";
+    const l = sensitiveOf(x.off);
+    return l.length ? `<ul class="cannot">${l.slice(0, 8).map(y => `<li>${esc(y.label)}</li>`).join("")}${l.length > 8 ? `<li>${esc(t("sens_more", l.length - 8))}</li>` : ""}</ul>` : `<span class="sub">${t("sens_none")}</span>`;
+  };
+  $("#cmp-table").innerHTML = `<div class="cmp-scroll"><table>
+    ${row(t("row_role"), x => x.cur ? `<strong>${esc(x.cur.name)}</strong><br><span class="fr">${esc(subName(x.cur))}</span>` : `<strong>${esc(x.off.name)}</strong><br><span class="fr">${esc(offSub(x.off))}</span>`)}
+    ${row(t("row_type"), x => typeTag(x.cur || x.off))}
+    ${row(t("row_risk"), x => x.cur ? riskTag(x.cur) : `<span class="sub">${t("cmp_not_rated")}</span>`)}
+    ${row(t("cmp_row_priv"), x => x.off && offPrivileged(x.off) ? `<span class="tag risk4">${t("privileged")}</span>` : "")}
+    ${row(t("row_desc"), x => esc(x.cur ? rf(x.cur, "desc") : offDesc(x.off)))}
+    ${row(t("row_can"), x => x.cur ? `<ul class="can">${rf(x.cur, "can").map(y => `<li>${esc(y)}</li>`).join("")}</ul>` : na)}
+    ${row(t("row_cannot"), x => x.cur ? `<ul class="cannot">${rf(x.cur, "cannot").map(y => `<li>${esc(y)}</li>`).join("")}</ul>` : na)}
+    ${row(t("cmp_row_sens"), sens)}
+    ${row(t("row_scope"), x => !x.cur ? "" : x.cur.type === "azure" ? t("scope_" + x.cur.scope) + " (" + t("recommended") + ")" : (x.cur.au ? t("scope_tenant_or_au") : t("scope_tenant")))}
+    ${row(t("row_tip"), x => x.cur ? esc(rf(x.cur, "tips")) : "")}
+    ${row(t("cmp_row_card"), x => `<button type="button" class="linkbtn" data-cmp-open="${x.cur ? x.cur.id : "off:" + x.off.type + ":" + esc(x.off.name)}">${t("cmp_open")}</button>`)}
   </table></div>`;
+  $("#cmp-table").querySelectorAll("[data-cmp-open]").forEach(b => b.onclick = () => {
+    const v = b.dataset.cmpOpen;
+    if (v.startsWith("off:")) { const [, ty, ...n] = v.split(":"); openRoleByName(ty, n.join(":")); } else openDetail(v);
+  });
 }
-document.querySelectorAll("[data-cmp]").forEach(b => b.onclick = () => {
+document.querySelectorAll("[data-cmp]").forEach(b => b.onclick = async () => {
   const ids = b.dataset.cmp.split(",");
-  ["#cmp1", "#cmp2", "#cmp3"].forEach((s, i) => $(s).value = ids[i] || "");
+  if (ids.some(i => i.startsWith("off:")) && !cmpData) { cmpData = await loadData(); fillCompareSelects(); }
+  CMP.forEach((s, i) => $(s).value = ids[i] || "");
   renderCompare();
 });
 
@@ -2217,6 +2258,7 @@ document.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => setLang(
 
 applyStatic();
 renderWizard(); renderRoles(); fillCompareSelects(); renderCompare();
+loadData().then(d => { cmpData = d; fillCompareSelects(); renderCompare(); });
 </script>
 </body>
 </html>
