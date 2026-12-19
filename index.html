@@ -1126,14 +1126,14 @@ const I18N = {
     sens_title: "Permissions sensibles", sens_ms: "Privilégiée selon Microsoft",
     sens_note_entra: "Calculé automatiquement à partir des permissions officielles du rôle (Microsoft Graph). L'étiquette « privilégiée » vient de Microsoft.",
     sens_note_azure: "Calculé automatiquement à partir des permissions officielles du rôle. Microsoft n'étiquette pas les permissions Azure une à une : cette liste de permissions sensibles est une sélection NdaoTech.",
-    sens_none: "Aucune permission sensible repérée dans ce rôle.", sens_more: n => `et ${n} autres permissions privilégiées`,
+    sens_none: "Aucune permission privilégiée selon Microsoft dans ce rôle.", sens_none_azure: "Aucune permission de la liste NdaoTech des permissions sensibles. Cette liste n'est pas exhaustive : vérifie la fiche officielle.", sens_more: n => `et ${n} autres permissions privilégiées`,
     cat_search_ph: "Rechercher un rôle, une action (ex. : mot de passe, blob, VM)", all_types: "Tous les types", all_risks: "Tous les niveaux de risque", all_services: "Tous les rôles", svc_all_type: t => `Tout ${t}`,
     no_role: "Aucun rôle ne correspond.",
     cmp_title: "Comparer jusqu'à 3 rôles", cmp_role: n => "Rôle " + n, cmp_frequent: "Comparaisons fréquentes :",
     cmp_q1: "Propriétaire / Contributeur / Administrateur de l'accès utilisateur", cmp_q2: "Réinitialisation de mots de passe et MFA",
     cmp_q3: "Stockage : plan de contrôle vs données", cmp_q5: "Rôles d'applications Entra", cmp_q6: "Key Vault : lire un secret, utiliser une clé, lire les métadonnées",
     cmp_grp_guide: "Rôles commentés", cmp_grp_all: "Tous les rôles intégrés", cmp_row_sens: "Permissions sensibles", cmp_row_priv: "Étiquette Microsoft",
-    cmp_not_rated: "Non évalué (rôle non commenté)", cmp_na: "Non commenté : voir les permissions sensibles et la fiche officielle", cmp_open: "Ouvrir la fiche", cmp_row_card: "Fiche", cmp_search: "Rechercher un rôle (nom anglais ou français)", cmp_among: "Type de rôles :", cmp_no_match: "Aucun rôle ne correspond.", cmp_more: n => `${n} autres résultats : précise ta recherche`,
+    cmp_not_rated: "Non évalué (rôle non commenté)", cmp_not_priv: "Aucune : Microsoft ne le classe pas comme privilégié", cmp_not_commented: "Non commenté", cmp_na: "Non commenté : voir les permissions sensibles et la fiche officielle", cmp_open: "Ouvrir la fiche", cmp_row_card: "Fiche", cmp_search: "Rechercher un rôle (nom anglais ou français)", cmp_among: "Type de rôles :", cmp_no_match: "Aucun rôle ne correspond.", cmp_more: n => `${n} autres résultats : précise ta recherche`,
     cmp_none: "(aucun)", cmp_pick: "Choisis au moins un rôle.",
     row_role: "Rôle", row_type: "Type", row_risk: "Risque", row_desc: "Description", row_can: "Permet", row_cannot: "Ne permet pas", row_scope: "Portée", row_tip: "Conseil",
     scope_tenant_or_au: "Tenant ou unité administrative", scope_tenant: "Tenant",
@@ -1198,14 +1198,14 @@ const I18N = {
     sens_title: "Sensitive permissions", sens_ms: "Privileged per Microsoft",
     sens_note_entra: "Computed automatically from the role's official permissions (Microsoft Graph). The \"privileged\" label comes from Microsoft.",
     sens_note_azure: "Computed automatically from the role's official permissions. Microsoft doesn't label Azure permissions one by one: this list of sensitive permissions is an NdaoTech selection.",
-    sens_none: "No sensitive permission found in this role.", sens_more: n => `and ${n} more privileged permissions`,
+    sens_none: "No permission in this role is privileged according to Microsoft.", sens_none_azure: "No permission from the NdaoTech list of sensitive permissions. This list isn't exhaustive: check the official card.", sens_more: n => `and ${n} more privileged permissions`,
     cat_search_ph: "Search a role or an action (e.g. password, blob, VM)", all_types: "All types", all_risks: "All risk levels", all_services: "All roles", svc_all_type: t => `All ${t}`,
     no_role: "No matching role.",
     cmp_title: "Compare up to 3 roles", cmp_role: n => "Role " + n, cmp_frequent: "Common comparisons:",
     cmp_q1: "Owner / Contributor / User Access Administrator", cmp_q2: "Password reset and MFA",
     cmp_q3: "Storage: control plane vs data", cmp_q5: "Entra application roles", cmp_q6: "Key Vault: read a secret, use a key, read metadata",
     cmp_grp_guide: "Commented roles", cmp_grp_all: "All built-in roles", cmp_row_sens: "Sensitive permissions", cmp_row_priv: "Microsoft label",
-    cmp_not_rated: "Not rated (not a commented role)", cmp_na: "Not commented: see the sensitive permissions and the official card", cmp_open: "Open the card", cmp_row_card: "Card", cmp_search: "Search a role", cmp_among: "Role type:", cmp_no_match: "No matching role.", cmp_more: n => `${n} more results: refine your search`,
+    cmp_not_rated: "Not rated (not a commented role)", cmp_not_priv: "None: Microsoft doesn't classify it as privileged", cmp_not_commented: "Not commented", cmp_na: "Not commented: see the sensitive permissions and the official card", cmp_open: "Open the card", cmp_row_card: "Card", cmp_search: "Search a role", cmp_among: "Role type:", cmp_no_match: "No matching role.", cmp_more: n => `${n} more results: refine your search`,
     cmp_none: "(none)", cmp_pick: "Pick at least one role.",
     row_role: "Role", row_type: "Type", row_risk: "Risk", row_desc: "Description", row_can: "Allows", row_cannot: "Does not allow", row_scope: "Scope", row_tip: "Tip",
     scope_tenant_or_au: "Tenant or administrative unit", scope_tenant: "Tenant",
@@ -1642,19 +1642,19 @@ function renderCompare() {
   const sens = x => {
     if (!x.off || (x.off.type === "entra" && !PRIV_ACTIONS)) return "";
     const l = sensitiveOf(x.off);
-    return l.length ? `<ul class="cannot">${l.slice(0, 8).map(y => `<li>${esc(y.label)}</li>`).join("")}${l.length > 8 ? `<li>${esc(t("sens_more", l.length - 8))}</li>` : ""}</ul>` : `<span class="sub">${t("sens_none")}</span>`;
+    return l.length ? `<ul class="cannot">${l.slice(0, 8).map(y => `<li>${esc(y.label)}</li>`).join("")}${l.length > 8 ? `<li>${esc(t("sens_more", l.length - 8))}</li>` : ""}</ul>` : `<span class="sub">${t(x.off.type === "entra" ? "sens_none" : "sens_none_azure")}</span>`;
   };
   $("#cmp-table").innerHTML = `<div class="cmp-scroll"><table>
     ${row(t("row_role"), x => x.cur ? `<strong>${esc(x.cur.name)}</strong><br><span class="fr">${esc(subName(x.cur))}</span>` : `<strong>${esc(x.off.name)}</strong><br><span class="fr">${esc(offSub(x.off))}</span>`)}
     ${row(t("row_type"), x => typeTag(x.cur || x.off))}
     ${row(t("row_risk"), x => x.cur ? riskTag(x.cur) : `<span class="sub">${t("cmp_not_rated")}</span>`)}
-    ${row(t("cmp_row_priv"), x => x.off && offPrivileged(x.off) ? `<span class="tag risk4">${t("privileged")}</span>` : "")}
+    ${row(t("cmp_row_priv"), x => !x.off || (x.off.type === "azure" && !CATS) ? "" : offPrivileged(x.off) ? `<span class="tag risk4">${t("privileged")}</span>` : `<span class="sub">${t("cmp_not_priv")}</span>`)}
     ${row(t("row_desc"), x => esc(x.cur ? rf(x.cur, "desc") : offDesc(x.off)))}
     ${row(t("row_can"), x => x.cur ? `<ul class="can">${rf(x.cur, "can").map(y => `<li>${esc(y)}</li>`).join("")}</ul>` : na)}
     ${row(t("row_cannot"), x => x.cur ? `<ul class="cannot">${rf(x.cur, "cannot").map(y => `<li>${esc(y)}</li>`).join("")}</ul>` : na)}
     ${row(t("cmp_row_sens"), sens)}
-    ${row(t("row_scope"), x => !x.cur ? "" : x.cur.type === "azure" ? t("scope_" + x.cur.scope) + " (" + t("recommended") + ")" : (x.cur.au ? t("scope_tenant_or_au") : t("scope_tenant")))}
-    ${row(t("row_tip"), x => x.cur ? esc(rf(x.cur, "tips")) : "")}
+    ${row(t("row_scope"), x => !x.cur ? `<span class="sub">${t("cmp_not_commented")}</span>` : x.cur.type === "azure" ? t("scope_" + x.cur.scope) + " (" + t("recommended") + ")" : (x.cur.au ? t("scope_tenant_or_au") : t("scope_tenant")))}
+    ${row(t("row_tip"), x => x.cur ? esc(rf(x.cur, "tips")) : `<span class="sub">${t("cmp_not_commented")}</span>`)}
     ${row(t("cmp_row_card"), x => `<button type="button" class="linkbtn" data-cmp-open="${x.cur ? x.cur.id : "off:" + x.off.type + ":" + esc(x.off.name)}">${t("cmp_open")}</button>`)}
   </table></div>`;
   $("#cmp-table").querySelectorAll("[data-cmp-open]").forEach(b => b.onclick = () => {
@@ -2011,6 +2011,9 @@ const PRIV_EN = {
 /* Ordre d'affichage : d'abord ce qui donne accès à des secrets ou à des comptes */
 const SENS_FIRST = ["bitlockerKeys", "deviceLocalCredentials", "users/password", "authenticationMethods", "credentials/update", "oAuth2PermissionGrants", "roleAssignments", "domains/federation"];
 const sensRank = perm => { const i = SENS_FIRST.findIndex(k => perm.includes(k)); return i < 0 ? 99 : i; };
+/* Sélection NdaoTech. Une permission entre dans la liste si elle permet : de donner des droits (ou de s'en donner),
+   de lire un secret ou une clé d'accès, d'exécuter du code sur une machine, ou de détruire quelque chose de façon irréversible.
+   Les noms de permissions doivent exister chez Microsoft (les jokers des rôles sont pris en compte). */
 const AZ_SENSITIVE = [
   { p: "Microsoft.Authorization/roleAssignments/write", fr: "Attribuer des rôles Azure, y compris à soi-même", en: "Assign Azure roles, including to itself" },
   { p: "Microsoft.Authorization/policyAssignments/write", fr: "Attribuer des stratégies Azure Policy", en: "Assign Azure Policy definitions" },
@@ -2022,6 +2025,14 @@ const AZ_SENSITIVE = [
   { p: "Microsoft.Compute/virtualMachines/loginAsAdmin/action", fr: "Se connecter en administrateur aux VM avec Entra ID", en: "Sign in to VMs as administrator with Entra ID", data: true },
   { p: "Microsoft.KeyVault/vaults/secrets/getSecret/action", fr: "Lire la valeur des secrets Key Vault", en: "Read Key Vault secret values", data: true },
   { p: "Microsoft.KeyVault/vaults/write", fr: "Modifier un coffre Key Vault, y compris ses stratégies d'accès", en: "Modify a Key Vault, including its access policies" },
+  { p: "Microsoft.KeyVault/vaults/keys/delete", fr: "Supprimer des clés Key Vault (les données chiffrées avec deviennent illisibles)", en: "Delete Key Vault keys (data encrypted with them becomes unreadable)", data: true },
+  { p: "Microsoft.KeyVault/vaults/keys/purge/action", fr: "Purger des clés Key Vault supprimées (suppression définitive)", en: "Purge deleted Key Vault keys (permanent deletion)", data: true },
+  { p: "Microsoft.KeyVault/vaults/secrets/delete", fr: "Supprimer des secrets Key Vault", en: "Delete Key Vault secrets", data: true },
+  { p: "Microsoft.KeyVault/vaults/secrets/purge/action", fr: "Purger des secrets Key Vault supprimés (suppression définitive)", en: "Purge deleted Key Vault secrets (permanent deletion)", data: true },
+  { p: "Microsoft.KeyVault/vaults/certificates/delete", fr: "Supprimer des certificats Key Vault", en: "Delete Key Vault certificates", data: true },
+  { p: "Microsoft.KeyVault/vaults/certificates/purge/action", fr: "Purger des certificats Key Vault supprimés (suppression définitive)", en: "Purge deleted Key Vault certificates (permanent deletion)", data: true },
+  { p: "Microsoft.KeyVault/vaults/delete", fr: "Supprimer un coffre Key Vault", en: "Delete a Key Vault" },
+  { p: "Microsoft.KeyVault/locations/deletedVaults/purge/action", fr: "Purger un coffre Key Vault supprimé (suppression définitive de tout son contenu)", en: "Purge a deleted Key Vault (permanently deletes everything in it)" },
   { p: "Microsoft.Web/sites/config/list/action", fr: "Lire les paramètres et chaînes de connexion des App Services", en: "Read App Service settings and connection strings" },
   { p: "Microsoft.Network/networkSecurityGroups/securityRules/write", fr: "Modifier les règles NSG (ouvrir un accès réseau)", en: "Modify NSG rules (open network access)" },
 ];
@@ -2046,7 +2057,7 @@ async function fillSensitive(card) {
   const list = sensitiveOf(off), MAX = 10;
   const items = list.slice(0, MAX).map(x => `<li>${esc(x.label)}${x.ms ? ` <span class="tag risk4">${t("sens_ms")}</span>` : ""}<code>${esc(x.perm)}</code></li>`).join("");
   box.innerHTML = `<h3>${t("sens_title")}</h3><p class="sens-note">${t(off.type === "entra" ? "sens_note_entra" : "sens_note_azure")}</p>` +
-    (list.length ? `<ul class="sens-list">${items}${list.length > MAX ? `<li>${esc(t("sens_more", list.length - MAX))}</li>` : ""}</ul>` : `<p class="sens-note">${t("sens_none")}</p>`);
+    (list.length ? `<ul class="sens-list">${items}${list.length > MAX ? `<li>${esc(t("sens_more", list.length - MAX))}</li>` : ""}</ul>` : `<p class="sens-note">${t(off.type === "entra" ? "sens_none" : "sens_none_azure")}</p>`);
 }
 const curatedByName = Object.fromEntries(ROLES.map(r => [r.type + ":" + r.name.toLowerCase(), r.id]));
 const rxCache = new Map();
