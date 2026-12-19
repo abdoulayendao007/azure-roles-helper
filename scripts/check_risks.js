@@ -10,6 +10,9 @@
    - Entra ID : un rôle que Microsoft étiquette « privilégié » (isPrivileged) ne doit pas être noté Faible (1).
    - Azure RBAC : un rôle de la catégorie Microsoft « Privileged » doit être noté au moins Élevé (3).
 
+   3. Les permissions sensibles Azure : signale un rôle qui a un joker en écriture sur une zone sensible
+      sans qu'aucune permission de la liste NdaoTech (AZ_SENSITIVE) n'y soit repérée.
+
    Affiche un avertissement dans GitHub Actions pour chaque écart. Ne bloque jamais le robot. */
 const fs = require("fs");
 const path = require("path");
@@ -161,6 +164,31 @@ for (const r of ROLES) {
   en.forEach(x => checkEnNames(x, `${r.name} (EN)`));
 }
 
+/* ---------- Permissions sensibles Azure : trous dans la liste NdaoTech ----------
+   Un rôle qui a un joker (*) donnant l'écriture sur une zone sensible (clés, secrets, droits, VM, stockage...)
+   devrait déclencher au moins une permission de AZ_SENSITIVE dans cette zone. Sinon, la fiche afficherait
+   « aucune permission de la liste » alors que le rôle peut beaucoup : il faut compléter la liste. */
+const sensIssues = [];
+const zm = html.match(/const AZ_SENSITIVE = (\[[\s\S]*?\n\]);/);
+const AZ_SENSITIVE = zm ? Function(`return (${zm[1]});`)() : null;
+const SENS_AREAS = [
+  { a: "Microsoft.KeyVault/vaults/keys/", data: true }, { a: "Microsoft.KeyVault/vaults/secrets/", data: true },
+  { a: "Microsoft.KeyVault/vaults/certificates/", data: true }, { a: "Microsoft.KeyVault/", data: false },
+  { a: "Microsoft.Authorization/", data: false }, { a: "Microsoft.Compute/virtualMachines/", data: false },
+  { a: "Microsoft.Storage/storageAccounts/", data: false }, { a: "Microsoft.Network/networkSecurityGroups/", data: false },
+  { a: "Microsoft.Web/sites/", data: false },
+];
+if (!AZ_SENSITIVE) sensIssues.push("AZ_SENSITIVE introuvable dans index.html");
+else for (const off of azure) {
+  const holes = SENS_AREAS.filter(z => {
+    const [allow, deny] = z.data ? [off.dataActions, off.notDataActions] : [off.actions, off.notActions];
+    const wild = (allow || []).some(p => p.includes("*") && rx(p).test(z.a + "zzsonde/write"));
+    if (!wild || !allowed(allow, deny, z.a + "zzsonde/write")) return false;
+    return !AZ_SENSITIVE.some(s => !!s.data === z.data && s.p.toLowerCase().startsWith(z.a.toLowerCase()) && allowed(allow, deny, s.p));
+  });
+  if (holes.length) sensIssues.push(`${off.name} : joker en écriture sur ${holes.map(z => z.a + "*").join(", ")} sans aucune permission sensible repérée dans cette zone, compléter AZ_SENSITIVE`);
+}
+
 const lines = ["## Fiches du guide : « ne peut pas »"];
 if (proofIssues.length) proofIssues.forEach(i => { console.log(`::warning::${i}`); lines.push(`- ${i}`); });
 else lines.push(`- Toutes les phrases vérifiables sont confirmées par les permissions officielles`);
@@ -172,6 +200,9 @@ else lines.push("- Tous les noms de rôles cités existent chez Microsoft");
 lines.push("", "## Traductions des permissions privilégiées");
 if (trIssues.length) trIssues.forEach(i => { console.log(`::warning::${i}`); lines.push(`- ${i}`); });
 else lines.push("- Toutes les permissions privilégiées utilisées par les rôles intégrés sont traduites");
+lines.push("", "## Permissions sensibles Azure (liste NdaoTech)");
+if (sensIssues.length) sensIssues.forEach(i => { console.log(`::warning::${i}`); lines.push(`- ${i}`); });
+else lines.push(`- Aucun rôle Azure avec un joker en écriture sur une zone sensible sans permission sensible repérée`);
 lines.push("", "## Niveaux de risque du guide");
 if (issues.length) {
   issues.forEach(i => { console.log(`::warning::${i}`); lines.push(`- ${i}`); });
