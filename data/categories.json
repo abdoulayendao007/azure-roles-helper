@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-15T07:38:06+00:00",
+ "generatedAt": "2026-12-21T19:48:20+00:00",
  "sources": {
   "azure": "https://learn.microsoft.com/azure/role-based-access-control/built-in-roles",
   "entra": "https://learn.microsoft.com/entra/identity/role-based-access-control/m365-workload-docs"
@@ -7,6 +7,7 @@
  "azure": {
   "00482a5a-887f-4fb3-b363-3b7fe8e74483": "Security",
   "00493d72-78f6-4148-b6c5-d3ce8e4799dd": "Containers",
+  "00a52efa-d2d5-4132-af96-c9dc04ee336d": "Storage",
   "00c29273-979b-4161-815c-10b084fb9324": "Storage",
   "0105a6b0-4bb9-43d2-982a-12806f9faddb": "Other",
   "01288891-85ee-45a7-b367-9db3b752fc65": "Other",
@@ -122,6 +123,7 @@
   "1cfa4eac-9a23-481c-a793-bfb6958e836b": "Migration",
   "1cfa4eac-9a23-481c-a793-bfb6958e836c": "Migration",
   "1cfd6744-7b03-40d9-87bd-9f36e42e1df2": "Other",
+  "1d18a0dd-a07b-4dd8-97f7-53ae3de5b894": "Other",
   "1d18fff3-a72a-46b5-b4a9-0b38a3cd7e63": "Compute",
   "1d335eef-eee1-47fe-a9e0-53214eba8872": "Other",
   "1d8c3fe3-8864-474b-8749-01e3783e8157": "Integration",
@@ -170,6 +172,7 @@
   "28241645-39f8-410b-ad48-87863e2951d5": "Other",
   "2837e146-70d7-4cfd-ad55-7efa6464f958": "Other",
   "285ce6d6-fa11-43bd-94ef-42a9b3740bfd": "Management and governance",
+  "287c0c12-5d8d-46da-abcf-790489280b65": "Other",
   "289d8817-ee69-43f1-a0af-43a45505b488": "Containers",
   "28bf596f-4eb7-45ce-b5bc-6cf482fec137": "Security",
   "29093635-9924-4f2c-913b-650a12949526": "Containers",
@@ -195,6 +198,7 @@
   "2d84a65a-63b2-4343-bbb6-31105d857bc1": "Management and governance",
   "2e481b5d-5af3-463b-8b01-f9c948aaf0c5": "Other",
   "2efddaa5-3f1f-4df3-97df-af3f13818f4c": "Containers",
+  "2f17ac47-730e-4810-8197-62fe6f215cdf": "AI + machine learning",
   "2f626d6a-86af-49fb-9414-13a48f86f2d8": "Other",
   "3015e5ed-6856-4ab3-b2f0-b8492aa30ca6": "Databases",
   "3060977b-24b3-41d4-89d2-3c9b2c426041": "Containers",
@@ -407,6 +411,7 @@
   "609c0c20-e0a0-4a71-b99f-e7e755ac493d": "Other",
   "60fc6e62-5479-42d4-8bf4-67625fcc2840": "Compute",
   "612c2aa1-cb24-443b-ac28-3ab7272de6f5": "Security",
+  "6178c21c-f767-47db-955b-c05330d6e6aa": "Other",
   "6188b7c9-7d01-4f99-a59f-c88b630326c0": "Other",
   "61aed14c-6c9a-4ed5-aa44-49fc5e96a167": "Other",
   "61eb6405-5f4a-440b-ad03-fe06c5c85e44": "Containers",
@@ -504,6 +509,7 @@
   "7b1f81f9-4196-4058-8aae-762e593270df": "Hybrid + multicloud",
   "7b3e853f-ad5d-4fb5-a7b8-56a3581c7037": "Containers",
   "7b7c71ed-33fa-4ed2-a91a-e56d5da260b5": "Internet of Things",
+  "7c009428-7dd2-4018-998e-c8adbf9c0635": "Other",
   "7c27cbcc-1723-4201-8fbc-50f2e2c24ee5": "Integration",
   "7c2e40b7-25eb-482a-82cb-78ba06cb46d5": "DevOps",
   "7c60305f-1499-4fb6-b422-29b183bf3276": "Other",
@@ -842,6 +848,7 @@
   "d2e8fe82-9212-490f-af3e-34bb52d87d3d": "Other",
   "d3881f73-407a-4167-8283-e981cbba0404": "Management and governance",
   "d39065c4-c120-43c9-ab0a-63eed9795f0a": "Other",
+  "d42fe596-4efd-4a5a-b557-8e5f423013cb": "Other",
   "d56b031f-8d90-4376-9231-b5c94fce88ef": "Monitor",
   "d57506d4-4c8d-48b1-8587-93c323f6a5a3": "Internet of Things",
   "d59a3e9c-6d52-4a5a-aeed-6bf3cf0e31da": "Integration",

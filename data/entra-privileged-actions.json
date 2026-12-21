@@ -1,7 +1,7 @@
 {
- "generatedAt": "2026-12-06T23:46:38+00:00",
+ "generatedAt": "2026-12-21T19:48:19+00:00",
  "source": "Microsoft Graph : roleManagement/directory/resourceNamespaces/microsoft.directory/resourceActions (isPrivileged)",
- "count": 91,
+ "count": 92,
  "actions": {
   "microsoft.directory/agentIdentityBlueprints/allProperties/update": "Update all properties of agent identity blueprints",
   "microsoft.directory/agentIdentityBlueprints/credentials/update": "Update credentials on agent identity blueprints",
@@ -45,6 +45,7 @@
   "microsoft.directory/policies/allProperties/allTasks": "Create and delete policies, and read and update all properties",
   "microsoft.directory/policies/basic/update": "Update basic properties on policies",
   "microsoft.directory/resourceNamespaces/resourceActions/authenticationContext/update": "Update Conditional Access authentication context of Microsoft 365 role-based access control (RBAC) resource actions",
+  "microsoft.directory/resourcePolicy/evaluatePolicy": "Evaluate a specific resource policy against a supplied resource.",
   "microsoft.directory/servicePrincipals/allProperties/allTasks": "Create and delete service principals, and read and update all properties",
   "microsoft.directory/servicePrincipals/allProperties/update": "Update all properties (including privileged properties) on servicePrincipals",
   "microsoft.directory/servicePrincipals/credentials/update": "Update credentials of service principals",

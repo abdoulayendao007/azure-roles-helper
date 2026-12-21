@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-15T07:38:04+00:00",
- "count": 1001,
+ "generatedAt": "2026-12-21T19:48:17+00:00",
+ "count": 1008,
  "roles": [
   {
    "id": "76c40f53-2c1e-4841-aeb5-e870be0528ba",
@@ -3179,9 +3179,7 @@
     "Microsoft.HybridCompute/privateLinkScopes/read",
     "Microsoft.HybridCompute/settings/read",
     "Microsoft.HybridCompute/settings/write",
-    "Microsoft.Insights/dataCollectionRuleAssociations/delete",
-    "Microsoft.Insights/dataCollectionRuleAssociations/read",
-    "Microsoft.Insights/dataCollectionRuleAssociations/write"
+    "Microsoft.Insights/dataCollectionRuleAssociations/read"
    ],
    "notActions": [],
    "dataActions": [],
@@ -6728,8 +6726,12 @@
     "Microsoft.AzureResilienceManagement/recoveryPlans/delete",
     "Microsoft.AzureResilienceManagement/recoveryPlans/failover/action",
     "Microsoft.AzureResilienceManagement/recoveryPlans/failoverCommit/action",
+    "Microsoft.AzureResilienceManagement/recoveryPlans/fetchRecoveryPoints/action",
     "Microsoft.AzureResilienceManagement/recoveryPlans/finalize/action",
     "Microsoft.AzureResilienceManagement/recoveryPlans/read",
+    "Microsoft.AzureResilienceManagement/recoveryPlans/recoveryConfigProfiles/delete",
+    "Microsoft.AzureResilienceManagement/recoveryPlans/recoveryConfigProfiles/read",
+    "Microsoft.AzureResilienceManagement/recoveryPlans/recoveryConfigProfiles/write",
     "Microsoft.AzureResilienceManagement/recoveryPlans/recoveryJobs/cancel/action",
     "Microsoft.AzureResilienceManagement/recoveryPlans/recoveryJobs/read",
     "Microsoft.AzureResilienceManagement/recoveryPlans/recoveryJobs/recoveryJobResources/read",
@@ -6737,6 +6739,7 @@
     "Microsoft.AzureResilienceManagement/recoveryPlans/recoveryJobs/retry/action",
     "Microsoft.AzureResilienceManagement/recoveryPlans/recoveryResources/read",
     "Microsoft.AzureResilienceManagement/recoveryPlans/reprotect/action",
+    "Microsoft.AzureResilienceManagement/recoveryPlans/restore/action",
     "Microsoft.AzureResilienceManagement/recoveryPlans/testFailover/action",
     "Microsoft.AzureResilienceManagement/recoveryPlans/testFailoverCleanup/action",
     "Microsoft.AzureResilienceManagement/recoveryPlans/updateResources/action",
@@ -6744,6 +6747,7 @@
     "Microsoft.AzureResilienceManagement/recoveryPlans/validateForFailoverCommit/action",
     "Microsoft.AzureResilienceManagement/recoveryPlans/validateForOperation/action",
     "Microsoft.AzureResilienceManagement/recoveryPlans/validateForReprotect/action",
+    "Microsoft.AzureResilienceManagement/recoveryPlans/validateForRestore/action",
     "Microsoft.AzureResilienceManagement/recoveryPlans/validateForTestFailover/action",
     "Microsoft.AzureResilienceManagement/recoveryPlans/validateForTestFailoverCleanup/action",
     "Microsoft.AzureResilienceManagement/recoveryPlans/write",
@@ -9382,6 +9386,7 @@
     "Microsoft.CognitiveServices/*"
    ],
    "notDataActions": [
+    "Microsoft.CognitiveServices/accounts/AIServices/agents/endpoints/UserIdentityImpersonation/action",
     "Microsoft.CognitiveServices/accounts/AIServices/fine_tuning_deployments/write",
     "Microsoft.CognitiveServices/accounts/OpenAI/fine-tunes-deployments/write"
    ]
@@ -9515,11 +9520,26 @@
     "Microsoft.CognitiveServices/accounts/TextAnalytics/*"
    ],
    "notDataActions": [
+    "Microsoft.CognitiveServices/accounts/ConversationalLanguageUnderstanding/projects/delete",
     "Microsoft.CognitiveServices/accounts/ConversationalLanguageUnderstanding/projects/deployments/write",
+    "Microsoft.CognitiveServices/accounts/ConversationalLanguageUnderstanding/projects/models/delete",
     "Microsoft.CognitiveServices/accounts/Language/*/projects/delete",
     "Microsoft.CognitiveServices/accounts/Language/*/projects/deployments/delete",
     "Microsoft.CognitiveServices/accounts/Language/*/projects/deployments/swap/action",
     "Microsoft.CognitiveServices/accounts/Language/*/projects/deployments/write",
+    "Microsoft.CognitiveServices/accounts/Language/analyze-conversations/projects/authorize-copy/action",
+    "Microsoft.CognitiveServices/accounts/Language/analyze-conversations/projects/deployments/delete-from-resources/action",
+    "Microsoft.CognitiveServices/accounts/Language/analyze-conversations/projects/exported-models/delete",
+    "Microsoft.CognitiveServices/accounts/Language/analyze-conversations/projects/models/delete",
+    "Microsoft.CognitiveServices/accounts/Language/analyze-conversations/projects/resources/assign/action",
+    "Microsoft.CognitiveServices/accounts/Language/analyze-conversations/projects/resources/unassign/action",
+    "Microsoft.CognitiveServices/accounts/Language/analyze-text/projects/authorize-copy/action",
+    "Microsoft.CognitiveServices/accounts/Language/analyze-text/projects/deployments/delete-from-resources/action",
+    "Microsoft.CognitiveServices/accounts/Language/analyze-text/projects/exported-models/delete",
+    "Microsoft.CognitiveServices/accounts/Language/analyze-text/projects/models/delete",
+    "Microsoft.CognitiveServices/accounts/Language/analyze-text/projects/resources/assign/action",
+    "Microsoft.CognitiveServices/accounts/Language/analyze-text/projects/resources/unassign/action",
+    "Microsoft.CognitiveServices/accounts/LanguageAuthoring/projects/delete",
     "Microsoft.CognitiveServices/accounts/LanguageAuthoring/projects/publish/action",
     "Microsoft.CognitiveServices/accounts/TextAnalytics/QnaMaker/*"
    ]
@@ -13446,6 +13466,17 @@
    "notDataActions": []
   },
   {
+   "id": "2f17ac47-730e-4810-8197-62fe6f215cdf",
+   "name": "EAndM Data User",
+   "description": "Process health data in E&M service API",
+   "actions": [],
+   "notActions": [],
+   "dataActions": [
+    "Microsoft.HealthBot/healthBots/AIActions/EAndM/Process/Action"
+   ],
+   "notDataActions": []
+  },
+  {
    "id": "bc578a8a-7f30-4777-bc46-55f9058a8388",
    "name": "EBM Calc Data User",
    "description": "Process health data in EBM Calc service API",
@@ -15497,6 +15528,67 @@
    "dataActions": [
     "Microsoft.InferenceService/inferenceAccounts/invoke/*"
    ],
+   "notDataActions": []
+  },
+  {
+   "id": "287c0c12-5d8d-46da-abcf-790489280b65",
+   "name": "InfinityDB Contributor",
+   "description": "Lets you manage InfinityDB accounts and their resources. This role is in preview and subject to change.",
+   "actions": [
+    "Microsoft.InfinityDB/accounts/availableRegions/read",
+    "Microsoft.InfinityDB/accounts/databases/delete",
+    "Microsoft.InfinityDB/accounts/databases/listCredentials/action",
+    "Microsoft.InfinityDB/accounts/databases/read",
+    "Microsoft.InfinityDB/accounts/databases/write",
+    "Microsoft.InfinityDB/accounts/delete",
+    "Microsoft.InfinityDB/accounts/integrations/delete",
+    "Microsoft.InfinityDB/accounts/integrations/describeStream/action",
+    "Microsoft.InfinityDB/accounts/integrations/listFiles/action",
+    "Microsoft.InfinityDB/accounts/integrations/read",
+    "Microsoft.InfinityDB/accounts/integrations/write",
+    "Microsoft.InfinityDB/accounts/integrationTypes/delete",
+    "Microsoft.InfinityDB/accounts/integrationTypes/read",
+    "Microsoft.InfinityDB/accounts/integrationTypes/write",
+    "Microsoft.InfinityDB/accounts/presets/delete",
+    "Microsoft.InfinityDB/accounts/presets/execute/action",
+    "Microsoft.InfinityDB/accounts/presets/read",
+    "Microsoft.InfinityDB/accounts/presets/write",
+    "Microsoft.InfinityDB/accounts/presetTypes/delete",
+    "Microsoft.InfinityDB/accounts/presetTypes/read",
+    "Microsoft.InfinityDB/accounts/presetTypes/write",
+    "Microsoft.InfinityDB/accounts/read",
+    "Microsoft.InfinityDB/accounts/write",
+    "Microsoft.InfinityDB/checkNameAvailability/action",
+    "Microsoft.InfinityDB/locations/operationStatuses/read",
+    "Microsoft.InfinityDB/operations/read",
+    "Microsoft.InfinityDB/regions/read",
+    "Microsoft.Resources/deployments/*",
+    "Microsoft.Resources/subscriptions/resourceGroups/read"
+   ],
+   "notActions": [],
+   "dataActions": [],
+   "notDataActions": []
+  },
+  {
+   "id": "d42fe596-4efd-4a5a-b557-8e5f423013cb",
+   "name": "InfinityDB Reader",
+   "description": "Lets you view InfinityDB accounts and their resources. This role is in preview and subject to change.",
+   "actions": [
+    "Microsoft.InfinityDB/accounts/availableRegions/read",
+    "Microsoft.InfinityDB/accounts/databases/read",
+    "Microsoft.InfinityDB/accounts/integrations/read",
+    "Microsoft.InfinityDB/accounts/integrationTypes/read",
+    "Microsoft.InfinityDB/accounts/presets/read",
+    "Microsoft.InfinityDB/accounts/presetTypes/read",
+    "Microsoft.InfinityDB/accounts/read",
+    "Microsoft.InfinityDB/locations/operationStatuses/read",
+    "Microsoft.InfinityDB/operations/read",
+    "Microsoft.InfinityDB/regions/read",
+    "Microsoft.Resources/deployments/read",
+    "Microsoft.Resources/subscriptions/resourceGroups/read"
+   ],
+   "notActions": [],
+   "dataActions": [],
    "notDataActions": []
   },
   {
@@ -18374,6 +18466,17 @@
    "notDataActions": []
   },
   {
+   "id": "1d18a0dd-a07b-4dd8-97f7-53ae3de5b894",
+   "name": "ORO Usage Operations Precheck Operator",
+   "description": "Allows an approved service identity to invoke Usage Operations Precheck api.",
+   "actions": [],
+   "notActions": [],
+   "dataActions": [
+    "Microsoft.UsageBilling/accounts/usageoperations/precheck/action"
+   ],
+   "notDataActions": []
+  },
+  {
    "id": "8e3af657-a8ff-443c-a75c-2fe8c4bcb635",
    "name": "Owner",
    "description": "Grants full access to manage all resources, including the ability to assign roles in Azure RBAC.",
@@ -21031,6 +21134,18 @@
    "notDataActions": []
   },
   {
+   "id": "00a52efa-d2d5-4132-af96-c9dc04ee336d",
+   "name": "Storage Blob Metadata Reader",
+   "description": "Allows read access to Azure Storage blob metadata snapshots and journals in the $metadata container.",
+   "actions": [],
+   "notActions": [],
+   "dataActions": [
+    "Microsoft.Storage/storageAccounts/blobServices/metadata/journal/read",
+    "Microsoft.Storage/storageAccounts/blobServices/metadata/snapshot/read"
+   ],
+   "notDataActions": []
+  },
+  {
    "id": "9d819e60-1b9f-4871-b492-4e6cdee0b50a",
    "name": "Storage Connector Contributor",
    "description": "Allows creating and managing storage connectors to access remote data sources in-place in a storage account. This role is in preview and subject to change.",
@@ -21080,6 +21195,28 @@
    "notActions": [],
    "dataActions": [
     "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read"
+   ],
+   "notDataActions": []
+  },
+  {
+   "id": "6178c21c-f767-47db-955b-c05330d6e6aa",
+   "name": "Storage Discovery Insights Data Collector",
+   "description": "Authorize Storage Discovery to collect insights from the assigned scope when configuring a workspace root. Does not grant insight reading, workspace management, or access to Storage data.",
+   "actions": [],
+   "notActions": [],
+   "dataActions": [
+    "Microsoft.StorageDiscovery/insights/collect/action"
+   ],
+   "notDataActions": []
+  },
+  {
+   "id": "7c009428-7dd2-4018-998e-c8adbf9c0635",
+   "name": "Storage Discovery Insights Data Reader",
+   "description": "Read insights from a Storage Discovery workspace. Does not grant workspace management, collection configuration, or access to Storage data.",
+   "actions": [],
+   "notActions": [],
+   "dataActions": [
+    "Microsoft.StorageDiscovery/insights/read"
    ],
    "notDataActions": []
   },
