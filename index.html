@@ -485,8 +485,8 @@
           <li><strong>Moindre privilège :</strong> le rôle le plus restreint, à la portée la plus petite possible.</li>
           <li><strong>Attribuer à des groupes</strong> plutôt qu'à des personnes (pour Entra ID, le groupe doit être <em>role-assignable</em>).</li>
           <li><strong>PIM</strong> (Entra ID P2) : rendre les rôles privilégiés éligibles et activables à la demande, avec justification et durée limitée.</li>
-          <li><strong>Unités administratives</strong> : en MSP ou multi-sites, limiter un Helpdesk Administrator à un sous-ensemble d'utilisateurs.</li>
-          <li><strong>Comptes d'urgence</strong> : au moins deux comptes break-glass Administrateur général exclus de l'accès conditionnel, surveillés.</li>
+          <li><strong>Unités administratives</strong> : dans une organisation avec plusieurs sites, filiales ou départements, limiter par exemple un Helpdesk Administrator aux utilisateurs de son site.</li>
+          <li><strong>Comptes d'urgence</strong> : au moins deux comptes Administrateur général uniquement dans le cloud (domaine .onmicrosoft.com), protégés par une méthode résistante à l'hameçonnage comme une clé FIDO2 (passkey), exclus des stratégies d'accès conditionnel qui bloquent ou restreignent la connexion, et surveillés.</li>
           <li><strong>Identités managées</strong> pour les applications plutôt que des secrets de principal de service.</li>
           <li><strong>Revues d'accès</strong> régulières sur les rôles privilégiés.</li>
         </ul>
@@ -519,8 +519,8 @@
           <li><strong>Least privilege:</strong> the most restricted role, at the smallest possible scope.</li>
           <li><strong>Assign to groups</strong> rather than individuals (for Entra ID, the group must be <em>role-assignable</em>).</li>
           <li><strong>PIM</strong> (Entra ID P2): make privileged roles eligible and activated on demand, with justification and a limited duration.</li>
-          <li><strong>Administrative units</strong>: for an MSP or multiple sites, limit a Helpdesk Administrator to a subset of users.</li>
-          <li><strong>Emergency access accounts</strong>: at least two monitored break-glass Global Administrator accounts excluded from Conditional Access.</li>
+          <li><strong>Administrative units</strong>: in an organization with several sites, subsidiaries or departments, limit for example a Helpdesk Administrator to the users of their site.</li>
+          <li><strong>Emergency access accounts</strong>: at least two cloud-only Global Administrator accounts (.onmicrosoft.com domain), protected by a phishing-resistant method such as a FIDO2 key (passkey), excluded from Conditional Access policies that block or restrict sign-in, and monitored.</li>
           <li><strong>Managed identities</strong> for applications rather than service principal secrets.</li>
           <li>Regular <strong>access reviews</strong> of privileged roles.</li>
         </ul>
@@ -686,7 +686,7 @@ const ROLES = [
     desc: "Lit tout ce que l'Administrateur général peut voir, sans rien modifier.",
     can: ["Lire la configuration du tenant et de nombreux services M365", "Lire les clés de récupération BitLocker des appareils"],
     cannot: ["Modifier quoi que ce soit", "Lire le contenu des boîtes aux lettres"],
-    tips: "Excellent pour les audits. Microsoft le classe comme rôle privilégié : il donne accès aux clés BitLocker, à réserver aux personnes de confiance. Quelques portails ne le prennent pas encore entièrement en charge." },
+    tips: "Excellent pour les audits. Microsoft le classe comme rôle privilégié. Il donne notamment accès aux clés BitLocker : à réserver aux personnes de confiance. Quelques portails ne le prennent pas encore entièrement en charge." },
   { id: "privileged-role-admin", name: "Privileged Role Administrator", fr: "Administrateur de rôle privilégié", type: "entra", cat: "Accès", risk: 4,
     desc: "Gère les attributions de rôles Entra ID et Privileged Identity Management.",
     can: ["Attribuer tous les rôles Entra, y compris Administrateur général", "Configurer PIM", "Créer et supprimer les consentements aux permissions déléguées des applications"],
@@ -696,7 +696,7 @@ const ROLES = [
     desc: "Crée et gère les utilisateurs et les groupes.",
     can: ["Créer, modifier et supprimer des utilisateurs et groupes", "Réinitialiser les mots de passe des non-administrateurs et de certains rôles limités", "Gérer les tickets de support", "Créer et supprimer les consentements aux permissions déléguées des applications"],
     cannot: ["Réinitialiser le mot de passe d'un Administrateur général", "Attribuer des rôles d'administration"],
-    tips: "Utilisable à la portée d'une unité administrative pour limiter à un site ou un client." },
+    tips: "Utilisable à la portée d'une unité administrative pour se limiter à un site, une filiale ou un département." },
   { id: "helpdesk-admin", name: "Helpdesk Administrator", fr: "Administrateur du support technique", type: "entra", cat: "Identités", risk: 2, au: true,
     desc: "Réinitialise les mots de passe et révoque les sessions des non-administrateurs.",
     can: ["Réinitialiser les mots de passe des utilisateurs non administrateurs", "Invalider les jetons d'actualisation (forcer la reconnexion)", "Lire les clés de récupération BitLocker des appareils"],
@@ -756,7 +756,7 @@ const ROLES = [
     desc: "Lit les informations et rapports de sécurité.",
     can: ["Consulter rapports de sécurité, alertes, journaux de connexion et d'audit", "Lire les clés de récupération BitLocker des appareils"],
     cannot: ["Modifier quoi que ce soit"],
-    tips: "Pour un SOC externe ou un auditeur. Microsoft le classe comme rôle privilégié, notamment parce qu'il donne accès aux clés BitLocker." },
+    tips: "Pour un SOC externe ou un auditeur. Microsoft le classe comme rôle privilégié. Il donne notamment accès aux clés BitLocker." },
   { id: "ca-admin", name: "Conditional Access Administrator", fr: "Administrateur de l'accès conditionnel", type: "entra", cat: "Sécurité", risk: 3,
     desc: "Gère les stratégies d'accès conditionnel.",
     can: ["Créer, modifier et supprimer des stratégies d'accès conditionnel", "Gérer les emplacements nommés"],
@@ -841,16 +841,16 @@ const NEEDS = [
   { d: "azure", label: "Gérer toutes les ressources d'un projet, sans gérer les accès", role: "contributor", alts: ["owner"] },
   { d: "azure", label: "Tout gérer, y compris donner des accès", role: "owner", alts: ["contributor", "rbac-admin"], why: "Souvent, Contributeur + Role Based Access Control Administrator avec conditions suffit et évite Propriétaire." },
   { d: "azure", label: "Donner des accès à d'autres, sans gérer les ressources", role: "rbac-admin", alts: ["user-access-administrator"] },
-  { d: "azure", label: "Créer, démarrer, arrêter et redimensionner des VM", role: "vm-contributor", alts: ["contributor"] },
+  { d: "azure", label: "Créer, démarrer, arrêter et redimensionner des VM", role: "vm-contributor", alts: ["contributor"], why: "Ce rôle donne aussi Run Command et les extensions. Si la personne doit seulement démarrer, arrêter et redémarrer des VM, aucun rôle intégré ne fait juste ça : créer un rôle personnalisé avec start, restart, deallocate et read sur Microsoft.Compute/virtualMachines." },
   { d: "azure", label: "Se connecter à une VM avec son compte Entra (utilisateur standard)", role: "vm-user-login", alts: ["vm-admin-login"] },
   { d: "azure", label: "Se connecter à une VM en administrateur local (compte Entra)", role: "vm-admin-login", alts: ["vm-user-login"] },
   { d: "azure", label: "Gérer réseaux virtuels, NSG, VPN, load balancers", role: "network-contributor", alts: [] },
   { d: "azure", label: "Configurer des comptes de stockage", role: "storage-account-contributor", alts: ["blob-data-contributor"] },
-  { d: "azure", label: "Lire des fichiers blob", role: "blob-data-reader", alts: ["blob-data-contributor"] },
-  { d: "azure", label: "Lire, écrire et supprimer des fichiers blob", role: "blob-data-contributor", alts: ["blob-data-owner", "blob-data-reader"] },
-  { d: "azure", label: "Permettre à une application de lire des secrets Key Vault", role: "kv-secrets-user", alts: ["kv-secrets-officer"] },
-  { d: "azure", label: "Gérer les secrets d'un Key Vault", role: "kv-secrets-officer", alts: ["kv-administrator"] },
-  { d: "azure", label: "Administrer tout le contenu d'un Key Vault (clés, secrets, certificats)", role: "kv-administrator", alts: ["kv-secrets-officer"] },
+  { d: "azure", label: "Lire des fichiers blob", role: "blob-data-reader", alts: ["blob-data-contributor"], why: "Pour parcourir les fichiers dans le portail Azure avec son compte Entra, il faut aussi le rôle Lecteur (Reader) sur le compte de stockage." },
+  { d: "azure", label: "Lire, écrire et supprimer des fichiers blob", role: "blob-data-contributor", alts: ["blob-data-owner", "blob-data-reader"], why: "Pour parcourir les fichiers dans le portail Azure avec son compte Entra, il faut aussi le rôle Lecteur (Reader) sur le compte de stockage." },
+  { d: "azure", label: "Permettre à une application de lire des secrets Key Vault", role: "kv-secrets-user", alts: ["kv-secrets-officer"], why: "Fonctionne seulement si le coffre utilise le modèle d'autorisation « Contrôle d'accès en fonction du rôle Azure », pas les stratégies d'accès." },
+  { d: "azure", label: "Gérer les secrets d'un Key Vault", role: "kv-secrets-officer", alts: ["kv-administrator"], why: "Fonctionne seulement si le coffre utilise le modèle d'autorisation « Contrôle d'accès en fonction du rôle Azure », pas les stratégies d'accès." },
+  { d: "azure", label: "Administrer tout le contenu d'un Key Vault (clés, secrets, certificats)", role: "kv-administrator", alts: ["kv-secrets-officer"], why: "Fonctionne seulement si le coffre utilise le modèle d'autorisation « Contrôle d'accès en fonction du rôle Azure », pas les stratégies d'accès." },
   { d: "azure", label: "Configurer et gérer Azure Backup", role: "backup-contributor", alts: ["backup-operator"] },
   { d: "azure", label: "Lancer sauvegardes et restaurations, sans pouvoir supprimer", role: "backup-operator", alts: ["backup-contributor"] },
   { d: "azure", label: "Consulter métriques, journaux et alertes", role: "monitoring-reader", alts: ["monitoring-contributor"] },
@@ -858,7 +858,7 @@ const NEEDS = [
   { d: "azure", label: "Consulter les coûts et budgets", role: "cost-management-reader", alts: [] },
   { d: "azure", label: "Créer et assigner des stratégies Azure Policy", role: "resource-policy-contributor", alts: [] },
   { d: "azure", label: "Gérer uniquement les étiquettes (tags)", role: "tag-contributor", alts: [] },
-  { d: "azure", label: "Tirer des images d'un registre ACR (AKS, App Service)", role: "acrpull", alts: [] },
+  { d: "azure", label: "Tirer des images d'un registre ACR (AKS, App Service)", role: "acrpull", alts: [], why: "Si le registre est en mode « RBAC Registry + ABAC Repository Permissions », AcrPull n'est pas pris en compte : utiliser Container Registry Repository Reader." },
   { d: "azure", label: "Donner accès à Azure Virtual Desktop", role: "avd-user", alts: ["vm-user-login"] },
   { d: "azure", label: "Gérer Defender for Cloud (recommandations, alertes)", role: "security-admin-azure", alts: ["reader"] },
   // Entra
@@ -994,7 +994,7 @@ const ROLE_EN = {
   "global-reader": { desc: "Reads everything a Global Administrator can see, without changing anything.",
     can: ["Read the tenant configuration and many M365 services", "Read device BitLocker recovery keys"],
     cannot: ["Change anything", "Read mailbox content"],
-    tips: "Excellent for audits. Microsoft classifies it as a privileged role: it gives access to BitLocker keys, so keep it for trusted people. A few portals don't fully support it yet." },
+    tips: "Excellent for audits. Microsoft classifies it as a privileged role. Among other things it gives access to BitLocker keys, so keep it for trusted people. A few portals don't fully support it yet." },
   "privileged-role-admin": { desc: "Manages Entra ID role assignments and Privileged Identity Management.",
     can: ["Assign all Entra roles, including Global Administrator", "Configure PIM", "Create and delete consents to applications' delegated permissions"],
     cannot: ["Manage users or services directly"],
@@ -1002,7 +1002,7 @@ const ROLE_EN = {
   "user-admin": { desc: "Creates and manages users and groups.",
     can: ["Create, modify and delete users and groups", "Reset passwords for non-admins and some limited roles", "Manage support tickets", "Create and delete consents to applications' delegated permissions"],
     cannot: ["Reset a Global Administrator's password", "Assign admin roles"],
-    tips: "Can be scoped to an administrative unit to limit it to a site or a client." },
+    tips: "Can be scoped to an administrative unit to limit it to a site, a subsidiary or a department." },
   "helpdesk-admin": { desc: "Resets passwords and revokes sessions for non-administrators.",
     can: ["Reset passwords of non-admin users", "Invalidate refresh tokens (force a new sign-in)", "Read device BitLocker recovery keys"],
     cannot: ["Create or delete users", "Reset passwords of privileged administrators"],
@@ -1050,7 +1050,7 @@ const ROLE_EN = {
   "security-reader-entra": { desc: "Reads security information and reports.",
     can: ["View security reports, alerts, sign-in and audit logs", "Read device BitLocker recovery keys"],
     cannot: ["Change anything"],
-    tips: "For an external SOC or an auditor. Microsoft classifies it as a privileged role, notably because it gives access to BitLocker keys." },
+    tips: "For an external SOC or an auditor. Microsoft classifies it as a privileged role. Among other things it gives access to BitLocker keys." },
   "ca-admin": { desc: "Manages Conditional Access policies.",
     can: ["Create, modify and delete Conditional Access policies", "Manage named locations"],
     cannot: ["Manage users or authentication"],
@@ -1074,16 +1074,16 @@ const NEED_EN = {
   "Gérer toutes les ressources d'un projet, sans gérer les accès": "Manage all resources of a project, without managing access",
   "Tout gérer, y compris donner des accès": ["Manage everything, including granting access", "Often, Contributor + Role Based Access Control Administrator with conditions is enough and avoids Owner."],
   "Donner des accès à d'autres, sans gérer les ressources": "Grant access to others, without managing resources",
-  "Créer, démarrer, arrêter et redimensionner des VM": "Create, start, stop and resize VMs",
+  "Créer, démarrer, arrêter et redimensionner des VM": ["Create, start, stop and resize VMs", "This role also grants Run Command and extensions. If the person only needs to start, stop and restart VMs, no built-in role does just that: create a custom role with start, restart, deallocate and read on Microsoft.Compute/virtualMachines."],
   "Se connecter à une VM avec son compte Entra (utilisateur standard)": "Sign in to a VM with an Entra account (standard user)",
   "Se connecter à une VM en administrateur local (compte Entra)": "Sign in to a VM as local administrator (Entra account)",
   "Gérer réseaux virtuels, NSG, VPN, load balancers": "Manage virtual networks, NSGs, VPNs, load balancers",
   "Configurer des comptes de stockage": "Configure storage accounts",
-  "Lire des fichiers blob": "Read blob files",
-  "Lire, écrire et supprimer des fichiers blob": "Read, write and delete blob files",
-  "Permettre à une application de lire des secrets Key Vault": "Let an application read Key Vault secrets",
-  "Gérer les secrets d'un Key Vault": "Manage the secrets of a Key Vault",
-  "Administrer tout le contenu d'un Key Vault (clés, secrets, certificats)": "Administer all Key Vault content (keys, secrets, certificates)",
+  "Lire des fichiers blob": ["Read blob files", "To browse files in the Azure portal with an Entra account, the Reader role on the storage account is also needed."],
+  "Lire, écrire et supprimer des fichiers blob": ["Read, write and delete blob files", "To browse files in the Azure portal with an Entra account, the Reader role on the storage account is also needed."],
+  "Permettre à une application de lire des secrets Key Vault": ["Let an application read Key Vault secrets", "Only works if the vault uses the Azure role-based access control permission model, not access policies."],
+  "Gérer les secrets d'un Key Vault": ["Manage the secrets of a Key Vault", "Only works if the vault uses the Azure role-based access control permission model, not access policies."],
+  "Administrer tout le contenu d'un Key Vault (clés, secrets, certificats)": ["Administer all Key Vault content (keys, secrets, certificates)", "Only works if the vault uses the Azure role-based access control permission model, not access policies."],
   "Configurer et gérer Azure Backup": "Configure and manage Azure Backup",
   "Lancer sauvegardes et restaurations, sans pouvoir supprimer": "Run backups and restores, without being able to delete",
   "Consulter métriques, journaux et alertes": "View metrics, logs and alerts",
@@ -1091,7 +1091,7 @@ const NEED_EN = {
   "Consulter les coûts et budgets": "View costs and budgets",
   "Créer et assigner des stratégies Azure Policy": "Create and assign Azure Policy policies",
   "Gérer uniquement les étiquettes (tags)": "Manage tags only",
-  "Tirer des images d'un registre ACR (AKS, App Service)": "Pull images from an ACR registry (AKS, App Service)",
+  "Tirer des images d'un registre ACR (AKS, App Service)": ["Pull images from an ACR registry (AKS, App Service)", "If the registry uses the \"RBAC Registry + ABAC Repository Permissions\" mode, AcrPull isn't honored: use Container Registry Repository Reader."],
   "Donner accès à Azure Virtual Desktop": "Grant access to Azure Virtual Desktop",
   "Gérer Defender for Cloud (recommandations, alertes)": "Manage Defender for Cloud (recommendations, alerts)",
   "Réinitialiser les mots de passe des utilisateurs (support L1)": "Reset user passwords (L1 support)",
@@ -1190,7 +1190,7 @@ const I18N = {
   en: {
     title: "Choose the right Azure and Entra ID role",
     headline: "Which role to give, without giving too much?",
-    subtitle: "A least-privilege assistant for Azure RBAC and Microsoft Entra ID, backed by Microsoft's own recommendations.",
+    subtitle: "A least-privilege assistant for Azure RBAC and Microsoft Entra ID, based on Microsoft's recommendations.",
     tab_wizard: "Find a role", tab_roles: "Browse roles", tab_compare: "Compare", tab_basics: "Azure or Entra?",
     brand_tool: "Roles", theme_toggle: "Switch between light and dark mode",
     ex_label: "Example:", examples_label: "Examples:", try_example: "Try this example", see_compare: "See this comparison",
