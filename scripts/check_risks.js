@@ -13,6 +13,8 @@
    3. Les permissions sensibles Azure : signale un rôle qui a un joker en écriture sur une zone sensible
       sans qu'aucune permission de la liste NdaoTech (AZ_SENSITIVE) n'y soit repérée.
 
+   4. Les fiches commentées : chaque permission sensible accordée par le rôle doit être mentionnée dans la fiche.
+
    Affiche un avertissement dans GitHub Actions pour chaque écart. Ne bloque jamais le robot. */
 const fs = require("fs");
 const path = require("path");
@@ -189,6 +191,46 @@ else for (const off of azure) {
   if (holes.length) sensIssues.push(`${off.name} : joker en écriture sur ${holes.map(z => z.a + "*").join(", ")} sans aucune permission sensible repérée dans cette zone, compléter AZ_SENSITIVE`);
 }
 
+/* ---------- Fiches commentées : chaque permission sensible accordée doit être mentionnée ----------
+   Azure : chaque permission de AZ_SENSITIVE accordée par le rôle doit avoir un de ses mots-clés (kw)
+   dans la description, les « peut » ou le conseil de la fiche (FR).
+   Entra : chaque permission que Microsoft étiquette privilégiée et que le rôle accorde doit être évoquée,
+   pour les familles connues ci-dessous (mots-clés FR). Évite qu'une fiche juste soit incomplète. */
+const mentionIssues = [];
+const ENTRA_FAMILIES = [
+  [/bitlockerKeys/i, "BitLocker"], [/deviceLocalCredentials/i, "LAPS|mots? de passe (de l'administrateur )?locaux?"],
+  [/users\/password/i, "mots? de passe"], [/authenticationMethods/i, "méthodes? d'authentification|MFA|authentification"],
+  [/credentials\/update/i, "secret|certificat|identifiant"], [/oAuth2PermissionGrants/i, "consentement"],
+  [/roleAssignments/i, "rôle"], [/domains\/federation/i, "fédération"],
+];
+const nrm = x => String(x).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/’/g, "'").toLowerCase();
+const has = (text, kw) => new RegExp(nrm(kw), "i").test(nrm(text));
+const privCount = Object.keys(priv).length;
+for (const r of ROLES) {
+  const off = (r.type === "entra" ? entra : azure).find(o => o.name.toLowerCase() === r.name.toLowerCase());
+  if (!off) continue;
+  // Rôles qui accordent tout : la fiche doit le dire en clair, pas lister chaque permission (relu à la main)
+  if (r.type === "azure" && (off.actions || []).includes("*")) continue;
+  if (r.type === "entra" && privCount && Object.keys(priv).filter(a => entraGrants(off, a)).length > 0.8 * privCount) continue;
+  const text = [r.desc, r.tips, ...r.can].join(" ");
+  const missing = [];
+  if (r.type === "azure" && AZ_SENSITIVE) {
+    AZ_SENSITIVE.forEach(s => {
+      if (!azureGrants(off, (s.data ? "data:" : "") + s.p)) return;
+      if (!has(text, s.kw)) missing.push(`${s.p} (« ${s.fr} »)`);
+    });
+  } else if (r.type === "entra") {
+    const seen = new Set();
+    Object.keys(priv).forEach(a => {
+      if (!entraGrants(off, a)) return;
+      const fam = ENTRA_FAMILIES.find(([re]) => re.test(a));
+      if (!fam || seen.has(fam[1])) return;
+      if (!has(text, fam[1])) { seen.add(fam[1]); missing.push(`${a} (famille « ${fam[1]} »)`); }
+    });
+  }
+  missing.forEach(m => mentionIssues.push(`${r.name} : accorde ${m} mais la fiche n'en parle pas`));
+}
+
 const lines = ["## Fiches du guide : « ne peut pas »"];
 if (proofIssues.length) proofIssues.forEach(i => { console.log(`::warning::${i}`); lines.push(`- ${i}`); });
 else lines.push(`- Toutes les phrases vérifiables sont confirmées par les permissions officielles`);
@@ -200,6 +242,9 @@ else lines.push("- Tous les noms de rôles cités existent chez Microsoft");
 lines.push("", "## Traductions des permissions privilégiées");
 if (trIssues.length) trIssues.forEach(i => { console.log(`::warning::${i}`); lines.push(`- ${i}`); });
 else lines.push("- Toutes les permissions privilégiées utilisées par les rôles intégrés sont traduites");
+lines.push("", "## Fiches commentées : permissions sensibles mentionnées");
+if (mentionIssues.length) mentionIssues.forEach(i => { console.log(`::warning::${i}`); lines.push(`- ${i}`); });
+else lines.push("- Chaque permission sensible accordée par un rôle commenté est mentionnée dans sa fiche");
 lines.push("", "## Permissions sensibles Azure (liste NdaoTech)");
 if (sensIssues.length) sensIssues.forEach(i => { console.log(`::warning::${i}`); lines.push(`- ${i}`); });
 else lines.push(`- Aucun rôle Azure avec un joker en écriture sur une zone sensible sans permission sensible repérée`);

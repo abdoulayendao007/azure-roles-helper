@@ -191,6 +191,11 @@
   .sens h3 { margin-bottom: 4px; }
   .sens .sens-note { font-size: .86rem; color: var(--muted); margin: 0 0 8px; }
   ul.sens-list { padding: 0; list-style: none; margin: 0; }
+  details.perm-all { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 10px; }
+  details.perm-all summary { cursor: pointer; font-weight: 650; }
+  details.perm-all h4 { margin: 12px 0 4px; font-size: .9rem; }
+  details.perm-all ul { padding: 0; margin: 0; list-style: none; columns: 2 320px; column-gap: 24px; }
+  details.perm-all li { font: .8rem/1.5 var(--mono); overflow-wrap: anywhere; break-inside: avoid; padding: 1px 0; }
   ul.sens-list li { padding: 7px 0 7px 22px; position: relative; border-bottom: 1px solid var(--line); }
   ul.sens-list li::before { content: "!"; position: absolute; left: 4px; top: 7px; font-weight: 700; color: var(--rk3); }
   ul.sens-list code { display: block; font-size: .78rem; color: var(--muted); overflow-wrap: anywhere; margin-top: 2px; }
@@ -542,12 +547,12 @@ const ROLES = [
   // ===== AZURE RBAC =====
   { id: "owner", name: "Owner", fr: "Propriétaire", type: "azure", cat: "Général", risk: 4, scope: "rg",
     desc: "Accès complet aux ressources, y compris la capacité d'attribuer des rôles à d'autres.",
-    can: ["Créer, modifier et supprimer toutes les ressources dans la portée", "Attribuer des rôles Azure RBAC", "Créer des assignations Azure Policy et des verrous"],
+    can: ["Créer, modifier et supprimer toutes les ressources dans la portée", "Attribuer des rôles Azure RBAC", "Créer des assignations Azure Policy et des verrous", "Exécuter du code dans les VM et lire les clés et secrets de la plupart des services"],
     cannot: ["Gérer les utilisateurs, groupes ou licences Entra ID", "Lire les données via le plan de données sans rôle de données (mais il peut lister les clés d'accès d'un compte de stockage, ou s'attribuer un rôle de données)"],
     tips: "À réserver à très peu de comptes, idéalement en éligible via PIM. Éviter l'attribution permanente au niveau abonnement." },
   { id: "contributor", name: "Contributor", fr: "Contributeur", type: "azure", cat: "Général", risk: 3, scope: "rg",
     desc: "Gère toutes les ressources, mais ne peut pas donner d'accès.",
-    can: ["Créer, modifier et supprimer toutes les ressources dans la portée", "Lister les clés d'accès (stockage, etc.)"],
+    can: ["Créer, modifier et supprimer toutes les ressources dans la portée", "Lire les clés et secrets de la plupart des services (stockage, App Service, Cosmos DB, etc.)", "Exécuter du code dans les VM (Run Command, extensions)"],
     cannot: ["Attribuer des rôles", "Créer des assignations Azure Policy", "Créer ou supprimer des verrous de ressources"],
     tips: "Rôle par défaut des équipes projet, à donner au niveau du groupe de ressources. Rappel : l'accès aux clés donne indirectement accès aux données." },
   { id: "reader", name: "Reader", fr: "Lecteur", type: "azure", cat: "Général", risk: 1, scope: "sub",
@@ -557,7 +562,7 @@ const ROLES = [
     tips: "Idéal pour audit, auditeurs externes ou supervision. Peu risqué à l'échelle de l'abonnement, mais il voit toute la configuration des ressources." },
   { id: "user-access-administrator", name: "User Access Administrator", fr: "Administrateur de l'accès utilisateur", type: "azure", cat: "Accès", risk: 4, scope: "rg",
     desc: "Gère les accès aux ressources Azure, sans gérer les ressources elles-mêmes.",
-    can: ["Attribuer et retirer n'importe quel rôle Azure RBAC", "Lire toutes les ressources"],
+    can: ["Attribuer et retirer n'importe quel rôle Azure RBAC", "Lire toutes les ressources", "Gérer Azure Policy (attributions, exemptions) et supprimer des verrous de ressources"],
     cannot: ["Créer ou modifier des ressources (directement)"],
     tips: "Critique : il peut s'attribuer Propriétaire. Préférer Role Based Access Control Administrator avec des conditions." },
   { id: "rbac-admin", name: "Role Based Access Control Administrator", fr: "Administrateur du contrôle d'accès en fonction du rôle", type: "azure", cat: "Accès", risk: 3, scope: "rg",
@@ -566,8 +571,8 @@ const ROLES = [
     cannot: ["Gérer les accès par d'autres moyens (ex. : Azure Policy)", "Créer ou modifier des ressources"],
     tips: "Le bon choix pour déléguer la gestion des accès. Toujours ajouter une condition qui exclut Propriétaire, UAA et RBAC Admin." },
   { id: "vm-contributor", name: "Virtual Machine Contributor", fr: "Contributeur de machines virtuelles", type: "azure", cat: "Calcul", risk: 3, scope: "rg",
-    desc: "Gère les VM sans gérer le réseau ou le stockage auxquels elles sont reliées. Peut aussi agir à l'intérieur des VM grâce à Run Command et aux extensions.",
-    can: ["Créer, démarrer, arrêter, redimensionner et supprimer des VM", "Gérer disques, extensions et jeux de mise à l'échelle", "Connecter une VM à un sous-réseau existant", "Exécuter des commandes dans la VM avec les droits SYSTEM ou root (Run Command)", "Réinitialiser le mot de passe d'un compte local avec une extension", "Lister les clés d'accès des comptes de stockage (accès complet à leurs données)"],
+    desc: "Gère les VM sans gérer le réseau virtuel ou le compte de stockage auxquels elles sont reliées. Peut aussi agir à l'intérieur des VM grâce à Run Command et aux extensions.",
+    can: ["Créer, démarrer, arrêter, redimensionner et supprimer des VM", "Gérer disques, extensions et jeux de mise à l'échelle", "Connecter une VM à un sous-réseau existant", "Exécuter des commandes dans la VM avec les droits SYSTEM ou root (Run Command)", "Réinitialiser le mot de passe d'un compte local avec une extension", "Lister les clés d'accès des comptes de stockage (accès complet à leurs données)", "Attacher une IP publique existante ou associer un NSG existant (peut exposer la VM sur Internet)", "Configurer la sauvegarde des VM, y compris modifier les stratégies de sauvegarde (par exemple réduire la conservation)", "Ouvrir la console série (un compte local reste nécessaire pour se connecter)"],
     cannot: ["Se connecter à la VM avec un compte Entra (RDP/SSH via Entra)", "Gérer le réseau virtuel ou la configuration du compte de stockage"],
     tips: "Pour les opérateurs d'infrastructure. Run Command donne un contrôle complet du système d'exploitation : à limiter aux VM concernées, au niveau du groupe de ressources." },
   { id: "vm-admin-login", name: "Virtual Machine Administrator Login", fr: "Connexion de l'administrateur aux machines virtuelles", type: "azure", cat: "Calcul", risk: 3, scope: "resource",
@@ -587,7 +592,7 @@ const ROLES = [
     tips: "Pour l'équipe réseau. Risque élevé car une règle NSG ou une route peut exposer des ressources." },
   { id: "storage-account-contributor", name: "Storage Account Contributor", fr: "Contributeur de comptes de stockage", type: "azure", cat: "Stockage", risk: 3, scope: "rg",
     desc: "Gère les comptes de stockage, y compris l'accès aux clés du compte.",
-    can: ["Créer et configurer des comptes de stockage", "Lister et régénérer les clés d'accès"],
+    can: ["Créer et configurer des comptes de stockage", "Lister et régénérer les clés d'accès, et créer des jetons SAS"],
     cannot: ["Attribuer des rôles"],
     tips: "Attention : l'accès aux clés donne un accès complet aux données. Désactiver la clé partagée si possible et utiliser les rôles de données." },
   { id: "blob-data-owner", name: "Storage Blob Data Owner", fr: "Propriétaire des données Blob du stockage", type: "azure", cat: "Stockage", risk: 3, scope: "resource",
@@ -607,12 +612,12 @@ const ROLES = [
     tips: "Parfait pour une identité managée qui ne fait que lire." },
   { id: "kv-administrator", name: "Key Vault Administrator", fr: "Administrateur Key Vault", type: "azure", cat: "Sécurité", risk: 3, scope: "resource",
     desc: "Toutes les opérations du plan de données sur un coffre (clés, secrets, certificats).",
-    can: ["Gérer clés, secrets et certificats", "Lire le contenu des secrets"],
+    can: ["Gérer clés, secrets et certificats, y compris les supprimer et les purger définitivement", "Lire le contenu des secrets"],
     cannot: ["Gérer la ressource Key Vault elle-même", "Attribuer des rôles"],
     tips: "Fonctionne uniquement avec le modèle d'autorisation RBAC du coffre (pas les stratégies d'accès)." },
   { id: "kv-secrets-officer", name: "Key Vault Secrets Officer", fr: "Agent des secrets Key Vault", type: "azure", cat: "Sécurité", risk: 2, scope: "resource",
     desc: "Toute action sur les secrets d'un coffre, sauf gérer les autorisations.",
-    can: ["Créer, modifier, lire et supprimer des secrets"],
+    can: ["Créer, modifier, lire, supprimer et purger définitivement des secrets"],
     cannot: ["Gérer les clés et certificats", "Gérer les autorisations"],
     tips: "Pour une équipe qui gère les secrets d'une application, sans toucher aux clés de chiffrement." },
   { id: "kv-secrets-user", name: "Key Vault Secrets User", fr: "Utilisateur des secrets Key Vault", type: "azure", cat: "Sécurité", risk: 2, scope: "resource",
@@ -627,12 +632,12 @@ const ROLES = [
     tips: "Pour un NOC ou un outil de supervision externe." },
   { id: "monitoring-contributor", name: "Monitoring Contributor", fr: "Contributeur d'analyse", type: "azure", cat: "Supervision", risk: 2, scope: "rg",
     desc: "Lit les données de supervision et modifie les paramètres de supervision.",
-    can: ["Créer et modifier des règles d'alerte et groupes d'actions", "Configurer les paramètres de diagnostic", "Gérer les classeurs et tableaux de bord de supervision"],
+    can: ["Créer et modifier des règles d'alerte et groupes d'actions", "Configurer les paramètres de diagnostic", "Gérer les classeurs et tableaux de bord de supervision", "Purger définitivement des données Application Insights"],
     cannot: ["Gérer les ressources supervisées"],
     tips: "Pour l'équipe qui met en place les alertes." },
   { id: "backup-contributor", name: "Backup Contributor", fr: "Contributeur de sauvegarde", type: "azure", cat: "Sauvegarde", risk: 2, scope: "rg",
     desc: "Gère le service de sauvegarde, sans pouvoir supprimer de coffres ni donner d'accès.",
-    can: ["Créer et configurer des coffres Recovery Services", "Configurer et gérer la sauvegarde", "Lancer sauvegardes et restaurations", "Arrêter la protection et supprimer des données de sauvegarde"],
+    can: ["Créer et configurer des coffres Recovery Services", "Configurer et gérer la sauvegarde", "Lancer sauvegardes et restaurations", "Arrêter la protection et supprimer des données de sauvegarde", "Modifier les stratégies de sauvegarde (par exemple réduire la conservation)"],
     cannot: ["Supprimer des coffres Recovery Services", "Attribuer des rôles"],
     tips: "Peut supprimer des sauvegardes : activer la suppression réversible et l'immuabilité sur le coffre." },
   { id: "backup-operator", name: "Backup Operator", fr: "Opérateur de sauvegarde", type: "azure", cat: "Sauvegarde", risk: 2, scope: "rg",
@@ -647,7 +652,7 @@ const ROLES = [
     tips: "Pour la direction ou la comptabilité. Cost Management Contributor permet en plus de gérer les budgets." },
   { id: "resource-policy-contributor", name: "Resource Policy Contributor", fr: "Contributeur de la stratégie de ressources", type: "azure", cat: "Gouvernance", risk: 3, scope: "mg",
     desc: "Crée et gère les définitions et attributions Azure Policy.",
-    can: ["Créer des définitions et initiatives de stratégie", "Attribuer des stratégies"],
+    can: ["Créer des définitions et initiatives de stratégie", "Attribuer des stratégies", "Créer des exemptions de stratégie (lever une protection)"],
     cannot: ["Gérer les ressources directement"],
     tips: "Une stratégie DeployIfNotExists peut modifier des ressources : rôle à surveiller. Souvent attribué au groupe d'administration." },
   { id: "tag-contributor", name: "Tag Contributor", fr: "Contributeur de balises", type: "azure", cat: "Gouvernance", risk: 1, scope: "sub",
@@ -684,12 +689,12 @@ const ROLES = [
     tips: "Excellent pour les audits. Microsoft le classe comme rôle privilégié : il donne accès aux clés BitLocker, à réserver aux personnes de confiance. Quelques portails ne le prennent pas encore entièrement en charge." },
   { id: "privileged-role-admin", name: "Privileged Role Administrator", fr: "Administrateur de rôle privilégié", type: "entra", cat: "Accès", risk: 4,
     desc: "Gère les attributions de rôles Entra ID et Privileged Identity Management.",
-    can: ["Attribuer tous les rôles Entra, y compris Administrateur général", "Configurer PIM"],
+    can: ["Attribuer tous les rôles Entra, y compris Administrateur général", "Configurer PIM", "Créer et supprimer les consentements aux permissions déléguées des applications"],
     cannot: ["Gérer directement les utilisateurs ou services"],
     tips: "Équivalent en pratique à Administrateur général : à protéger de la même façon." },
   { id: "user-admin", name: "User Administrator", fr: "Administrateur des utilisateurs", type: "entra", cat: "Identités", risk: 3, au: true,
     desc: "Crée et gère les utilisateurs et les groupes.",
-    can: ["Créer, modifier et supprimer des utilisateurs et groupes", "Réinitialiser les mots de passe des non-administrateurs et de certains rôles limités", "Gérer les tickets de support"],
+    can: ["Créer, modifier et supprimer des utilisateurs et groupes", "Réinitialiser les mots de passe des non-administrateurs et de certains rôles limités", "Gérer les tickets de support", "Créer et supprimer les consentements aux permissions déléguées des applications"],
     cannot: ["Réinitialiser le mot de passe d'un Administrateur général", "Attribuer des rôles d'administration"],
     tips: "Utilisable à la portée d'une unité administrative pour limiter à un site ou un client." },
   { id: "helpdesk-admin", name: "Helpdesk Administrator", fr: "Administrateur du support technique", type: "entra", cat: "Identités", risk: 2, au: true,
@@ -744,7 +749,7 @@ const ROLES = [
     tips: "Peut exécuter du code sur tous les appareils gérés. Utiliser le RBAC d'Intune et les balises d'étendue pour restreindre." },
   { id: "security-admin-entra", name: "Security Administrator", fr: "Administrateur de la sécurité", type: "entra", cat: "Sécurité", risk: 3,
     desc: "Gère les fonctions de sécurité d'Entra ID et de Microsoft Defender.",
-    can: ["Gérer Identity Protection et les paramètres de sécurité", "Gérer les stratégies d'accès conditionnel", "Gérer Defender XDR", "Lire les clés de récupération BitLocker des appareils", "Désactiver des comptes, révoquer les sessions et réinitialiser des mots de passe (permissions ajoutées récemment par Microsoft)"],
+    can: ["Gérer Identity Protection et les paramètres de sécurité", "Gérer les stratégies d'accès conditionnel", "Gérer Defender XDR", "Lire les clés de récupération BitLocker des appareils", "Désactiver des comptes, révoquer les sessions et réinitialiser des mots de passe (permissions ajoutées récemment par Microsoft)", "Modifier la fédération des domaines (permission que Microsoft classe privilégiée)"],
     cannot: ["Attribuer des rôles"],
     tips: "Security Operator suffit pour traiter les alertes au quotidien." },
   { id: "security-reader-entra", name: "Security Reader", fr: "Lecteur de sécurité", type: "entra", cat: "Sécurité", risk: 2,
@@ -879,11 +884,11 @@ const NEEDS = [
 /* ---------- Contenu anglais des fiches et des besoins ---------- */
 const ROLE_EN = {
   "owner": { desc: "Full access to all resources, including the ability to assign roles to others.",
-    can: ["Create, modify and delete all resources in scope", "Assign Azure RBAC roles", "Create Azure Policy assignments and resource locks"],
+    can: ["Create, modify and delete all resources in scope", "Assign Azure RBAC roles", "Create Azure Policy assignments and resource locks", "Run code inside VMs and read keys and secrets of most services"],
     cannot: ["Manage Entra ID users, groups or licenses", "Read data through the data plane without a data role (but it can list storage account access keys, or assign itself a data role)"],
     tips: "Keep to very few accounts, ideally eligible through PIM. Avoid permanent assignment at subscription scope." },
   "contributor": { desc: "Manages all resources, but cannot grant access.",
-    can: ["Create, modify and delete all resources in scope", "List access keys (storage, etc.)"],
+    can: ["Create, modify and delete all resources in scope", "Read keys and secrets of most services (storage, App Service, Cosmos DB, etc.)", "Run code inside VMs (Run Command, extensions)"],
     cannot: ["Assign roles", "Create Azure Policy assignments", "Create or delete resource locks"],
     tips: "Default role for project teams, at resource group scope. Reminder: access to keys indirectly grants access to data." },
   "reader": { desc: "Views all resources without changing anything.",
@@ -891,15 +896,15 @@ const ROLE_EN = {
     cannot: ["Change anything", "Read blob, secret or key contents", "List access keys"],
     tips: "Ideal for audits, external auditors or monitoring. Low risk at subscription scope, but it sees the full configuration of every resource." },
   "user-access-administrator": { desc: "Manages access to Azure resources, without managing the resources themselves.",
-    can: ["Assign and remove any Azure RBAC role", "Read all resources"],
+    can: ["Assign and remove any Azure RBAC role", "Read all resources", "Manage Azure Policy (assignments, exemptions) and delete resource locks"],
     cannot: ["Create or modify resources (directly)"],
     tips: "Critical: it can assign itself Owner. Prefer Role Based Access Control Administrator with conditions." },
   "rbac-admin": { desc: "Assigns roles through Azure RBAC, optionally restricted by conditions on which roles can be assigned. Without a condition, it can assign Owner, just like User Access Administrator.",
     can: ["Assign and remove Azure RBAC roles", "Be limited by a condition (e.g. only Reader and Contributor, only to groups)"],
     cannot: ["Manage access through other means (e.g. Azure Policy)", "Create or modify resources"],
     tips: "The right choice to delegate access management. Always add a condition that excludes Owner, UAA and RBAC Admin." },
-  "vm-contributor": { desc: "Manages VMs without managing the network or storage they are connected to. Can also act inside the VMs through Run Command and extensions.",
-    can: ["Create, start, stop, resize and delete VMs", "Manage disks, extensions and scale sets", "Connect a VM to an existing subnet", "Run commands inside the VM as SYSTEM or root (Run Command)", "Reset a local account password with an extension", "List storage account access keys (full access to their data)"],
+  "vm-contributor": { desc: "Manages VMs without managing the virtual network or storage account they are connected to. Can also act inside the VMs through Run Command and extensions.",
+    can: ["Create, start, stop, resize and delete VMs", "Manage disks, extensions and scale sets", "Connect a VM to an existing subnet", "Run commands inside the VM as SYSTEM or root (Run Command)", "Reset a local account password with an extension", "List storage account access keys (full access to their data)", "Attach an existing public IP or associate an existing NSG (can expose the VM to the internet)", "Configure VM backup, including modifying backup policies (for example shortening retention)", "Open the serial console (a local account is still needed to sign in)"],
     cannot: ["Sign in to the VM with an Entra account (RDP/SSH with Entra ID)", "Manage the virtual network or the storage account configuration"],
     tips: "For infrastructure operators. Run Command gives full control of the operating system: limit it to the VMs concerned, at resource group level." },
   "vm-admin-login": { desc: "Sign in to a VM with an Entra ID account as local administrator.",
@@ -915,7 +920,7 @@ const ROLE_EN = {
     cannot: ["Assign roles", "Manage VMs or storage"],
     tips: "For the network team. High risk because an NSG rule or a route can expose resources." },
   "storage-account-contributor": { desc: "Manages storage accounts, including access to account keys.",
-    can: ["Create and configure storage accounts", "List and regenerate access keys"],
+    can: ["Create and configure storage accounts", "List and regenerate access keys, and create SAS tokens"],
     cannot: ["Assign roles"],
     tips: "Warning: key access grants full access to data. Disable shared key access when possible and use data roles." },
   "blob-data-owner": { desc: "Full access to blob containers and data, including POSIX ACLs (Data Lake Gen2).",
@@ -931,11 +936,11 @@ const ROLE_EN = {
     cannot: ["Write or delete", "Manage the account"],
     tips: "Perfect for a managed identity that only reads." },
   "kv-administrator": { desc: "All data plane operations on a vault (keys, secrets, certificates).",
-    can: ["Manage keys, secrets and certificates", "Read secret contents"],
+    can: ["Manage keys, secrets and certificates, including deleting and permanently purging them", "Read secret contents"],
     cannot: ["Manage the Key Vault resource itself", "Assign roles"],
     tips: "Works only with the vault's Azure RBAC permission model (not access policies)." },
   "kv-secrets-officer": { desc: "Any action on a vault's secrets, except managing permissions.",
-    can: ["Create, modify, read and delete secrets"],
+    can: ["Create, modify, read, delete and permanently purge secrets"],
     cannot: ["Manage keys and certificates", "Manage permissions"],
     tips: "For a team managing an application's secrets without touching encryption keys." },
   "kv-secrets-user": { desc: "Reads secret contents.",
@@ -947,11 +952,11 @@ const ROLE_EN = {
     cannot: ["Modify alerts or settings"],
     tips: "For a NOC or an external monitoring tool." },
   "monitoring-contributor": { desc: "Reads monitoring data and edits monitoring settings.",
-    can: ["Create and modify alert rules and action groups", "Configure diagnostic settings", "Manage monitoring workbooks and dashboards"],
+    can: ["Create and modify alert rules and action groups", "Configure diagnostic settings", "Manage monitoring workbooks and dashboards", "Permanently purge Application Insights data"],
     cannot: ["Manage the monitored resources"],
     tips: "For the team that sets up alerting." },
   "backup-contributor": { desc: "Manages the backup service, without deleting vaults or granting access.",
-    can: ["Create and configure Recovery Services vaults", "Configure and manage backup", "Run backups and restores", "Stop protection and delete backup data"],
+    can: ["Create and configure Recovery Services vaults", "Configure and manage backup", "Run backups and restores", "Stop protection and delete backup data", "Modify backup policies (for example shorten retention)"],
     cannot: ["Delete Recovery Services vaults", "Assign roles"],
     tips: "Can delete backups: enable soft delete and immutability on the vault." },
   "backup-operator": { desc: "Manages backup except deleting backups, creating vaults and granting access.",
@@ -963,7 +968,7 @@ const ROLE_EN = {
     cannot: ["Create or modify budgets", "View or modify resources"],
     tips: "For management or accounting. Cost Management Contributor can also manage budgets." },
   "resource-policy-contributor": { desc: "Creates and manages Azure Policy definitions and assignments.",
-    can: ["Create policy definitions and initiatives", "Assign policies"],
+    can: ["Create policy definitions and initiatives", "Assign policies", "Create policy exemptions (lift a guardrail)"],
     cannot: ["Manage resources directly"],
     tips: "A DeployIfNotExists policy can modify resources: watch this role. Often assigned at management group scope." },
   "tag-contributor": { desc: "Manages resource tags, without access to the resources themselves.",
@@ -991,11 +996,11 @@ const ROLE_EN = {
     cannot: ["Change anything", "Read mailbox content"],
     tips: "Excellent for audits. Microsoft classifies it as a privileged role: it gives access to BitLocker keys, so keep it for trusted people. A few portals don't fully support it yet." },
   "privileged-role-admin": { desc: "Manages Entra ID role assignments and Privileged Identity Management.",
-    can: ["Assign all Entra roles, including Global Administrator", "Configure PIM"],
+    can: ["Assign all Entra roles, including Global Administrator", "Configure PIM", "Create and delete consents to applications' delegated permissions"],
     cannot: ["Manage users or services directly"],
     tips: "In practice equivalent to Global Administrator: protect it the same way." },
   "user-admin": { desc: "Creates and manages users and groups.",
-    can: ["Create, modify and delete users and groups", "Reset passwords for non-admins and some limited roles", "Manage support tickets"],
+    can: ["Create, modify and delete users and groups", "Reset passwords for non-admins and some limited roles", "Manage support tickets", "Create and delete consents to applications' delegated permissions"],
     cannot: ["Reset a Global Administrator's password", "Assign admin roles"],
     tips: "Can be scoped to an administrative unit to limit it to a site or a client." },
   "helpdesk-admin": { desc: "Resets passwords and revokes sessions for non-administrators.",
@@ -1039,7 +1044,7 @@ const ROLE_EN = {
     cannot: ["Manage Conditional Access"],
     tips: "Can run code on every managed device. Use Intune RBAC and scope tags to restrict it." },
   "security-admin-entra": { desc: "Manages security features in Entra ID and Microsoft Defender.",
-    can: ["Manage Identity Protection and security settings", "Manage Conditional Access policies", "Manage Defender XDR", "Read device BitLocker recovery keys", "Disable accounts, revoke sessions and reset passwords (permissions recently added by Microsoft)"],
+    can: ["Manage Identity Protection and security settings", "Manage Conditional Access policies", "Manage Defender XDR", "Read device BitLocker recovery keys", "Disable accounts, revoke sessions and reset passwords (permissions recently added by Microsoft)", "Modify domain federation (a permission Microsoft labels privileged)"],
     cannot: ["Assign roles"],
     tips: "Security Operator is enough to handle alerts day to day." },
   "security-reader-entra": { desc: "Reads security information and reports.",
@@ -1136,10 +1141,10 @@ const I18N = {
     risk1: "Faible", risk2: "Moyen", risk3: "Élevé", risk4: "Critique", risk: n => "Risque " + ["", "faible", "moyen", "élevé", "critique"][n],
     scope_mg: "Groupe d'administration", scope_sub: "Abonnement", scope_rg: "Groupe de ressources", scope_resource: "Ressource",
     recommended: "recommandé", privileged: "Privilégié", in_guide: "Dans le guide",
-    sens_title: "Permissions sensibles", sens_ms: "Privilégiée selon Microsoft",
+    sens_title: "Permissions sensibles", sens_ms: "Privilégiée selon Microsoft", perm_all: n => `Toutes les permissions officielles (${n})`, perm_all_note: "La liste exacte publiée par Microsoft pour ce rôle, mise à jour chaque semaine.", perm_actions: "Actions (plan de contrôle)", perm_not: "Exclues (NotActions)", perm_data: "Actions sur les données (DataActions)", perm_notdata: "Exclues des données (NotDataActions)", perm_entra: "Actions autorisées",
     sens_note_entra: "Calculé automatiquement à partir des permissions officielles du rôle (Microsoft Graph). L'étiquette « privilégiée » vient de Microsoft.",
     sens_note_azure: "Calculé automatiquement à partir des permissions officielles du rôle. Microsoft n'étiquette pas les permissions Azure une à une : cette liste de permissions sensibles est une sélection NdaoTech.",
-    sens_none: "Aucune permission privilégiée selon Microsoft dans ce rôle.", sens_none_azure: "Aucune permission de la liste NdaoTech des permissions sensibles. Cette liste n'est pas exhaustive : vérifie la fiche officielle.", sens_more: n => `et ${n} autres permissions privilégiées`,
+    sens_none: "Aucune permission privilégiée selon Microsoft dans ce rôle.", sens_none_azure: "Aucune permission de la liste NdaoTech des permissions sensibles. Cette liste n'est pas exhaustive : vérifie la fiche officielle.", sens_more: n => `et ${n} autres permissions privilégiées`, sens_more_azure: n => `et ${n} autres permissions sensibles (voir la liste complète ci-dessous)`, perm_star: "« * » signifie : toutes les actions.",
     cat_search_ph: "Rechercher un rôle, une action (ex. : mot de passe, blob, VM)", all_types: "Tous les types", all_risks: "Tous les niveaux de risque", all_services: "Tous les rôles", svc_all_type: t => `Tout ${t}`,
     no_role: "Aucun rôle ne correspond.",
     cmp_title: "Comparer jusqu'à 3 rôles", cmp_role: n => "Rôle " + n, cmp_frequent: "Comparaisons fréquentes :",
@@ -1208,10 +1213,10 @@ const I18N = {
     risk1: "Low", risk2: "Medium", risk3: "High", risk4: "Critical", risk: n => ["", "Low", "Medium", "High", "Critical"][n] + " risk",
     scope_mg: "Management group", scope_sub: "Subscription", scope_rg: "Resource group", scope_resource: "Resource",
     recommended: "recommended", privileged: "Privileged", in_guide: "In the guide",
-    sens_title: "Sensitive permissions", sens_ms: "Privileged per Microsoft",
+    sens_title: "Sensitive permissions", sens_ms: "Privileged per Microsoft", perm_all: n => `All official permissions (${n})`, perm_all_note: "The exact list Microsoft publishes for this role, updated weekly.", perm_actions: "Actions (control plane)", perm_not: "Excluded (NotActions)", perm_data: "Data actions (DataActions)", perm_notdata: "Excluded from data (NotDataActions)", perm_entra: "Allowed actions",
     sens_note_entra: "Computed automatically from the role's official permissions (Microsoft Graph). The \"privileged\" label comes from Microsoft.",
     sens_note_azure: "Computed automatically from the role's official permissions. Microsoft doesn't label Azure permissions one by one: this list of sensitive permissions is an NdaoTech selection.",
-    sens_none: "No permission in this role is privileged according to Microsoft.", sens_none_azure: "No permission from the NdaoTech list of sensitive permissions. This list isn't exhaustive: check the official card.", sens_more: n => `and ${n} more privileged permissions`,
+    sens_none: "No permission in this role is privileged according to Microsoft.", sens_none_azure: "No permission from the NdaoTech list of sensitive permissions. This list isn't exhaustive: check the official card.", sens_more: n => `and ${n} more privileged permissions`, sens_more_azure: n => `and ${n} more sensitive permissions (see the full list below)`, perm_star: "\"*\" means: all actions.",
     cat_search_ph: "Search a role or an action (e.g. password, blob, VM)", all_types: "All types", all_risks: "All risk levels", all_services: "All roles", svc_all_type: t => `All ${t}`,
     no_role: "No matching role.",
     cmp_title: "Compare up to 3 roles", cmp_role: n => "Role " + n, cmp_frequent: "Common comparisons:",
@@ -1655,7 +1660,7 @@ function renderCompare() {
   const sens = x => {
     if (!x.off || (x.off.type === "entra" && !PRIV_ACTIONS)) return "";
     const l = sensitiveOf(x.off);
-    return l.length ? `<ul class="cannot">${l.slice(0, 8).map(y => `<li>${esc(y.label)}</li>`).join("")}${l.length > 8 ? `<li>${esc(t("sens_more", l.length - 8))}</li>` : ""}</ul>` : `<span class="sub">${t(x.off.type === "entra" ? "sens_none" : "sens_none_azure")}</span>`;
+    return l.length ? `<ul class="cannot">${l.slice(0, 8).map(y => `<li>${esc(y.label)}</li>`).join("")}${l.length > 8 ? `<li>${esc(t(x.off.type === "entra" ? "sens_more" : "sens_more_azure", l.length - 8).replace(/ \(.*\)$/, ""))}</li>` : ""}</ul>` : `<span class="sub">${t(x.off.type === "entra" ? "sens_none" : "sens_none_azure")}</span>`;
   };
   $("#cmp-table").innerHTML = `<div class="cmp-scroll"><table>
     ${row(t("row_role"), x => x.cur ? `<strong>${esc(x.cur.name)}</strong><br><span class="fr">${esc(subName(x.cur))}</span>` : `<strong>${esc(x.off.name)}</strong><br><span class="fr">${esc(offSub(x.off))}</span>`)}
@@ -1942,6 +1947,7 @@ const ENTRA_EXTRA = {
   "microsoft.directory/deviceLocalCredentials/password/read": "Read all properties of the backed up local administrator account credentials for Microsoft Entra joined devices, including the password",
 };
 const PRIV_FR = {
+  "microsoft.directory/resourcePolicy/evaluatePolicy": "Évaluer une stratégie de ressource sur une ressource donnée",
   "microsoft.directory/bitlockerKeys/key/read": "Lire les métadonnées et la clé BitLocker des appareils",
   "microsoft.directory/deviceLocalCredentials/password/read": "Lire le mot de passe administrateur local sauvegardé des appareils (LAPS)",
   "microsoft.directory/users/password/update": "Réinitialiser des mots de passe, dans les limites que Microsoft fixe pour ce rôle",
@@ -2024,30 +2030,68 @@ const PRIV_EN = {
 /* Ordre d'affichage : d'abord ce qui donne accès à des secrets ou à des comptes */
 const SENS_FIRST = ["bitlockerKeys", "deviceLocalCredentials", "users/password", "authenticationMethods", "credentials/update", "oAuth2PermissionGrants", "roleAssignments", "domains/federation"];
 const sensRank = perm => { const i = SENS_FIRST.findIndex(k => perm.includes(k)); return i < 0 ? 99 : i; };
-/* Sélection NdaoTech. Une permission entre dans la liste si elle permet : de donner des droits (ou de s'en donner),
-   de lire un secret ou une clé d'accès, d'exécuter du code sur une machine, ou de détruire quelque chose de façon irréversible.
-   Les noms de permissions doivent exister chez Microsoft (les jokers des rôles sont pris en compte). */
+/* Sélection NdaoTech. Une permission entre dans la liste si elle permet :
+   1. de donner des droits (ou de s'en donner) ;
+   2. de lire un secret ou une clé d'accès ;
+   3. d'exécuter du code sur une machine ;
+   4. de détruire quelque chose de façon irréversible, ou de lever une protection ;
+   5. d'ouvrir un accès réseau.
+   Les noms de permissions viennent des définitions Microsoft (les jokers des rôles sont pris en compte).
+   kw : mots qui doivent apparaître dans une fiche commentée qui accorde la permission (vérifié par scripts/check_risks.js). */
 const AZ_SENSITIVE = [
-  { p: "Microsoft.Authorization/roleAssignments/write", fr: "Attribuer des rôles Azure, y compris à soi-même", en: "Assign Azure roles, including to itself" },
-  { p: "Microsoft.Authorization/policyAssignments/write", fr: "Attribuer des stratégies Azure Policy", en: "Assign Azure Policy definitions" },
-  { p: "Microsoft.Authorization/policyExemptions/write", fr: "Créer des exemptions Azure Policy (lever une protection)", en: "Create Azure Policy exemptions (lift a guardrail)" },
-  { p: "Microsoft.Authorization/locks/delete", fr: "Supprimer des verrous de ressources", en: "Delete resource locks" },
-  { p: "Microsoft.Storage/storageAccounts/listKeys/action", fr: "Lister les clés d'accès d'un compte de stockage (accès complet aux données)", en: "List storage account access keys (full data access)" },
-  { p: "Microsoft.Compute/virtualMachines/runCommand/action", fr: "Exécuter des commandes dans les VM (Run Command)", en: "Run commands inside VMs (Run Command)" },
-  { p: "Microsoft.Compute/virtualMachines/extensions/write", fr: "Installer des extensions de VM (par exemple pour réinitialiser un mot de passe local)", en: "Install VM extensions (for example to reset a local password)" },
-  { p: "Microsoft.Compute/virtualMachines/loginAsAdmin/action", fr: "Se connecter en administrateur aux VM avec Entra ID", en: "Sign in to VMs as administrator with Entra ID", data: true },
-  { p: "Microsoft.KeyVault/vaults/secrets/getSecret/action", fr: "Lire la valeur des secrets Key Vault", en: "Read Key Vault secret values", data: true },
-  { p: "Microsoft.KeyVault/vaults/write", fr: "Modifier un coffre Key Vault, y compris ses stratégies d'accès", en: "Modify a Key Vault, including its access policies" },
-  { p: "Microsoft.KeyVault/vaults/keys/delete", fr: "Supprimer des clés Key Vault (les données chiffrées avec deviennent illisibles)", en: "Delete Key Vault keys (data encrypted with them becomes unreadable)", data: true },
-  { p: "Microsoft.KeyVault/vaults/keys/purge/action", fr: "Purger des clés Key Vault supprimées (suppression définitive)", en: "Purge deleted Key Vault keys (permanent deletion)", data: true },
-  { p: "Microsoft.KeyVault/vaults/secrets/delete", fr: "Supprimer des secrets Key Vault", en: "Delete Key Vault secrets", data: true },
-  { p: "Microsoft.KeyVault/vaults/secrets/purge/action", fr: "Purger des secrets Key Vault supprimés (suppression définitive)", en: "Purge deleted Key Vault secrets (permanent deletion)", data: true },
-  { p: "Microsoft.KeyVault/vaults/certificates/delete", fr: "Supprimer des certificats Key Vault", en: "Delete Key Vault certificates", data: true },
-  { p: "Microsoft.KeyVault/vaults/certificates/purge/action", fr: "Purger des certificats Key Vault supprimés (suppression définitive)", en: "Purge deleted Key Vault certificates (permanent deletion)", data: true },
-  { p: "Microsoft.KeyVault/vaults/delete", fr: "Supprimer un coffre Key Vault", en: "Delete a Key Vault" },
-  { p: "Microsoft.KeyVault/locations/deletedVaults/purge/action", fr: "Purger un coffre Key Vault supprimé (suppression définitive de tout son contenu)", en: "Purge a deleted Key Vault (permanently deletes everything in it)" },
-  { p: "Microsoft.Web/sites/config/list/action", fr: "Lire les paramètres et chaînes de connexion des App Services", en: "Read App Service settings and connection strings" },
-  { p: "Microsoft.Network/networkSecurityGroups/securityRules/write", fr: "Modifier les règles NSG (ouvrir un accès réseau)", en: "Modify NSG rules (open network access)" },
+  // 1. Donner des droits
+  { p: "Microsoft.Authorization/roleAssignments/write", kw: "attribu", fr: "Attribuer des rôles Azure, y compris à soi-même", en: "Assign Azure roles, including to itself" },
+  { p: "Microsoft.Authorization/policyAssignments/write", kw: "Policy|stratégie", fr: "Attribuer des stratégies Azure Policy", en: "Assign Azure Policy definitions" },
+  { p: "Microsoft.ManagedIdentity/userAssignedIdentities/assign/action", kw: "identité", fr: "Attacher une identité managée à une ressource (la ressource obtient les droits de l'identité)", en: "Attach a managed identity to a resource (the resource gets the identity's rights)" },
+  { p: "Microsoft.ManagedIdentity/userAssignedIdentities/federatedIdentityCredentials/write", kw: "fédér", fr: "Ajouter des identifiants fédérés (un système extérieur peut obtenir des jetons au nom de l'identité)", en: "Add federated credentials (an external system can get tokens as the identity)" },
+  // 2. Lire un secret ou une clé
+  { p: "Microsoft.Storage/storageAccounts/listKeys/action", kw: "clés? d'accès|clés? de stockage", fr: "Lister les clés d'accès d'un compte de stockage (accès complet aux données)", en: "List storage account access keys (full data access)" },
+  { p: "Microsoft.Storage/storageAccounts/ListAccountSas/action", kw: "SAS", fr: "Créer des jetons SAS de compte de stockage", en: "Create storage account SAS tokens" },
+  { p: "Microsoft.Storage/storageAccounts/listServiceSas/action", kw: "SAS", fr: "Créer des jetons SAS de service de stockage", en: "Create storage service SAS tokens" },
+  { p: "Microsoft.KeyVault/vaults/secrets/getSecret/action", kw: "secret", fr: "Lire la valeur des secrets Key Vault", en: "Read Key Vault secret values", data: true },
+  { p: "Microsoft.Web/sites/config/list/action", kw: "paramètres|chaînes de connexion", fr: "Lire les paramètres et chaînes de connexion des App Services", en: "Read App Service settings and connection strings" },
+  { p: "Microsoft.Web/sites/slots/config/list/action", kw: "paramètres|chaînes de connexion", fr: "Lire les paramètres et chaînes de connexion des emplacements de déploiement", en: "Read deployment slot settings and connection strings" },
+  { p: "Microsoft.Web/sites/functions/listSecrets/action", kw: "clés de fonction|secrets", fr: "Lire les clés des Azure Functions", en: "Read Azure Functions keys" },
+  { p: "Microsoft.DocumentDB/databaseAccounts/listKeys/action", kw: "clé", fr: "Lister les clés d'un compte Cosmos DB", en: "List Cosmos DB account keys" },
+  { p: "Microsoft.DocumentDB/databaseAccounts/listConnectionStrings/action", kw: "chaînes de connexion", fr: "Lister les chaînes de connexion Cosmos DB", en: "List Cosmos DB connection strings" },
+  { p: "Microsoft.ContainerRegistry/registries/listCredentials/action", kw: "identifiants", fr: "Lire les identifiants administrateur d'un registre de conteneurs", en: "Read container registry admin credentials" },
+  { p: "Microsoft.ContainerService/managedClusters/listClusterAdminCredential/action", kw: "administrateur du cluster", fr: "Obtenir l'accès administrateur d'un cluster AKS", en: "Get admin access to an AKS cluster" },
+  { p: "Microsoft.OperationalInsights/workspaces/listKeys/action", kw: "clé", fr: "Lister les clés d'un espace de travail Log Analytics", en: "List Log Analytics workspace keys" },
+  { p: "Microsoft.CognitiveServices/accounts/listKeys/action", kw: "clé", fr: "Lister les clés des services Azure AI", en: "List Azure AI services keys" },
+  { p: "Microsoft.Logic/workflows/triggers/listCallbackUrl/action", kw: "URL", fr: "Lire l'URL de déclenchement d'un Logic App (permet de le lancer)", en: "Read a Logic App trigger URL (lets you run it)" },
+  // 3. Exécuter du code
+  { p: "Microsoft.Compute/virtualMachines/runCommand/action", kw: "Run Command", fr: "Exécuter des commandes dans les VM (Run Command)", en: "Run commands inside VMs (Run Command)" },
+  { p: "Microsoft.Compute/virtualMachines/runCommands/write", kw: "Run Command", fr: "Créer des Run Command gérées dans les VM", en: "Create managed Run Commands in VMs" },
+  { p: "Microsoft.Compute/virtualMachines/extensions/write", kw: "extension", fr: "Installer des extensions de VM (par exemple pour réinitialiser un mot de passe local)", en: "Install VM extensions (for example to reset a local password)" },
+  { p: "Microsoft.Compute/virtualMachines/loginAsAdmin/action", kw: "administrateur", fr: "Se connecter en administrateur aux VM avec Entra ID", en: "Sign in to VMs as administrator with Entra ID", data: true },
+  { p: "Microsoft.SerialConsole/serialPorts/connect/action", kw: "console série", fr: "Ouvrir la console série des VM", en: "Open the VM serial console" },
+  { p: "Microsoft.HybridCompute/machines/extensions/write", kw: "extension", fr: "Installer des extensions sur les serveurs Azure Arc", en: "Install extensions on Azure Arc servers" },
+  { p: "Microsoft.HybridCompute/machines/runcommands/write", kw: "Run Command|commandes", fr: "Exécuter des commandes sur les serveurs Azure Arc", en: "Run commands on Azure Arc servers" },
+  { p: "Microsoft.ContainerService/managedClusters/runcommand/action", kw: "commandes", fr: "Exécuter des commandes dans un cluster AKS", en: "Run commands in an AKS cluster" },
+  { p: "Microsoft.Automation/automationAccounts/runbooks/write", kw: "runbook", fr: "Créer ou modifier des runbooks Automation", en: "Create or modify Automation runbooks" },
+  { p: "Microsoft.Automation/automationAccounts/jobs/write", kw: "runbook", fr: "Lancer des runbooks Automation", en: "Start Automation runbooks" },
+  { p: "Microsoft.Web/sites/publish/action", kw: "déploy|publi", fr: "Déployer du code dans les App Services", en: "Deploy code to App Services" },
+  // 4. Détruire ou lever une protection
+  { p: "Microsoft.Authorization/policyExemptions/write", kw: "exemption", fr: "Créer des exemptions Azure Policy (lever une protection)", en: "Create Azure Policy exemptions (lift a guardrail)" },
+  { p: "Microsoft.Authorization/locks/delete", kw: "verrou", fr: "Supprimer des verrous de ressources", en: "Delete resource locks" },
+  { p: "Microsoft.KeyVault/vaults/write", kw: "coffre|stratégies d'accès", fr: "Modifier un coffre Key Vault, y compris ses stratégies d'accès", en: "Modify a Key Vault, including its access policies" },
+  { p: "Microsoft.KeyVault/vaults/keys/delete", kw: "supprim", fr: "Supprimer des clés Key Vault (les données chiffrées avec deviennent illisibles)", en: "Delete Key Vault keys (data encrypted with them becomes unreadable)", data: true },
+  { p: "Microsoft.KeyVault/vaults/keys/purge/action", kw: "purg", fr: "Purger des clés Key Vault supprimées (suppression définitive)", en: "Purge deleted Key Vault keys (permanent deletion)", data: true },
+  { p: "Microsoft.KeyVault/vaults/secrets/delete", kw: "supprim", fr: "Supprimer des secrets Key Vault", en: "Delete Key Vault secrets", data: true },
+  { p: "Microsoft.KeyVault/vaults/secrets/purge/action", kw: "purg", fr: "Purger des secrets Key Vault supprimés (suppression définitive)", en: "Purge deleted Key Vault secrets (permanent deletion)", data: true },
+  { p: "Microsoft.KeyVault/vaults/certificates/delete", kw: "supprim", fr: "Supprimer des certificats Key Vault", en: "Delete Key Vault certificates", data: true },
+  { p: "Microsoft.KeyVault/vaults/certificates/purge/action", kw: "purg", fr: "Purger des certificats Key Vault supprimés (suppression définitive)", en: "Purge deleted Key Vault certificates (permanent deletion)", data: true },
+  { p: "Microsoft.KeyVault/vaults/delete", kw: "supprim", fr: "Supprimer un coffre Key Vault", en: "Delete a Key Vault" },
+  { p: "Microsoft.KeyVault/locations/deletedVaults/purge/action", kw: "purg", fr: "Purger un coffre Key Vault supprimé (suppression définitive de tout son contenu)", en: "Purge a deleted Key Vault (permanently deletes everything in it)" },
+  { p: "Microsoft.KeyVault/locations/deletedManagedHsms/purge/action", kw: "purg", fr: "Purger un HSM managé supprimé (suppression définitive)", en: "Purge a deleted managed HSM (permanent deletion)" },
+  { p: "Microsoft.RecoveryServices/Vaults/backupPolicies/write", kw: "stratégies de sauvegarde|conservation", fr: "Modifier les stratégies de sauvegarde (par exemple réduire la conservation)", en: "Modify backup policies (for example shorten retention)" },
+  { p: "Microsoft.DataProtection/backupVaults/backupPolicies/write", kw: "stratégies de sauvegarde|conservation", fr: "Modifier les stratégies d'un coffre de sauvegarde (par exemple réduire la conservation)", en: "Modify backup vault policies (for example shorten retention)" },
+  { p: "Microsoft.Insights/components/purge/action", kw: "purg", fr: "Purger définitivement des données Application Insights", en: "Permanently purge Application Insights data" },
+  { p: "Microsoft.OperationalInsights/workspaces/purge/action", kw: "purg", fr: "Purger définitivement des données Log Analytics", en: "Permanently purge Log Analytics data" },
+  // 5. Ouvrir un accès réseau
+  { p: "Microsoft.Network/networkSecurityGroups/securityRules/write", kw: "NSG|règles", fr: "Modifier les règles NSG (ouvrir un accès réseau)", en: "Modify NSG rules (open network access)" },
+  { p: "Microsoft.Network/publicIPAddresses/join/action", kw: "IP publique", fr: "Attacher une adresse IP publique existante (exposer une ressource sur Internet)", en: "Attach an existing public IP address (expose a resource to the internet)" },
+  { p: "Microsoft.Network/networkSecurityGroups/join/action", kw: "NSG|groupe de sécurité", fr: "Associer un NSG existant (peut remplacer des règles plus strictes)", en: "Associate an existing NSG (can replace stricter rules)" },
 ];
 function sensitiveOf(off) {
   if (off.type === "entra") {
@@ -2066,11 +2110,17 @@ async function fillSensitive(card) {
   if (!box) return;
   const d = await loadData();
   const off = d.byName[box.dataset.sens.toLowerCase()];
-  if (!off || (off.type === "entra" && !PRIV_ACTIONS)) return;
+  if (!off) return;
+  const groups = off.type === "entra" ? [["perm_entra", off.actions]]
+    : [["perm_actions", off.actions], ["perm_not", off.notActions], ["perm_data", off.dataActions], ["perm_notdata", off.notDataActions]];
+  const total = groups.reduce((n, [, l]) => n + (l || []).length, 0);
+  const all = `<details class="perm-all"><summary>${t("perm_all", total)}</summary><p class="sens-note">${t("perm_all_note")}${(off.actions || []).includes("*") ? " " + t("perm_star") : ""}</p>` +
+    groups.filter(([, l]) => l && l.length).map(([k, l]) => `<h4>${t(k)}</h4><ul>${l.map(a => `<li>${esc(a)}</li>`).join("")}</ul>`).join("") + `</details>`;
+  if (off.type === "entra" && !PRIV_ACTIONS) { box.innerHTML = `<h3>${t("sens_title")}</h3>` + all; return; }
   const list = sensitiveOf(off), MAX = 10;
   const items = list.slice(0, MAX).map(x => `<li>${esc(x.label)}${x.ms ? ` <span class="tag risk4">${t("sens_ms")}</span>` : ""}<code>${esc(x.perm)}</code></li>`).join("");
   box.innerHTML = `<h3>${t("sens_title")}</h3><p class="sens-note">${t(off.type === "entra" ? "sens_note_entra" : "sens_note_azure")}</p>` +
-    (list.length ? `<ul class="sens-list">${items}${list.length > MAX ? `<li>${esc(t("sens_more", list.length - MAX))}</li>` : ""}</ul>` : `<p class="sens-note">${t(off.type === "entra" ? "sens_none" : "sens_none_azure")}</p>`);
+    (list.length ? `<ul class="sens-list">${items}${list.length > MAX ? `<li>${esc(t(off.type === "entra" ? "sens_more" : "sens_more_azure", list.length - MAX))}</li>` : ""}</ul>` : `<p class="sens-note">${t(off.type === "entra" ? "sens_none" : "sens_none_azure")}</p>`) + all;
 }
 const curatedByName = Object.fromEntries(ROLES.map(r => [r.type + ":" + r.name.toLowerCase(), r.id]));
 const rxCache = new Map();
