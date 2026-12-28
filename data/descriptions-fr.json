@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-29T14:41:08+00:00",
+ "generatedAt": "2026-12-28T20:48:26+00:00",
  "sources": {
   "azure": "https://learn.microsoft.com/fr-fr/azure/role-based-access-control/built-in-roles",
   "entra": "https://learn.microsoft.com/fr-fr/entra/identity/role-based-access-control/permissions-reference"
@@ -272,6 +272,10 @@
   "1f135831-5bbe-4924-9016-264044c00788": {
    "name": "Contributeur de l’interface réseau Windows 365",
    "description": "Ce rôle est utilisé par Windows 365 pour approvisionner les ressources réseau requises et joindre des machines virtuelles hébergées par Microsoft aux interfaces réseau."
+  },
+  "20cf746c-c765-402a-885e-c389c64478ce": {
+   "name": "Azure Kubernetes Fleet Manager ABAC Custom Resources Reader",
+   "description": "Permet un accès en lecture seule pour consulter les ressources personnalisées Kubernetes sur les flottes Azure Kubernetes Fleet Manager. Ce rôle permet de consulter des ressources personnalisées sans pouvoir les créer, modifier ou supprimer. L’application de ce rôle dans le champ du cluster donnera un accès en lecture à des ressources personnalisées dans tous les espaces de noms. Plus d’informations sur les attributs pris en charge pour les conditions Attribute-Based Access Control (ABAC) sont disponibles sous la documentation de aka.ms/aks/abac/custom-resources/docs"
   },
   "21090545-7ca7-4776-b22c-e363652d74d2": {
    "name": "Key Vault Reader",
@@ -892,6 +896,10 @@
   "66f75aeb-eabe-4b70-9f1e-c350c4c9ad04": {
    "name": "Administrateur d’accès aux données de la machine virtuelle (aperçu)",
    "description": "Gérez l’accès à Machines Virtuelles en ajoutant ou en supprimant des attributions de rôles pour les rôles de connexion administrateur de machine virtuelle et de connexion utilisateur de machine virtuelle. Comprend une condition ABAC pour limiter les attributions de rôle."
+  },
+  "673366d4-9664-4020-b03b-b0093366bff9": {
+   "name": "Azure Kubernetes Fleet Manager ABAC Custom Resources Writer for Member Clusters",
+   "description": "Permet l’accès en écriture et suppression pour gérer les ressources personnalisées Kubernetes sur les clusters membres Azure Kubernetes Fleet Manager. Ce rôle permet de créer, modifier et supprimer des ressources personnalisées. Appliquer ce rôle à l’échelle du cluster donnera accès à des ressources personnalisées dans tous les espaces de noms. Plus d’informations sur les attributs pris en charge pour les conditions Attribute-Based Access Control (ABAC) sont disponibles sous la documentation de aka.ms/aks/abac/custom-resources/docs"
   },
   "673868aa-7521-48a0-acc6-0f60742d39f5": {
    "name": "Contributeur de Data Factory",
@@ -1777,6 +1785,10 @@
    "name": "Utilisateur du chiffrement du service Key Vault Crypto",
    "description": "Permet de lire les métadonnées des clés et d’effectuer des opérations d’enveloppement/désenveloppement. Fonctionne uniquement pour les coffres de clés qui utilisent le modèle d'autorisation « Azure contrôle d'accès en fonction du rôle »."
   },
+  "e1663658-d5f7-4383-9afb-af9fdc9c5eae": {
+   "name": "Azure Kubernetes Fleet Manager ABAC Custom Resources Reader for Member Clusters",
+   "description": "Permet un accès en lecture seule pour consulter les ressources personnalisées Kubernetes sur les clusters membres Azure Kubernetes Fleet Manager. Ce rôle permet de consulter des ressources personnalisées sans pouvoir les créer, modifier ou supprimer. L’application de ce rôle dans le champ du cluster donnera un accès en lecture à des ressources personnalisées dans tous les espaces de noms. Plus d’informations sur les attributs pris en charge pour les conditions Attribute-Based Access Control (ABAC) sont disponibles sous la documentation de aka.ms/aks/abac/custom-resources/docs"
+  },
   "e307426c-f9b6-4e81-87de-d99efb3c32bc": {
    "name": "Contributeur du pool d’hôtes de virtualisation de bureau",
    "description": "Contributeur de pool d’hôtes de virtualisation de bureau."
@@ -2016,6 +2028,10 @@
   "fe86443c-f201-4fc4-9d2a-ac61149fbda0": {
    "name": "Contributeur de configuration d’application",
    "description": "Accorde l’autorisation pour toutes les opérations de gestion, sauf le vidage, pour les ressources App Configuration. Ce rôle n’accorde pas l’accès aux ressources du plan de données, telles que les valeurs clés, les instantanés et les indicateurs de fonctionnalité."
+  },
+  "ff8eb232-5069-437e-94e5-31112ef30539": {
+   "name": "Azure Kubernetes Fleet Manager ABAC Custom Resources Writer",
+   "description": "Permet l’accès en écriture et suppression pour gérer les ressources personnalisées Kubernetes sur les flottes Azure Kubernetes Fleet Manager. Ce rôle permet de créer, modifier et supprimer des ressources personnalisées. Appliquer ce rôle à l’échelle du cluster donnera accès à des ressources personnalisées dans tous les espaces de noms. Plus d’informations sur les attributs pris en charge pour les conditions Attribute-Based Access Control (ABAC) sont disponibles sous la documentation de aka.ms/aks/abac/custom-resources/docs"
   },
   "ffc6bbe0-e443-4c3b-bf54-26581bb2f78e": {
    "name": "Lecteur d’automatisation de conformité des applications",
